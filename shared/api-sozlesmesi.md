@@ -1,0 +1,75 @@
+# API sözleşmesi (frontend ↔ backend)
+
+Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçeleri: [../docs/backend-tasarim.md](../docs/backend-tasarim.md).
+
+- Hepsi JSON (yalnızca PDF yükleme `multipart/form-data`).
+- Tarihler `YYYY-MM-DD`, zamanlar ISO 8601.
+- Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
+- MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
+
+## Uçlar
+
+| Uç | Ne yapar | İstek | Cevap |
+|---|---|---|---|
+| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
+| `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
+| `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
+| `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
+| `GET /api/bugun?kullanici_id=` | Sıradaki adım + bugünün listesi | | aşağıda |
+| `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcı başlar | `{kullanici_tahmini_dk}` | `{basladi_at}` |
+| `POST /api/adim/:id/dagildi` | "Odağım dağıldı" | `{}` | `{kucuk_adim?: {id, metin, ai_tahmini_dk}, mola_dk?}` |
+| `POST /api/adim/:id/bitir` | Süre, puan, quiz | `{}` | aşağıda |
+| `POST /api/quiz/cevap` | Quiz değerlendirme | `{cevaplar: [{soru_id, secilen_index}]}` | `{dogru_sayisi, puan, aciklamalar: [{soru_id, dogru_mu, aciklama}]}` |
+| `POST /api/oncelik/onayla` | Sığmayan planda öneriyi onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
+| `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
+| `DELETE /api/kullanici` | Verilerimi sil | `{kullanici_id}` | `{silindi: true}` |
+| `POST /api/anlat` | (olursa iyi) "Basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
+
+## Örnek cevaplar (sahte veri için)
+
+`GET /api/bugun`
+```json
+{
+  "siradaki": {
+    "id": "a1", "ders": "Mikroiktisat", "konu": "Talep esnekliği",
+    "metin": "Slayt 1-12'yi oku, talep esnekliği formülünü kendi cümlenle yaz",
+    "tur": "oku", "ai_tahmini_dk": 15, "sayfalar": "1-12"
+  },
+  "bugun": [
+    { "id": "a1", "metin": "Slayt 1-12'yi oku...", "ai_tahmini_dk": 15, "durum": "bekliyor" },
+    { "id": "a2", "metin": "Esneklik örneklerinden 3 soru çöz", "ai_tahmini_dk": 15, "durum": "bekliyor" }
+  ],
+  "toplam_dk": 30,
+  "plan_mesaji": "Dün olmadı, sorun değil. Planı kaydırdım; Mikroiktisat vizesine hâlâ yetişiyorsun, salı günü 20 dakika eklendi.",
+  "sigmiyor": null
+}
+```
+`plan_mesaji` yalnızca kaçırılan gün varsa gelir. Plan sığmıyorsa `sigmiyor`: `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`.
+
+`POST /api/adim/:id/bitir`
+```json
+{
+  "gercek_dk": 18, "puan": 10, "bonus_puan": 5, "tahmin_isabeti": 0.83,
+  "quiz": [
+    { "id": "q1", "soru": "Talebin fiyat esnekliği 1'den büyükse talep...", "secenekler": ["Esnek", "Esnek değil", "Birim esnek", "Tam esnek değil"] }
+  ]
+}
+```
+
+`GET /api/dashboard`
+```json
+{
+  "odak_puani": 340,
+  "hafta": { "tamam_gun": 3, "hedef_gun": 4 },
+  "sinav_yollari": [
+    { "ders": "Mikroiktisat", "sinav": "vize", "kalan_gun": 9, "kalan_adim": 12, "hazirlik_yuzdesi": 62 },
+    { "ders": "İstatistik", "sinav": "vize", "kalan_gun": 14, "kalan_adim": 20, "hazirlik_yuzdesi": 25 }
+  ],
+  "tahmin_isabeti": { "simdi": 0.78, "trend": [0.54, 0.61, 0.7, 0.78] },
+  "verimli_saat": "10:00-12:00",
+  "rozetler": [
+    { "kod": "ilk_adim", "ad": "İlk adım", "yeni": false },
+    { "kod": "dagildi_ama_bitirdi", "ad": "Dağıldı ama bitirdi", "yeni": true }
+  ]
+}
+```
