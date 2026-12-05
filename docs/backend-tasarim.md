@@ -170,6 +170,10 @@ Kod: `backend/lib/oyun.ts` (testli). Bütün gün ve saat hesapları Türkiye sa
 ## 9. Demo modu
 
 `DEMO_MODE=true` olunca AI çağrıları yapılmaz, önceden kaydedilmiş cevaplar döner. Sahnede internet ya da model sorun çıkarırsa demo yine çalışır.
+
+**Prova → sahne** (`backend/lib/ai.ts`; bütün AI çağrıları oradan geçer):
+1. Prova: `backend/.env`'de `DEMO_KAYDET=true`, demo akışını bir kez gerçek AI'la baştan sona yap (aynı PDF'ler, aynı ders/konu adları, profil sohbetinde hızlı cevap düğmeleri). Her cevap `backend/demo-kayitlari/<çağrı>-<özet>.json` olur.
+2. Sahne: `DEMO_KAYDET=false`, `DEMO_MODE=true`. İstek provadakiyle aynıysa (aynı çağrı adı, istem ve içerik) cevap dosyadan anında döner; farklıysa canlı AI'a gidilir ve sunucu günlüğüne `[demo] kayıt yok` yazılır.
 Tohum verisi: "Mikroiktisat" dersi, vize 10 gün sonra, syllabus'tan çıkmış 6 konu, ~30 adım ve dashboard'u doldurmak için 2 haftalık sahte geçmiş (bitmiş adımlar, tahminler, quiz cevapları, bir kaçırılan gün).
 
 ---
