@@ -91,4 +91,9 @@ export const demoKurulum = {
     await bekle(300);
     return { tamam: true as const };
   },
+
+  async adimlar() {
+    await bekle(800);
+    return { adim_sayisi: 8 };
+  },
 };

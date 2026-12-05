@@ -62,6 +62,12 @@ export const api = {
       ? demoKurulum.konular()
       : istek<{ tamam: true }>(`/api/ders/${kid(dersId)}/konular`, { kullanici_id: kullaniciId, konular }, "PUT"),
 
+  // PDF'siz kurulum (#55): adımı olmayan konulara konu adından adım yazdırır.
+  adimlar: (dersId: string, kullaniciId: string) =>
+    sahteMi
+      ? demoKurulum.adimlar()
+      : istek<{ adim_sayisi: number }>(`/api/ders/${kid(dersId)}/adimlar`, { kullanici_id: kullaniciId }),
+
   bugun: (kullaniciId: string) =>
     sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kid(kullaniciId)}`),
 

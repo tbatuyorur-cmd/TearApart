@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import type { SohbetMesaji, SohbetProfili } from "@/lib/tipler";
@@ -63,69 +64,80 @@ export function ProfilSohbetAdimi({
     <div className="flex flex-col gap-6">
       <AdimBasligi sira={2} baslik="Seni tanıyalım" aciklama="Plan buna göre kurulur. Birkaç kısa soru, bir dakika sürmez." />
 
-      <div role="log" aria-live="polite" aria-label="Sohbet" className="flex flex-col gap-3">
-        {mesajlar.map((m, i) => (
-          <p
-            key={i}
-            className={`max-w-[85%] rounded-kart px-4 py-3 ${
-              m.rol === "asistan" ? "self-start bg-yesil-acik text-yesil-koyu" : "self-end border-2 border-cizgi bg-yuzey"
-            }`}
-          >
-            <span className="sr-only">{m.rol === "asistan" ? "Asistan: " : "Sen: "}</span>
-            {m.metin}
-          </p>
-        ))}
-        {mesgul && <p className="self-start px-4 text-soluk">Yazıyor…</p>}
-        <div ref={sonRef} />
-      </div>
+      <section aria-label="Asistanla sohbet" className="overflow-hidden rounded-kart border-2 border-yesil-orta bg-yuzey">
+        <header className="flex items-center gap-3 bg-yesil px-4 py-3 text-white">
+          <Image src="/logo.webp" alt="" width={36} height={36} className="rounded-full bg-zemin" />
+          <p className="font-bold">TearApart asistanı</p>
+          <span className="ml-auto rounded-full bg-white/15 px-2 py-0.5 text-xs">Yapay zekâ</span>
+        </header>
+        <div className="flex flex-col gap-4 p-4">
+          <div role="log" aria-live="polite" aria-label="Sohbet" className="flex max-h-[45vh] flex-col gap-3 overflow-y-auto">
+            {mesajlar.map((m, i) => (
+              <p
+                key={i}
+                className={`max-w-[85%] rounded-kart px-4 py-3 ${
+                  m.rol === "asistan" ? "self-start rounded-tl-sm bg-yesil-acik text-yesil-koyu" : "self-end rounded-tr-sm bg-yesil text-white"
+                }`}
+              >
+                <span className="sr-only">{m.rol === "asistan" ? "Asistan: " : "Sen: "}</span>
+                {m.metin}
+              </p>
+            ))}
+            {mesgul && <p className="self-start px-4 text-soluk">Yazıyor…</p>}
+            <div ref={sonRef} />
+          </div>
 
-      <HataKutusu mesaj={hata} />
+          <HataKutusu mesaj={hata} />
 
-      {bitti ? (
-        <AnaButon type="button" onClick={() => bitir(profil)}>
-          Özeti gör
-        </AnaButon>
-      ) : (
-        <>
-          {hizli.length > 0 && !mesgul && (
-            <div className="flex flex-wrap gap-2">
-              {hizli.map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  onClick={() => gonder(h)}
-                  className="rounded-full border-2 border-yesil px-4 py-2 font-bold text-yesil-koyu"
-                >
-                  {h}
+
+          {bitti ? (
+            <AnaButon type="button" onClick={() => bitir(profil)}>
+              Özeti gör
+            </AnaButon>
+          ) : (
+            <>
+              {hizli.length > 0 && !mesgul && (
+                <div className="flex flex-wrap gap-2">
+                  {hizli.map((h) => (
+                    <button
+                      key={h}
+                      type="button"
+                      onClick={() => gonder(h)}
+                      className="rounded-full border-2 border-yesil px-4 py-2 font-bold text-yesil-koyu"
+                    >
+                      {h}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  gonder(yazi);
+                }}
+                className="flex gap-2"
+              >
+                <label htmlFor="sohbet-yazi" className="sr-only">
+                  Cevabın
+                </label>
+                <input
+                  id="sohbet-yazi"
+                  value={yazi}
+                  onChange={(e) => setYazi(e.target.value)}
+                  maxLength={500}
+                  autoComplete="off"
+                  placeholder="Cevabını yaz…"
+                  className={`${ALAN_SINIFI} min-w-0 flex-1 text-lg`}
+                />
+                <button type="submit" disabled={mesgul || !yazi.trim()} className="rounded-kart bg-yesil px-5 font-bold text-white disabled:opacity-50">
+                  Gönder
                 </button>
-              ))}
-            </div>
+              </form>
+            </>
           )}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              gonder(yazi);
-            }}
-            className="flex gap-2"
-          >
-            <label htmlFor="sohbet-yazi" className="sr-only">
-              Cevabın
-            </label>
-            <input
-              id="sohbet-yazi"
-              value={yazi}
-              onChange={(e) => setYazi(e.target.value)}
-              maxLength={500}
-              autoComplete="off"
-              placeholder="Cevabını yaz…"
-              className={`${ALAN_SINIFI} min-w-0 flex-1 text-lg`}
-            />
-            <button type="submit" disabled={mesgul || !yazi.trim()} className="rounded-kart bg-yesil px-5 font-bold text-white disabled:opacity-50">
-              Gönder
-            </button>
-          </form>
-        </>
-      )}
+
+        </div>
+      </section>
 
       <div className="flex justify-between">
         <button type="button" onClick={geri} className="py-2 text-soluk underline">
