@@ -12,3 +12,11 @@ Tasarım: [../docs/backend-tasarim.md](../docs/backend-tasarim.md). Uçlar: [../
 Test: `node --test backend/lib/` (repo kökünden, Node 23.6+).
 
 API anahtarları yalnızca `backend/.env` dosyasında; değişken adları `.env.example`'da.
+
+## Veritabanı (Supabase)
+
+- Proje: `TearApart` (Frankfurt, eu-central-1). Şema: [../supabase/migrations/](../supabase/migrations/).
+- Frontend veritabanına doğrudan bağlanmaz; yalnızca backend `SUPABASE_SERVICE_KEY` ile bağlanır. Bu yüzden tablolarda RLS açık ve politika yok (anon anahtarla hiçbir şey okunamaz).
+- RAG araması: `select * from parca_ara(<ders_id>, <sorgu_vektoru>, 3)` (supabase-js'te `rpc('parca_ara', ...)`).
+- PDF'ler özel `belgeler` deposunda; yol: `<kullanici_id>/<belge_id>.pdf`.
+- Şemayı değiştirmek için yeni bir migration dosyası ekleyin; eski dosyayı değiştirmeyin.
