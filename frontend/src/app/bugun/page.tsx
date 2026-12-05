@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { Arena } from "@/components/Arena";
+import { EgersePlani } from "@/components/EgersePlani";
 import { TozKart } from "@/components/TozKart";
 import { api } from "@/lib/api";
 import { AVATARLAR, avatarOku } from "@/lib/avatar";
@@ -84,7 +85,6 @@ export default function Bugun() {
       localStorage.removeItem(AKTIF);
       setKazanc(sonuc.puan + sonuc.bonus_puan);
       setAsama("bitti");
-      // shortcut: quiz (sonuc.quiz) atlanıyor; quiz ekranı #15'te buraya girecek.
       setTimeout(yukle, TOZ_SURESI_MS);
     });
 
@@ -93,9 +93,9 @@ export default function Bugun() {
       if (!adim) return;
       const sonuc = await api.dagildi(adim.id);
       if (sonuc.kucuk_adim) {
+        // Küçük adım sunucuda kayıtlı ve /api/bugun onu sıradaki olarak döner; yenilemede kaybolmasın diye oradan okunur.
         localStorage.removeItem(AKTIF);
-        setAdim({ ...adim, ...sonuc.kucuk_adim });
-        setAsama("hazir");
+        await yukle();
       } else {
         setMolaDk(sonuc.mola_dk ?? 3);
         setAsama("mola");
@@ -138,6 +138,8 @@ export default function Bugun() {
               <p className="mt-3 text-soluk">
                 ~{adim.ai_tahmini_dk} dk · Slayt {adim.sayfalar}
               </p>
+
+              {asama === "hazir" && <EgersePlani adimId={adim.id} />}
 
               {asama === "hazir" && (
                 <button

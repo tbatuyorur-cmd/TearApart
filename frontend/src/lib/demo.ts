@@ -15,10 +15,11 @@ type Durum = {
   bitenler: Record<string, string>; // adım id → bittiği gün
   gunKaydir: number; // "bir gün ileri sar" düğmesi
   dagildi: Record<string, number>;
+  kucukler: Record<string, string>; // asıl adım id → bekleyen küçük adımın metni
 };
 
 const ANAHTAR = "tearapart.demo";
-const oku = (): Durum => ({ bitenler: {}, gunKaydir: 0, dagildi: {}, ...JSON.parse(localStorage.getItem(ANAHTAR) ?? "{}") });
+const oku = (): Durum => ({ bitenler: {}, gunKaydir: 0, dagildi: {}, kucukler: {}, ...JSON.parse(localStorage.getItem(ANAHTAR) ?? "{}") });
 const yaz = (d: Durum) => localStorage.setItem(ANAHTAR, JSON.stringify(d));
 
 const SINAVLAR = [
@@ -40,7 +41,7 @@ const MIKRO: Satir[] = [
   ["Maliyetler", "Marjinal maliyet grafiğini kendi cümlenle açıkla", "ozetle", 10, "61-64"],
   ["Tam rekabet", "Slayt 65-74'ü oku, kâr maksimizasyonu koşulunu yaz", "oku", 15, "65-74"],
   ["Tam rekabet", "Kısa dönem denge sorularından 3'ünü çöz", "soru_coz", 15, "75-78"],
-  ["Tekrar", "Esneklik ve denge quizlerini yeniden çöz", "tekrar", 15, "1-30"],
+  ["Tekrar", "Esneklik ve denge sorularını yeniden çöz", "tekrar", 15, "1-30"],
 ];
 
 const ISTATISTIK: Satir[] = [
@@ -51,7 +52,7 @@ const ISTATISTIK: Satir[] = [
   ["Örnekleme", "Merkezi limit teoremini 3 cümleyle özetle", "ozetle", 10, "29-34"],
   ["Örnekleme", "Güven aralığı sorularından 2'sini çöz", "soru_coz", 15, "35-40"],
   ["Hipotez testi", "Slayt 41-50'yi oku, H0 ve H1'i bir örnekle yaz", "oku", 15, "41-50"],
-  ["Tekrar", "Olasılık ve dağılım quizlerini yeniden çöz", "tekrar", 15, "1-28"],
+  ["Tekrar", "Olasılık ve dağılım sorularını yeniden çöz", "tekrar", 15, "1-28"],
 ];
 
 const ADIMLAR: SiradakiAdim[] = [
@@ -62,7 +63,7 @@ const ADIMLAR: SiradakiAdim[] = [
 const gercekBugun = () => yerelTarih(new Date());
 const bugunu = (d: Durum) => gunEkle(gercekBugun(), d.gunKaydir);
 const sinavTarihi = (s: (typeof SINAVLAR)[number]) => gunEkle(gercekBugun(), s.gunSonra);
-const anaId = (id: string) => id.replace(/-k$/, ""); // küçültülmüş adım asıl adımı sayar
+const KUCUK = "-k"; // küçük adımın kimliği: asıl adım id + "-k"
 
 // Bugünden önce bitmemiş adımlar bugünden sınavın önceki gününe eşit dağıtılır.
 // Bugün bitenler de sayılır ki bir adım bitince yarının adımları bugüne kaymasın.
@@ -79,13 +80,22 @@ function plan(d: Durum) {
   return yerlesim.sort((a, b) => a.gun.localeCompare(b.gun));
 }
 
+// Backend gibi: "Odağım dağıldı" ile açılan küçük adım bitene kadar sıradaki odur (yenilemede kaybolmaz).
+// Küçük adım bitince asıl adım bitmiş sayılmaz, "devam" olarak sıradaki kalır (batu'nun #27 kararı).
+function siradaki(d: Durum, adim: SiradakiAdim | undefined): SiradakiAdim | null {
+  if (!adim) return null;
+  const kucuk = d.kucukler[adim.id];
+  if (kucuk && !(adim.id + KUCUK in d.bitenler)) return { ...adim, id: adim.id + KUCUK, metin: kucuk, ai_tahmini_dk: 5 };
+  return adim;
+}
+
 export const demo = {
   bugun(): BugunCevabi {
     const d = oku();
     const bugunkuler = plan(d).filter((p) => p.gun === bugunu(d));
     const bekleyen = bugunkuler.filter((p) => !p.bitti);
     return {
-      siradaki: bekleyen[0]?.adim ?? null,
+      siradaki: siradaki(d, bekleyen[0]?.adim),
       bugun: bugunkuler.map((p) => ({ ...p.adim, durum: p.bitti ? "bitti" : "bekliyor" })),
       toplam_dk: bekleyen.reduce((t, p) => t + p.adim.ai_tahmini_dk, 0),
       plan_mesaji:
@@ -103,14 +113,19 @@ export const demo = {
   dagildi(id: string): DagildiCevabi {
     const d = oku();
     d.dagildi[id] = (d.dagildi[id] ?? 0) + 1;
+    if (d.dagildi[id] > 1 || id.endsWith(KUCUK)) {
+      yaz(d);
+      return { mola_dk: 3 };
+    }
+    const metin = "Yalnızca ilk 4 sayfaya göz at, bir cümle not al";
+    d.kucukler[id] = metin;
     yaz(d);
-    if (d.dagildi[id] > 1) return { mola_dk: 3 };
-    return { kucuk_adim: { id: `${anaId(id)}-k`, metin: "Yalnızca ilk 4 sayfaya göz at, bir cümle not al", ai_tahmini_dk: 5 } };
+    return { kucuk_adim: { id: id + KUCUK, metin, ai_tahmini_dk: 5 } };
   },
 
   bitir(id: string, basladiAt: string | null): BitirCevabi {
     const d = oku();
-    d.bitenler[anaId(id)] = bugunu(d);
+    d.bitenler[id] = bugunu(d);
     yaz(d);
     const gercek = basladiAt ? Math.max(1, Math.round((Date.now() - Date.parse(basladiAt)) / 60_000)) : 12;
     return { gercek_dk: gercek, puan: 10, bonus_puan: 5, tahmin_isabeti: 0.83, quiz: [] };
