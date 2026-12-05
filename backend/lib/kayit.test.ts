@@ -27,3 +27,9 @@ test('satır: boşluk kırpılır, e-posta küçük harfe, günler tekil ve sır
     ad: 'Ayşe', eposta: 'ayse@ornek.edu.tr', riza_surumu: 'v1', uygun_gunler: [1, 3, 5],
   });
 });
+
+test('e-postanın başında/sonunda boşluk kabul edilir ve kırpılır', () => {
+  const govde = { ...temel, eposta: '  Ayse@Ornek.EDU.tr \t' };
+  assert.deepEqual(dogrula(govde, KAYIT_SEMA), []);
+  assert.equal(kayitSatiri(govde).eposta, 'ayse@ornek.edu.tr');
+});

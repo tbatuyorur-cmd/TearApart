@@ -1,0 +1,340 @@
+{
+  "konular": [
+    {
+      "ad": "Bölüm 1: Çizge Teorisi ve Ağ Terminolojisi",
+      "adimlar": [
+        {
+          "metin": "Sayfa 3'ü oku: Königsberg köprü sorusunu ve düğüm derecelerini (3,5,3,3) kendi cümlenle yaz.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 2,
+          "sayfalar": "3"
+        },
+        {
+          "metin": "Sayfa 3'teki Euler Çevrimi ve Euler Yolu teoremlerini iki cümleyle yaz: hangi derece koşulu hangisini sağlar.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 2,
+          "sayfalar": "3"
+        },
+        {
+          "metin": "Sayfa 3-4'teki Königsberg örneğinde derece sayımını yap ve neden Euler çevrimi olmadığını açıkla.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "3"
+        },
+        {
+          "metin": "Sayfa 4'teki komşuluk ve insidans matrisi tanımlarını oku; yönlü insidans matrisinde her sütunda bir +1 ve bir -1 olduğunu kendi örneğinle göster.",
+          "tur": "oku",
+          "ai_tahmini_dk": 12,
+          "zorluk": 3,
+          "sayfalar": "4"
+        },
+        {
+          "metin": "Sayfa 4'teki yürüyüş, iz, yol, zincir ve döngü tablosunu 5 cümlelik bir tabloya dönüştür, her birinde tekrar kuralını yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 10,
+          "zorluk": 2,
+          "sayfalar": "4"
+        },
+        {
+          "metin": "Sayfa 4'teki Euler ve Hamilton grafiği farkını 3 maddede yaz ve TSP'nin neden NP-Tam olduğunu bir cümleyle belirt.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "4"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 2: MCNFP ve Birleşik Çatı",
+      "adimlar": [
+        {
+          "metin": "Sayfa 5'teki MCNFP amaç fonksiyonunu ve akış korunumu kısıtını oku; x_ij, c_ij ve b_i değişkenlerinin anlamını kendi cümlenle yaz.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "5"
+        },
+        {
+          "metin": "Sayfa 5'teki kaynak, aktarma ve hedef düğüm tablosunu 3 satırlık özet olarak yaz; her biri için b_i işaretini belirt.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 2,
+          "sayfalar": "5"
+        },
+        {
+          "metin": "Sayfa 5-6'daki kukla düğüm kuralını oku ve arz fazlası için b_D = -(Toplam Arz - Toplam Talep) formülünü kendi örneğinle uygula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 3,
+          "sayfalar": "5-6"
+        },
+        {
+          "metin": "Sayfa 6'daki slayt örneğinde toplam arz (18), toplam talep (14) ve kukla hedef b_D = -4 değerlerini kendi hesabınla doğrula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "6"
+        },
+        {
+          "metin": "Sayfa 6'daki TUM tanımını ve insidans matrisinin TUM ispatının 3 adımını kendi cümlelerinle yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 12,
+          "zorluk": 4,
+          "sayfalar": "6"
+        },
+        {
+          "metin": "Sayfa 7'deki tam sayı özelliğini oku ve b vektörü tam sayıysa LP çözümünün neden tam sayı çıktığını Cramer kuralı ile iki cümlede açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 4,
+          "sayfalar": "7"
+        },
+        {
+          "metin": "Sayfa 7'deki birleşik indirgeme tablosunda En Kısa Yol ve Atama problemlerinin b_i ve U_ij değerlerini karşılaştırarak tabloyu kendi cümlelerinle doldur.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 3,
+          "sayfalar": "7"
+        },
+        {
+          "metin": "Sayfa 7'deki Network Simplex optimallik koşullarını (L ve U setleri için c̄ işaretleri) iki madde halinde yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 4,
+          "sayfalar": "7"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 3: Maksimum Akış ve Minimum Kesme",
+      "adimlar": [
+        {
+          "metin": "Sayfa 8'deki MFP doğrusal programlama modelini oku; eğrilik simetrisi x(i,j) = -x(j,i) kuralını bir örnekle açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "8"
+        },
+        {
+          "metin": "Sayfa 8'deki s-t kesmesi ve kesme kapasitesi tanımını yaz; T'den S'ye giden ayrıtların neden eklenmediğini bir cümleyle belirt.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "8"
+        },
+        {
+          "metin": "Sayfa 8'deki Max-Flow Min-Cut teoremini kendi cümlenle yaz ve bir örnek ağda iki farklı kesme kapasitesi hesaplayıp en küçüğünü bul.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 4,
+          "sayfalar": "8"
+        },
+        {
+          "metin": "Sayfa 9'daki kalan çizge kavramını oku; ileri ve geri kalan kapasite formüllerini r_ij = U_ij - f_ij ve r_ji = f_ij olarak kendi sözlerinle yaz.",
+          "tur": "oku",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "9"
+        },
+        {
+          "metin": "Sayfa 9'daki Ford-Fulkerson 5 iterasyonunu sırayla kendi kağıdında izle: her iterasyonda yolu, darboğazı ve birikmiş akışı yaz.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 4,
+          "sayfalar": "9"
+        },
+        {
+          "metin": "Sayfa 9-10'daki Edmonds-Karp BFS adımlarını oku ve her iterasyonda kuyruğun neden bu sırayla değiştiğini bir cümleyle açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 4,
+          "sayfalar": "9-10"
+        },
+        {
+          "metin": "Sayfa 10'daki algoritma karşılaştırma matrisini 4 satır halinde özetle: yol seçim kriteri ve karmaşıklık.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "10"
+        },
+        {
+          "metin": "Sayfa 10'daki Gurobi kodunu oku; x_51 dolaşım yayının neden amaç fonksiyonunda kullanıldığını bir cümleyle yaz.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 10,
+          "zorluk": 4,
+          "sayfalar": "10"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 4: Minimum Kapsayan Ağaç",
+      "adimlar": [
+        {
+          "metin": "Sayfa 11'deki kapsayan ağaç özelliklerini (n-1 ayrıt, tek yol, tek döngü) 3 maddede yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 2,
+          "sayfalar": "11"
+        },
+        {
+          "metin": "Sayfa 11'deki DFJ alt tur engelleme kısıtlarını oku ve |S| için 2 ile n-1 arasındaki sınırın nedenini bir cümleyle açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 10,
+          "zorluk": 4,
+          "sayfalar": "11"
+        },
+        {
+          "metin": "Sayfa 12'deki Prim algoritmasının 3 adımını kendi cümlelerinle yaz; bir örnek 4 düğümlü grafta Prim'i adım adım uygula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 3,
+          "sayfalar": "12"
+        },
+        {
+          "metin": "Sayfa 12'deki Kruskal algoritmasını ve Union-Find mantığını oku; aynı 4 düğümlü örnekte Kruskal'ı uygula ve sonucu Prim ile karşılaştır.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 4,
+          "sayfalar": "12"
+        },
+        {
+          "metin": "Sayfa 13'teki kampüs kablolama örneğinin 6 ayrıtını ve toplam 23 birimlik sonucunu doğrula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "13"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 5: En Kısa Yol Problemleri",
+      "adimlar": [
+        {
+          "metin": "Sayfa 14'teki SPP doğrusal programlama modelini oku; kaynak, hedef ve ara düğümler için b_i değerlerini yaz.",
+          "tur": "oku",
+          "ai_tahmini_dk": 8,
+          "zorluk": 2,
+          "sayfalar": "14"
+        },
+        {
+          "metin": "Sayfa 14'teki Dijkstra tanımını ve etiket [u_j, i, s_j] yapısını 3 cümleyle özetle.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "14"
+        },
+        {
+          "metin": "Sayfa 14'teki Dijkstra tablosunu adım adım takip et: her pivot seçiminde hangi düğümün kalıcı olduğunu ve etiketlerin nasıl güncellendiğini kağıtta göster.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 4,
+          "sayfalar": "14"
+        },
+        {
+          "metin": "Sayfa 14'teki Floyd-Warshall üçgen eşitsizliği testini oku ve 3 düğümlü örnekte bir iterasyonu elle uygula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 4,
+          "sayfalar": "14"
+        },
+        {
+          "metin": "Sayfa 15'teki güvenilir rota logaritmik dönüşümünü oku ve w_ij = -ln(p_ij) ≥ 0 olduğunu bir cümleyle açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 8,
+          "zorluk": 4,
+          "sayfalar": "15"
+        },
+        {
+          "metin": "Sayfa 15'teki RentCar ekipman yenileme örneğini oku ve DAG yapısının neden döngüsüz olduğunu bir cümleyle belirt.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "15"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 6: CPM ve PERT",
+      "adimlar": [
+        {
+          "metin": "Sayfa 16'daki AoA ve AoN farkını ve kukla faaliyetlerin iki rolünü 4 maddede yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 8,
+          "zorluk": 3,
+          "sayfalar": "16"
+        },
+        {
+          "metin": "Sayfa 16'daki ileri ve geri hesap formüllerini (ET, LT) oku; küçük bir 4 düğümlü ağda ET ve LT değerlerini hesapla.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 15,
+          "zorluk": 4,
+          "sayfalar": "16"
+        },
+        {
+          "metin": "Sayfa 17'deki TF, FF, IntF ve IndF formüllerini tablo halinde yaz; FF ≤ TF ilişkisinin nedenini bir cümleyle açıkla.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 10,
+          "zorluk": 4,
+          "sayfalar": "17"
+        },
+        {
+          "metin": "Sayfa 17'deki proje hızlandırma doğrusal modelini oku ve k_ij maliyet eğimi formülünü bir örnekle hesapla.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 4,
+          "sayfalar": "17"
+        },
+        {
+          "metin": "Sayfa 18'deki PERT beklenen süre ve varyans formüllerini oku; üç tahminli bir faaliyet için μ ve σ² değerlerini hesapla.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 3,
+          "sayfalar": "18"
+        },
+        {
+          "metin": "Sayfa 19'daki PERT sayısal çözümünü (μ=22, σ²=1.167) takip et; z = -0.9258 ve P = 0.1788 değerlerini normal tablosundan doğrula.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 4,
+          "sayfalar": "19"
+        },
+        {
+          "metin": "Sayfa 19'daki yol yakınsama yanlılığını (Jensen eşitsizliği) oku ve neden PERT'in proje süresini olduğundan kısa tahmin ettiğini bir cümleyle açıkla.",
+          "tur": "oku",
+          "ai_tahmini_dk": 8,
+          "zorluk": 5,
+          "sayfalar": "19"
+        }
+      ]
+    },
+    {
+      "ad": "Bölüm 7: Sınav Tuzakları ve Formül Matrisi",
+      "adimlar": [
+        {
+          "metin": "Sayfa 20'deki 8 kritik hatayı oku ve her birini kendi cümlenle yeniden yaz.",
+          "tur": "ozetle",
+          "ai_tahmini_dk": 10,
+          "zorluk": 3,
+          "sayfalar": "20"
+        },
+        {
+          "metin": "Sayfa 20'deki Dijkstra negatif ayrıt yanılgısı örneğini bir 3 düğümlü grafta deneyerek sabit K eklemenin neden yanlış olduğunu göster.",
+          "tur": "soru_coz",
+          "ai_tahmini_dk": 12,
+          "zorluk": 4,
+          "sayfalar": "20"
+        },
+        {
+          "metin": "Sayfa 21'deki hızlı formül tablosunu oku ve her satır için bir örnek soru yazarak kendini test et.",
+          "tur": "tekrar",
+          "ai_tahmini_dk": 15,
+          "zorluk": 3,
+          "sayfalar": "21"
+        }
+      ]
+    }
+  ]
+}

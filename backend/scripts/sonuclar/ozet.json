@@ -1,0 +1,50 @@
+[
+  {
+    "model": "meta/muse-ember",
+    "gorev": "syllabus_cikar",
+    "sure": 3065,
+    "giris": 817,
+    "cikis": 3843,
+    "maliyet": 0.0020032,
+    "konu": 11,
+    "adim": 0,
+    "sema_hatasi": 0,
+    "ilk_hata": ""
+  },
+  {
+    "model": "meta/muse-ember",
+    "gorev": "adimlara_bol",
+    "sure": 7232,
+    "giris": 59269,
+    "cikis": 5679,
+    "maliyet": 0.003078208,
+    "konu": 7,
+    "adim": 34,
+    "sema_hatasi": 0,
+    "ilk_hata": ""
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "gorev": "syllabus_cikar",
+    "sure": 3018,
+    "giris": 1624,
+    "cikis": 1313,
+    "maliyet": 0.0008189,
+    "konu": 11,
+    "adim": 0,
+    "sema_hatasi": 0,
+    "ilk_hata": ""
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "gorev": "adimlara_bol",
+    "sure": 3176,
+    "giris": 46585,
+    "cikis": 5197,
+    "maliyet": 0.007257,
+    "konu": 7,
+    "adim": 43,
+    "sema_hatasi": 18,
+    "ilk_hata": "$.konular[1].adimlar[4].zorluk: 4 > 3"
+  }
+]

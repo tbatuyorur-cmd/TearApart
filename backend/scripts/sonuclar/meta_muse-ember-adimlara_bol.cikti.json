@@ -1,0 +1,277 @@
+{
+  "konular": [
+    {
+      "ad": "Çizge Teorisi ve Ağ Terminolojisi",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 10,
+          "metin": "Oku: Sayfa 3-3'ü oku, Königsberg sorusunu ve 4 düğümün derecelerini (3,5,3,3) listele (bitiş: 4 derecelik liste defterde).",
+          "sayfalar": "3-3",
+          "tur": "oku",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 3-4'ü özetle, Euler çevrimi ve Euler yolunun derece şartlarını yan yana tabloya yaz (bitiş: Çift şartı ve 2 tek düğüm şartı tabloda dolu).",
+          "sayfalar": "3-4",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 3-4'teki komşuluk ve insidans matrislerinin 3 farkını kapatıp kendi cümlenle yaz (bitiş: 3 farkın yazılı olduğu liste hazır).",
+          "sayfalar": "3-4",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 10,
+          "metin": "Oku: Sayfa 4-4'ü oku, Walk, Trail, Path ve Cycle tanımlarını tekrar kurallarıyla eşleştirerek yaz (bitiş: 4 tanımın yanında tekrar kuralı var).",
+          "sayfalar": "4-4",
+          "tur": "oku",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 4-4'teki Euler ve Hamilton ayrımına göre Königsberg grafında Euler yolu ve çevrimi olup olmadığını derece sayarak çöz (bitiş: Cevap ve 2 cümlelik gerekçe yazılı).",
+          "sayfalar": "4-4",
+          "tur": "soru_coz",
+          "zorluk": 2
+        }
+      ]
+    },
+    {
+      "ad": "Minimum Maliyetli Ağ Akışı (MCNFP), TUM ve Ağ Simpleks",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Oku: Sayfa 5-5'teki MCNFP formülünü oku, xij, cij, bi, Lij ve Uij sembollerinin anlamını birer cümleyle yaz (bitiş: 5 sembolün tanımı yazılı).",
+          "sayfalar": "5-5",
+          "tur": "oku",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 5-6'yı özetle, kaynak, aktarma ve hedef düğümlerini bi işaretleriyle tabloya yaz (bitiş: 3 düğüm tipi ve bi şartı tabloda).",
+          "sayfalar": "5-6",
+          "tur": "ozetle",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 6-6'daki Slayt Örneğini çöz, Toplam Arz 18, Toplam Talep 14 ve Dengesizlik 4 hesabını yapıp bD=-4 değerini yaz (bitiş: 3 hesabın sonucu ve kukla düğüm kararı yazılı).",
+          "sayfalar": "6-6",
+          "tur": "soru_coz",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 6-7'deki TUM tanımını ve Birleşik İndirgeme Çatısı tablosunu özetle, SPP, MFP ve Ulaştırma problemlerinin bi dengelerini yaz (bitiş: 3 problemin dengesi listede).",
+          "sayfalar": "6-7",
+          "tur": "ozetle",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 7-7'deki Ağ Simpleks optimallik koşullarına göre L ve U setlerindeki yayları kontrol eden bir soruyu çöz (bitiş: Hangi koşulun bozulduğu ve pivot yayının cevabı yazılı).",
+          "sayfalar": "7-7",
+          "tur": "soru_coz",
+          "zorluk": 3
+        }
+      ]
+    },
+    {
+      "ad": "Maksimum Akış, Min-Cut ve Artırıcı Yol Algoritmaları",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Oku: Sayfa 8-8'deki MFP LP modelini oku, amaç fonksiyonunu ve ara düğüm korunum kısıtını kendi cümlenle yaz (bitiş: Amaç ve kısıt 2 satırda formüle edilmiş).",
+          "sayfalar": "8-8",
+          "tur": "oku",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 8-8'deki Max-Flow Min-Cut Teoremini özetle, kesme kapasitesinde sadece S->T yönünün toplandığını bir örnekle yaz (bitiş: Teorem formülü ve yön kuralı yazılı).",
+          "sayfalar": "8-8",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 9-9'daki Ford-Fulkerson iterasyonlarını adım adım çöz, her iterasyonda yol, darboğaz ve kümülatif akışı tabloya yaz (bitiş: 5 iterasyon ve sonuç 60 birim tabloda).",
+          "sayfalar": "9-9",
+          "tur": "soru_coz",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Özetle: Sayfa 10-12'yi özetle, Edmonds-Karp, Dinic ve Push-Relabel algoritmalarını yol seçim kriteri ve karmaşıklıklarına göre karşılaştır (bitiş: 4 algoritmalık karşılaştırma tablosu dolu).",
+          "sayfalar": "10-12",
+          "tur": "ozetle",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 8-10'daki bir ağ için min-cut kesmesini bul ve ters yönlü ayrıtları eklemeden kesme kapasitesini hesaplayarak maksimum akışla eşitle (bitiş: Kesme kapasitesi ve eşitsizliğin doğru olduğu yazılı).",
+          "sayfalar": "8-10",
+          "tur": "soru_coz",
+          "zorluk": 3
+        }
+      ]
+    },
+    {
+      "ad": "Minimum Kapsayan Ağaç (MST), DFJ, Prim ve Kruskal",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 10,
+          "metin": "Oku: Sayfa 13-13'ü oku, kapsayan ağacın n-1 ayrıt, tek basit yol ve temel döngü özelliklerini listele (bitiş: 3 özellik defterde).",
+          "sayfalar": "13-13",
+          "tur": "oku",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 13-13'teki DFJ alt tur engelleme kısıtlarını özetle, Ayrıt Sayısı kısıtını ve 2^n-2 kısıt sayısını yaz (bitiş: 2 kısıt formülü yazılı).",
+          "sayfalar": "13-13",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Oku: Sayfa 14-14'ü oku, Prim algoritmasının bağlı küme C büyütme adımlarını ve Kruskal algoritmasının ayrıt sıralama adımlarını sırayla yaz (bitiş: İki algoritmanın 3'er adımı ayrı ayrı yazılı).",
+          "sayfalar": "14-14",
+          "tur": "oku",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 14-15'i özetle, Prim ve Kruskal'ı yoğun ve seyrek graflarda hangisinin uygun olduğuna göre karşılaştır (bitiş: 2 satırlık kullanım kararı yazılı).",
+          "sayfalar": "14-15",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 15-15'teki Kampüs Kablolama Örneğini çöz, seçilen 6 ayrıtın toplamını 4+4+2+3+5+5=23 birim olarak doğrula (bitiş: Toplam 23 birim hesabı ve seçilen ayrıtlar yazılı).",
+          "sayfalar": "15-15",
+          "tur": "soru_coz",
+          "zorluk": 2
+        }
+      ]
+    },
+    {
+      "ad": "En Kısa Yol (SPP), Dijkstra, Floyd ve Özel Dönüşümler",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Oku: Sayfa 16-16'daki SPP LP formülünü oku, kaynakta +1, hedefte -1 ve diğer düğümlerde 0 dengesini işaretle (bitiş: 3 denge değeri formülün yanında yazılı).",
+          "sayfalar": "16-16",
+          "tur": "oku",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 16-16'daki Dijkstra tablosunu iterasyon iterasyon çöz, A'dan H'ye her pivotta kalıcı etiketi işaretle (bitiş: Pivot sırası A,C,D,E,B,G,F,H tabloda dolu).",
+          "sayfalar": "16-16",
+          "tur": "soru_coz",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 17-17'deki Floyd-Warshall üçgen eşitsizliği testini özetle, dik+dkj< dij koşulunu ve negatif döngü kontrolünü yaz (bitiş: Test ve d_ii<0 kontrolü yazılı).",
+          "sayfalar": "17-17",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 18-18'i özetle, Ekipman Yenileme ve En Güvenilir Rota problemlerinde w_ij=-ln(p_ij) dönüşümünü 3 adımda yaz (bitiş: 3 adımlık dönüşüm zinciri yazılı).",
+          "sayfalar": "18-18",
+          "tur": "ozetle",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 16-16'daki Dijkstra sonucunu çöz, etiketleri geriye izleyerek en kısa yolu H-F-G-E-D-C-A ve mesafeyi 11 birim olarak doğrula (bitiş: Yol sırası ve 11 birim cevabı yazılı).",
+          "sayfalar": "16-16",
+          "tur": "soru_coz",
+          "zorluk": 2
+        }
+      ]
+    },
+    {
+      "ad": "Proje Çizelgeleme: CPM, Bolluk, Crashing ve PERT",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Oku: Sayfa 19-19'u oku, AoA ve AoN farkını ve kukla faaliyetin 2 rolünü örnekleriyle yaz (bitiş: 2 rolün her biri 1 örnekle yazılı).",
+          "sayfalar": "19-19",
+          "tur": "oku",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 20-20'deki İleri ve Geri Hesabı çöz, ET formülünü ileriye ve LT formülünü geriye uygulayarak kritik faaliyetin 3 şartını kontrol et (bitiş: ET, LT ve 3 şartın kontrolü yazılı).",
+          "sayfalar": "20-20",
+          "tur": "soru_coz",
+          "zorluk": 3
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Özetle: Sayfa 20-21'i özetle, TF, FF, IntF ve IndF bolluk formüllerini tabloya yaz ve FF<=TF ilişkisini işaretle (bitiş: 4 formül ve ilişki tabloda).",
+          "sayfalar": "20-21",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Özetle: Sayfa 21-22'yi özetle, Crashing eğimi k_ij formülünü ve PERT beklenen süre ((a+4m+b)/6) ile varyans (((b-a)/6)^2) formüllerini yaz (bitiş: 3 formül defterde).",
+          "sayfalar": "21-22",
+          "tur": "ozetle",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 22-23'teki PERT Örneğini çöz, mu=22, sigma=1.0803 ile 21 haftada tamamlanma olasılığı %17.88 ve %95 kesinlik için 23.77 haftayı hesapla (bitiş: Z=-0.9258 ve 23.77 hafta cevapları yazılı).",
+          "sayfalar": "22-23",
+          "tur": "soru_coz",
+          "zorluk": 3
+        }
+      ]
+    },
+    {
+      "ad": "Sınav Stratejileri, Tuzaklar ve Formül Matrisi",
+      "adimlar": [
+        {
+          "ai_tahmini_dk": 10,
+          "metin": "Oku: Sayfa 24-24'teki 8 Kritik Hatayı oku, 1-4 numaralı hataları kendi cümlenle 4 satırda yaz (bitiş: 4 hatanın doğrusu yazılı).",
+          "sayfalar": "24-24",
+          "tur": "oku",
+          "zorluk": 1
+        },
+        {
+          "ai_tahmini_dk": 12,
+          "metin": "Oku: Sayfa 24-25'teki Formül Matrisini oku, her satırı Anahtar Formül ve Algoritma & Karmaşıklık diye ikiye bölerek yeniden yaz (bitiş: 9 satırlık 2 sütunlu özet hazır).",
+          "sayfalar": "24-25",
+          "tur": "oku",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Tekrar: Sayfa 24-25'i tekrar et, matrizi kapatıp Euler, MCNFP, Min-Cut ve PERT formüllerini ezberden yazmaya çalış (bitiş: Kapatıp yazdığın liste ile matris karşılaştırılmış ve eksikler işaretli).",
+          "sayfalar": "24-25",
+          "tur": "tekrar",
+          "zorluk": 2
+        },
+        {
+          "ai_tahmini_dk": 15,
+          "metin": "Çöz: Sayfa 24-24'teki tuzakları çöz, Min-Cut ters ayrıt, Dijkstra negatif ayrıt, TF paylaşımı ve Euler/Hamilton karmaşıklığı sorularını doğru cevaplarıyla yaz (bitiş: 4 tuzağın doğru cevabı yazılı).",
+          "sayfalar": "24-24",
+          "tur": "soru_coz",
+          "zorluk": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 // POST /api/kullanici isteğinin şeması ve veritabanına yazılacak satıra çevrilmesi (#31).
 import { dizi, metin, nesne, tam } from './sema.ts';
 
-// Veritabanındaki kullanicilar_eposta_bicim kısıtıyla aynı kural.
-const EPOSTA = '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$';
+// Veritabanındaki kullanicilar_eposta_bicim kısıtıyla aynı kural. Baştaki/sondaki boşluğa izin verilir:
+// kayitSatiri() kırpıp küçük harfe çevirdikten sonra veritabanına gider.
+const EPOSTA = '^\\s*[^@\\s]+@[^@\\s]+\\.[^@\\s]+\\s*$';
 
 export const KAYIT_SEMA = nesne(
   {
