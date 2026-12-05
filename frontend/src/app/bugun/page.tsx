@@ -136,7 +136,7 @@ export default function Bugun() {
               </p>
               <h1 className="font-baslik mt-2 text-[26px] leading-snug font-semibold">{adim.metin}</h1>
               <p className="mt-3 text-soluk">
-                ~{adim.ai_tahmini_dk} dk · Slayt {adim.sayfalar}
+                ~{adim.ai_tahmini_dk} dk · s. {adim.sayfalar}
               </p>
 
               {asama === "hazir" && <EgersePlani adimId={adim.id} />}

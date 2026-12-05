@@ -1,57 +1,114 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Piyon } from "@/components/Piyon";
+import { useEffect, useState } from "react";
+import { BelgelerAdimi, type DersBelgeleri } from "@/components/kurulum/BelgelerAdimi";
+import { DerslerAdimi, type EklenenDers } from "@/components/kurulum/DerslerAdimi";
+import { KayitAdimi, type KayitBilgisi } from "@/components/kurulum/KayitAdimi";
+import { KonularAdimi } from "@/components/kurulum/KonularAdimi";
+import { MusaitlikAdimi } from "@/components/kurulum/MusaitlikAdimi";
+import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
+import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
 import { kullaniciIdYaz } from "@/lib/kullanici";
+import type { Konu, SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
 
-// Gerçek kurulum akışı (rıza, ders, PDF, konu düzeltme) #13'te; şimdilik avatar seçimi + demo.
+// Kurulum akışı (#13): kayıt + rıza → müsaitlik → dersler → PDF'ler → konu düzeltme → /bugun.
+// kullanici_id ancak kurulum bitince tarayıcıya yazılır; yarıda kalırsa giriş ekranı kuruluma geri getirir.
+// shortcut: ara durum yalnızca bellekte; sayfa yenilenirse kurulum baştan başlar. Sorun olursa sessionStorage'a taşı.
 export default function Kurulum() {
   const router = useRouter();
-  const [secili, setSecili] = useState<string>(AVATARLAR[0].kod);
+  const [adim, setAdim] = useState(1);
+  const [kayit, setKayit] = useState<KayitBilgisi | null>(null);
+  const [kullaniciId, setKullaniciId] = useState<string | null>(null);
+  const [dersler, setDersler] = useState<EklenenDers[]>([]);
+  const [belgeler, setBelgeler] = useState<Record<string, DersBelgeleri>>({});
 
-  function demoIleBasla() {
-    avatarYaz(secili);
-    kullaniciIdYaz("demo");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [adim]);
+
+  function bitir(id: string, avatar: string) {
+    avatarYaz(avatar);
+    kullaniciIdYaz(id);
     router.push("/bugun");
   }
 
+  async function belgeYukle(dersId: string, tur: "syllabus" | "slayt", dosya: File) {
+    const cevap = await api.belge<SyllabusCevabi | SlaytCevabi>(dersId, tur, dosya);
+    setBelgeler((b) => {
+      const eski = b[dersId] ?? { slaytlar: [] };
+      const yeni: DersBelgeleri = {
+        ...eski,
+        ...(tur === "syllabus"
+          ? { syllabus: { dosya: dosya.name, konuSayisi: cevap.konular.length } }
+          : { slaytlar: [...eski.slaytlar, { dosya: dosya.name, adim: (cevap as SlaytCevabi).adim_sayisi }] }),
+        konular: cevap.konular, // her yükleme dersin güncel listesini döner (#45); konu ekranı son geleni gösterir
+      };
+      return { ...b, [dersId]: yeni };
+    });
+    return cevap;
+  }
+
+  const ilkKonular: Record<string, Konu[]> = Object.fromEntries(
+    Object.entries(belgeler).flatMap(([id, b]) => (b.konular?.length ? [[id, b.konular]] : [])),
+  );
+
   return (
-    <main className="flex flex-1 flex-col justify-end gap-8 px-6 pb-10">
-      <div>
-        <h1 className="font-baslik text-[40px] leading-tight font-semibold">TearApart</h1>
-        <p className="mt-3 text-lg text-soluk">
-          Dersini 15 dakikalık adımlara bölelim. Her adım, sınav bossuna bir vuruş.
-        </p>
-      </div>
+    <main className="flex flex-1 flex-col gap-7 px-6 pt-12 pb-10">
+      {adim === 1 && (
+        <KayitAdimi
+          ilk={kayit}
+          devam={(k) => {
+            setKayit(k);
+            setAdim(2);
+          }}
+          demoyuAc={() => bitir(DEMO_KULLANICI_ID, AVATARLAR[0].kod)}
+        />
+      )}
 
-      <fieldset>
-        <legend className="font-bold">Piyonunu seç</legend>
-        <div className="mt-3 grid grid-cols-4 gap-3">
-          {AVATARLAR.map((a) => (
-            <button
-              key={a.kod}
-              type="button"
-              aria-pressed={secili === a.kod}
-              aria-label={a.ad}
-              onClick={() => setSecili(a.kod)}
-              className={`flex justify-center rounded-kart border-2 bg-yuzey py-3 transition-colors ${
-                secili === a.kod ? "border-yesil bg-yesil-acik" : "border-cizgi"
-              }`}
-            >
-              <Piyon renk={a.renk} className="h-12 w-9" />
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {adim === 2 && kayit && (
+        <MusaitlikAdimi
+          geri={() => setAdim(1)}
+          gonder={async (m) => {
+            const { ad, eposta, riza_surumu } = kayit;
+            const { kullanici_id } = await api.kayit({ ad, eposta, riza_surumu, ...m });
+            setKullaniciId(kullanici_id);
+            setAdim(3);
+          }}
+        />
+      )}
 
-      <button
-        onClick={demoIleBasla}
-        className="rounded-kart bg-yesil py-4 text-lg font-bold text-white active:bg-yesil-koyu"
-      >
-        Demo ile başla
-      </button>
+      {adim === 3 && kullaniciId && (
+        <DerslerAdimi
+          dersler={dersler}
+          dersEkle={async (ad, sinavlar) => {
+            const c = await api.ders({ kullanici_id: kullaniciId, ad, sinavlar });
+            setDersler((d) => [...d, { ders_id: c.ders_id, ad, sinavlar: c.sinavlar }]);
+          }}
+          devam={() => setAdim(4)}
+        />
+      )}
+
+      {adim === 4 && kullaniciId && kayit && (
+        <BelgelerAdimi
+          dersler={dersler}
+          belgeler={belgeler}
+          yukle={belgeYukle}
+          devam={() => (Object.keys(ilkKonular).length ? setAdim(5) : bitir(kullaniciId, kayit.avatar))}
+        />
+      )}
+
+      {adim === 5 && kullaniciId && kayit && (
+        <KonularAdimi
+          dersler={dersler}
+          ilkKonular={ilkKonular}
+          kaydet={async (listeler) => {
+            for (const [dersId, konular] of Object.entries(listeler)) await api.konular(dersId, kullaniciId, konular);
+            bitir(kullaniciId, kayit.avatar);
+          }}
+        />
+      )}
     </main>
   );
 }

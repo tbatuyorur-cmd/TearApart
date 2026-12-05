@@ -14,6 +14,7 @@
   --color-gok-acik: #e3edf5; /* ikinci ders bloğu */
   --color-gok-orta: #c5d7e7;
   --color-mercan: #d9765e; /* yalnızca bossun can çubuğu */
+  --color-hata: #a8432c; /* hata metni, beyaz üstünde AA */
 
   --font-sans: var(--font-atkinson);
   --font-baslik: var(--font-fraunces);
