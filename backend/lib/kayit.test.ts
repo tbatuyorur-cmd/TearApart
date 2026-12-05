@@ -34,8 +34,9 @@ test('e-postanın başında/sonunda boşluk kabul edilir ve kırpılır', () => 
   assert.equal(kayitSatiri(govde).eposta, 'ayse@ornek.edu.tr');
 });
 
-test('şifre: en az 8 karakter; düz metin saklanmaz, özet doğrulanır', () => {
-  assert.deepEqual(dogrula({ ...temel, sifre: 'kisa' }, KAYIT_SEMA), ['$.sifre: en az 8 karakter']);
+test('şifre: uzunluk kuralı yok ama boş olamaz; düz metin saklanmaz, özet doğrulanır', () => {
+  assert.deepEqual(dogrula({ ...temel, sifre: 'a' }, KAYIT_SEMA), []);
+  assert.deepEqual(dogrula({ ...temel, sifre: '' }, KAYIT_SEMA), ['$.sifre: en az 1 karakter']);
   const { sifre_ozeti } = kayitSatiri(temel);
   assert.ok(!sifre_ozeti.includes('gizli-sifre'));
   assert.ok(sifreDogru('gizli-sifre', sifre_ozeti));

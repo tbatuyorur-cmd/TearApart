@@ -43,7 +43,7 @@ export function KayitAdimi({
     if (!ad.trim()) yeni.ad = "Sana nasıl seslenelim? Adını yaz.";
     if (!posta) yeni.eposta = "E-posta adresini yaz.";
     else if (!EPOSTA.test(posta) || posta.length > 254) yeni.eposta = "Bu e-posta adresi geçerli görünmüyor.";
-    if (sifre.length < 8) yeni.sifre = "Şifren en az 8 karakter olsun.";
+    if (!sifre) yeni.sifre = "Bir şifre yaz.";
     if (!okudum || !yurtDisi) yeni.riza = "Devam etmek için iki kutuyu da işaretlemen gerekiyor.";
     setHatalar(yeni);
     if (Object.keys(yeni).length === 0) {
@@ -156,9 +156,7 @@ export function KayitAdimi({
               temizle("sifre");
             }}
             hata={hatalar.sifre}
-            not="En az 8 karakter."
             type="password"
-            minLength={8}
             maxLength={128}
             autoComplete="new-password"
           />
