@@ -26,7 +26,7 @@ test('takvim: günlere yerleşir, sırayla döner; geçmiş sınav ve sığmayan
   assert.equal(cevap.bugun, '2026-12-07');
   assert.deepEqual(cevap.sinavlar, [{ ders: 'Mikroiktisat', tur: 'vize', tarih: '2026-12-10' }]);
   assert.deepEqual(cevap.adimlar.map((a) => `${a.id}@${a.planlanan_gun.slice(8)}`), ['a1@07', 'a2@07', 'a3@07', 'a4@08', 'a5@08', 'a6@08']);
-  assert.deepEqual(Object.keys(cevap.adimlar[0]).sort(), ['ai_tahmini_dk', 'ders', 'id', 'metin', 'planlanan_gun']);
+  assert.deepEqual(Object.keys(cevap.adimlar[0]).sort(), ['ai_tahmini_dk', 'ders', 'id', 'metin', 'planlanan_gun', 'tur']);
 });
 
 test('küçültülmüş adım ana adımın önüne geçer', () => {

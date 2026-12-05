@@ -66,6 +66,7 @@ export type TakvimAdimi = {
   id: string;
   ders: string;
   metin: string;
+  tur: AdimTuru; // "tekrar" adımları takvimde ayrı görünür
   ai_tahmini_dk: number;
   planlanan_gun: string;
 };

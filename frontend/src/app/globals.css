@@ -99,10 +99,11 @@ body {
 .anim-yuksel { animation: yuksel 1.6s ease-out forwards; }
 
 /* --- Takvim --- */
+/* İçerik baştan görünür; yalnızca hafifçe yerine oturur. */
 @keyframes belir {
-  from { opacity: 0; transform: translateY(8px); }
+  from { transform: translateY(6px); }
 }
-.anim-belir { animation: belir 0.45s ease-out both; }
+.anim-belir { animation: belir 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* Plan yeniden kurulunca bloklar yeni günlerine kayar (View Transitions). */
 ::view-transition-group(*) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }

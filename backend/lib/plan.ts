@@ -88,7 +88,7 @@ export function takvimCevabi(plan: KurulmusPlan) {
       .filter((s) => s.tarih >= plan.bugun)
       .map(({ ders, tur, tarih }) => ({ ders, tur, tarih })),
     adimlar: yerlesenler(plan).map((a) => ({
-      id: a.id, ders: a.ders, metin: a.metin, ai_tahmini_dk: a.ai_tahmini_dk, planlanan_gun: a.gun,
+      id: a.id, ders: a.ders, metin: a.metin, tur: a.tur, ai_tahmini_dk: a.ai_tahmini_dk, planlanan_gun: a.gun,
     })),
   };
 }
