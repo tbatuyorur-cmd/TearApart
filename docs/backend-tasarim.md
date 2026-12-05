@@ -74,7 +74,7 @@ Hepsi JSON. Hata olursa `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
 |---|---|---|---|
 | `POST /api/kullanici` | Kayıt (isim + e-posta) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
-| `POST /api/belge` | PDF yükler ve işler (bölüm 2) | form-data: `ders_id`, `tur`, `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
+| `POST /api/belge` | PDF yükler ve işler (bölüm 2) | form-data: `ders_id`, `tur`, `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi, konular}` |
 | `PUT /api/ders/:id/konular` | Öğrencinin düzelttiği konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
 | `GET /api/bugun` | Sıradaki adım + bugünün listesi; gerekiyorsa planı yeniden kurar | `?kullanici_id=` | `{siradaki, bugun: [...], toplam_dk, plan_mesaji?, sigmiyor?: {ders, oneri}}` |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcıyı başlatır | `{kullanici_tahmini_dk}` | `{basladi_at}` |
