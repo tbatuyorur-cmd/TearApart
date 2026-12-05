@@ -10,7 +10,7 @@ export const KAYIT_SEMA = nesne(
   {
     ad: metin({ minLength: 1, maxLength: 60 }),
     eposta: metin({ minLength: 3, maxLength: 254, pattern: EPOSTA }),
-    sifre: metin({ minLength: 8, maxLength: 128 }),
+    sifre: metin({ minLength: 1, maxLength: 128 }), // uzunluk kuralı yok (Batu, 6 Aralık); yalnızca boş olamaz
     riza_surumu: metin({ minLength: 1, maxLength: 20 }),
     gunluk_dakika: tam(10, 600),
     uygun_gunler: dizi(tam(1, 7), { minItems: 1, maxItems: 7 }),
