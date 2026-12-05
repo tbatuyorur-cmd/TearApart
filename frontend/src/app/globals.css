@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
-/* Renkler: sıcak beyaz zemin + tek vurgu (yumuşak yeşil). Vurgu yalnızca ana eylem ve ilerleme için. */
+/* Renkler logodan (tilki): krem zemin, lacivert yazı, petrol ana renk, turuncu vurgu.
+   "yesil-*" adları eski; şimdi marka ana rengi (petrol) demek. Açık PR'lar çakışmasın diye adlar korunuyor. */
 @theme {
-  --color-zemin: #fafbf7;
+  --color-zemin: #f6f5f0;
   --color-yuzey: #ffffff;
-  --color-yazi: #1f2a22;
-  --color-soluk: #5b6a5e;
-  --color-cizgi: #dde5da;
-  --color-yesil-acik: #e8f3ea;
-  --color-yesil-orta: #cfe6d4;
-  --color-yesil: #2f7a4d; /* beyaz üstünde AA kontrast */
-  --color-yesil-koyu: #245f3c;
-  --color-gok-acik: #e3edf5; /* ikinci ders bloğu */
-  --color-gok-orta: #c5d7e7;
-  --color-mercan: #d9765e; /* yalnızca bossun can çubuğu */
-  --color-hata: #a8432c; /* hata metni, beyaz üstünde AA */
+  --color-yazi: #0e3642;
+  --color-soluk: #4f6a70; /* zemin üstünde 5,3:1 */
+  --color-cizgi: #d5e2e4;
+  --color-yesil-acik: #e5f0f2;
+  --color-yesil-orta: #b9d6da;
+  --color-yesil: #1e5460; /* beyaz yazıyla 8,4:1 */
+  --color-yesil-koyu: #0e3642;
+  --color-gok-acik: #ffe6dd; /* ikinci ders bloğu: turuncunun açığı */
+  --color-gok-orta: #ffcbb9;
+  --color-mercan: #fe7958; /* logonun turuncusu: bossun can çubuğu; üstüne yazı konmaz */
 
   --font-sans: var(--font-atkinson);
   --font-baslik: var(--font-fraunces);

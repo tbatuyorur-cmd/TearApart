@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Piyon } from "@/components/Piyon";
 import { AVATARLAR } from "@/lib/avatar";
@@ -48,7 +49,10 @@ export function KayitAdimi({
   return (
     <>
       <div>
-        <h1 className="font-baslik text-[40px] leading-tight font-semibold">TearApart</h1>
+        <div className="flex items-center gap-3">
+          <Image src="/logo.webp" alt="" width={72} height={72} priority className="-ml-2" />
+          <h1 className="font-baslik text-[40px] leading-tight font-semibold">TearApart</h1>
+        </div>
         <p className="mt-3 text-lg text-soluk">
           Dersini 15 dakikalık adımlara bölelim. Her adım, sınav bossuna bir vuruş.
         </p>
