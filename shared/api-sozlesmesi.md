@@ -21,8 +21,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `GET /api/bugun?kullanici_id=` | Sıradaki adım + bugünün listesi | | aşağıda |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcı başlar | `{kullanici_tahmini_dk}` | `{basladi_at}` |
 | `POST /api/adim/:id/dagildi` | "Odağım dağıldı" | `{}` | `{kucuk_adim?: {id, metin, ai_tahmini_dk}, mola_dk?}` |
-| `POST /api/adim/:id/bitir` | Süre, puan, quiz | `{}` | aşağıda |
-| `POST /api/quiz/cevap` | Quiz değerlendirme | `{cevaplar: [{soru_id, secilen_index}]}` | `{dogru_sayisi, puan, aciklamalar: [{soru_id, dogru_mu, aciklama}]}` |
+| `POST /api/adim/:id/bitir` | Süre ve puan | `{}` | aşağıda |
 | `POST /api/oncelik/onayla` | Sığmayan planda öneriyi onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
 | `GET /api/takvim?kullanici_id=` | Takvim ekranı: bekleyen adımlar gün gün (#25) | | aşağıda |
 | `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
@@ -57,10 +56,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 `POST /api/adim/:id/bitir`
 ```json
 {
-  "gercek_dk": 18, "puan": 10, "bonus_puan": 5, "tahmin_isabeti": 0.83,
-  "quiz": [
-    { "id": "q1", "soru": "Talebin fiyat esnekliği 1'den büyükse talep...", "secenekler": ["Esnek", "Esnek değil", "Birim esnek", "Tam esnek değil"] }
-  ]
+  "gercek_dk": 18, "puan": 10, "bonus_puan": 5, "tahmin_isabeti": 0.83
 }
 ```
 

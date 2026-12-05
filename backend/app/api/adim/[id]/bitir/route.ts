@@ -1,4 +1,4 @@
-// POST /api/adim/:id/bitir {} → {gercek_dk, puan, bonus_puan, tahmin_isabeti, quiz} (#6). Quiz #7'de gelir.
+// POST /api/adim/:id/bitir {} → {gercek_dk, puan, bonus_puan, tahmin_isabeti} (#6).
 import { bitir } from '../../../../../lib/adim.ts';
 import { adimOku } from '../../../../../lib/adimOku.ts';
 import { db } from '../../../../../lib/db.ts';
@@ -20,5 +20,5 @@ export const POST = guvenli<RouteContext<'/api/adim/[id]/bitir'>>(async (_istek,
     .select('id');
   if (error) throw error;
   if (!data.length) return hata(409, 'Bu adım zaten bitmiş.');
-  return Response.json({ ...s.cevap, quiz: [] });
+  return Response.json(s.cevap);
 });
