@@ -31,28 +31,28 @@ const SINAVLAR = [
 type Satir = [konu: string, metin: string, tur: SiradakiAdim["tur"], dk: number, sayfalar: string];
 
 const MIKRO: Satir[] = [
-  ["Talep esnekliği", "Slayt 1-12'yi oku, talep esnekliği formülünü kendi cümlenle yaz", "oku", 15, "1-12"],
+  ["Talep esnekliği", "Talep esnekliği formülünü kendi cümlenle yaz", "oku", 15, "1-12"],
   ["Talep esnekliği", "Esneklik örneklerinden 3 soru çöz", "soru_coz", 15, "13-16"],
-  ["Arz ve talep dengesi", "Slayt 17-26'yı oku, denge grafiğini kâğıda çiz", "oku", 15, "17-26"],
+  ["Arz ve talep dengesi", "Denge grafiğini kâğıda çiz", "oku", 15, "17-26"],
   ["Arz ve talep dengesi", "Fiyat tavanı ve tabanını 3 cümleyle özetle", "ozetle", 10, "27-30"],
-  ["Tüketici tercihi", "Slayt 31-40'ı oku, fayda kavramını bir örnekle yaz", "oku", 15, "31-40"],
+  ["Tüketici tercihi", "Fayda kavramını bir örnekle yaz", "oku", 15, "31-40"],
   ["Tüketici tercihi", "Kayıtsızlık eğrisi sorularından 2'sini çöz", "soru_coz", 15, "41-44"],
-  ["Üretim", "Slayt 45-54'ü oku, azalan verimler yasasını özetle", "oku", 15, "45-54"],
+  ["Üretim", "Azalan verimler yasasını özetle", "oku", 15, "45-54"],
   ["Maliyetler", "Sabit ve değişken maliyet tablosunu doldur", "soru_coz", 15, "55-60"],
   ["Maliyetler", "Marjinal maliyet grafiğini kendi cümlenle açıkla", "ozetle", 10, "61-64"],
-  ["Tam rekabet", "Slayt 65-74'ü oku, kâr maksimizasyonu koşulunu yaz", "oku", 15, "65-74"],
+  ["Tam rekabet", "Kâr maksimizasyonu koşulunu yaz", "oku", 15, "65-74"],
   ["Tam rekabet", "Kısa dönem denge sorularından 3'ünü çöz", "soru_coz", 15, "75-78"],
   ["Tekrar", "Esneklik ve denge sorularını yeniden çöz", "tekrar", 15, "1-30"],
 ];
 
 const ISTATISTIK: Satir[] = [
-  ["Olasılık", "Slayt 1-10'u oku, koşullu olasılığı bir örnekle yaz", "oku", 15, "1-10"],
+  ["Olasılık", "Koşullu olasılığı bir örnekle yaz", "oku", 15, "1-10"],
   ["Olasılık", "Bayes sorularından 2'sini çöz", "soru_coz", 15, "11-14"],
-  ["Dağılımlar", "Binom dağılımı slaytlarını oku, formülü kendi cümlenle yaz", "oku", 15, "15-24"],
+  ["Dağılımlar", "Binom formülünü kendi cümlenle yaz", "oku", 15, "15-24"],
   ["Dağılımlar", "Normal dağılım tablosundan 3 değer bul", "soru_coz", 10, "25-28"],
   ["Örnekleme", "Merkezi limit teoremini 3 cümleyle özetle", "ozetle", 10, "29-34"],
   ["Örnekleme", "Güven aralığı sorularından 2'sini çöz", "soru_coz", 15, "35-40"],
-  ["Hipotez testi", "Slayt 41-50'yi oku, H0 ve H1'i bir örnekle yaz", "oku", 15, "41-50"],
+  ["Hipotez testi", "H0 ve H1'i bir örnekle yaz", "oku", 15, "41-50"],
   ["Tekrar", "Olasılık ve dağılım sorularını yeniden çöz", "tekrar", 15, "1-28"],
 ];
 
