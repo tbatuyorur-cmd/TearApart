@@ -4,14 +4,17 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 
 - Hepsi JSON (yalnızca PDF yükleme `multipart/form-data`).
 - Tarihler `YYYY-MM-DD`, zamanlar ISO 8601.
-- Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
+- Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`. Doğrulama hatasında (400) ek olarak `ayrintilar: ["$.alan: sorun", ...]` gelir.
+- Kayıt oluşturan uçlar 201 döner.
+- Yerelde backend adresi: `http://localhost:3001` (CORS açık).
+- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
 - MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
 
 ## Uçlar
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
+| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün) | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
@@ -21,6 +24,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `POST /api/adim/:id/bitir` | Süre, puan, quiz | `{}` | aşağıda |
 | `POST /api/quiz/cevap` | Quiz değerlendirme | `{cevaplar: [{soru_id, secilen_index}]}` | `{dogru_sayisi, puan, aciklamalar: [{soru_id, dogru_mu, aciklama}]}` |
 | `POST /api/oncelik/onayla` | Sığmayan planda öneriyi onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
+| `GET /api/takvim?kullanici_id=` | Takvim ekranı: bekleyen adımlar gün gün (#25) | | aşağıda |
 | `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
 | `DELETE /api/kullanici` | Verilerimi sil | `{kullanici_id}` | `{silindi: true}` |
 | `POST /api/anlat` | (olursa iyi) "Basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
@@ -44,7 +48,11 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   "sigmiyor": null
 }
 ```
-`plan_mesaji` yalnızca kaçırılan gün varsa gelir. Plan sığmıyorsa `sigmiyor`: `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`.
+- `siradaki`: bugüne planlanan ilk adım; bugüne adım kalmadıysa `null` ("Bugünlük bu kadar").
+- `bugun`: bugüne planlanan **bekleyen** adımlar (bitenler listede yok); `toplam_dk` bunların toplamı.
+- `plan_mesaji`: kaçırılan gün olduysa o gün boyunca aynı mesaj gelir (başka ekran planı yeniden kursa da kaybolmaz); yoksa `null`.
+- `sigmiyor`: plan sınava sığmıyorsa `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`. Öneri AI ile #10'da gelecek; o zamana kadar hep `null`, durum `plan_mesaji`'nda söylenir ("…her şey sığmıyor; en önemli konulara odaklanalım").
+- Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
 
 `POST /api/adim/:id/bitir`
 ```json
@@ -73,3 +81,18 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   ]
 }
 ```
+
+`GET /api/takvim`
+```json
+{
+  "bugun": "2026-12-05",
+  "sinavlar": [{ "ders": "Mikroiktisat", "tur": "vize", "tarih": "2026-12-14" }],
+  "adimlar": [
+    { "id": "a1", "ders": "Mikroiktisat", "metin": "Slayt 1-12'yi oku...", "ai_tahmini_dk": 15, "planlanan_gun": "2026-12-05" }
+  ]
+}
+```
+- Yalnızca `bekliyor` ve `basladi` durumundaki adımlar; gün, sonra plan sırasına göre sıralı. Plan her çağrıda yeniden kurulup kaydedilir (kaçırılan gün kendiliğinden çözülür).
+- Planlayıcının sınavdan önce yerleştiremediği adımların günü yoktur, listede yer almazlar; uyarı `GET /api/bugun`'daki `sigmiyor` ile gelir.
+- `bugun` Türkiye saatine göredir. `sinavlar` yalnızca bugün ve sonrası.
+- Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
