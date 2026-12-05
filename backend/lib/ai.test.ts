@@ -62,3 +62,30 @@ test('anahtar yoksa istek atılmaz', async () => {
   await assert.rejects(yapilandirilmis(ISTEK, getir), AiHatasi);
   assert.deepEqual(modeller, []);
 });
+
+test('demo: provada kaydedilen cevap sahnede ağsız döner, kayıt yoksa canlıya gidilir', async () => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const klasor = await mkdtemp(join(tmpdir(), 'demo-'));
+  process.env.DEMO_KLASORU = klasor;
+  try {
+    process.env.DEMO_KAYDET = 'true';
+    const prova = sahteGetir([icerik({ sayi: 2 })]);
+    await yapilandirilmis(ISTEK, prova.getir);
+    delete process.env.DEMO_KAYDET;
+
+    process.env.DEMO_MODE = 'true';
+    const sahne = sahteGetir(['kopuk']); // ağ yok
+    assert.deepEqual(await yapilandirilmis(ISTEK, sahne.getir), { veri: { sayi: 2 }, model: 'ana' });
+    assert.deepEqual(sahne.modeller, []);
+
+    const baska = sahteGetir([icerik({ sayi: 3 })]);
+    assert.equal((await yapilandirilmis<{ sayi: number }>({ ...ISTEK, sistem: 'farklı' }, baska.getir)).veri.sayi, 3);
+    assert.deepEqual(baska.modeller, ['ana']);
+  } finally {
+    delete process.env.DEMO_MODE;
+    delete process.env.DEMO_KLASORU;
+    await rm(klasor, { recursive: true });
+  }
+});
