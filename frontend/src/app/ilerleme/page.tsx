@@ -1,9 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { api } from "@/lib/api";
-import { kullaniciIdOku } from "@/lib/kullanici";
+import { kullaniciIdOku, yerelVeriyiSil } from "@/lib/kullanici";
 import type { DashboardCevabi } from "@/lib/tipler";
 
 // Backend'deki rozetlerin tamamı (backend/lib/oyun.ts). Cevap yalnızca kazanılanları döner;
@@ -35,6 +36,7 @@ export default function Ilerleme() {
         {!veri && !hata && <p className="text-soluk">Hazırlanıyor…</p>}
         {hata && <p className="rounded-kart border border-cizgi bg-yuzey p-4">{hata}</p>}
         {veri && <Panel veri={veri} />}
+        <Verilerim />
       </main>
       <AltMenu />
     </>
@@ -226,5 +228,64 @@ function Kivrim({ trend }: { trend: number[] }) {
       </svg>
       <p className="sr-only">Eğilim: {trend.map(yuzde).join(", ")}</p>
     </>
+  );
+}
+
+// KVKK md. 5 (rızayı geri alma) ve md. 7/11 (silme). Uygulama rıza olmadan plan kuramadığı için
+// rızayı geri almak da hesabı siler; kullanıcıya bu açıkça söylenir.
+const ONAY_METNI = {
+  riza: "Planı yurt dışındaki yapay zekâ modelleri hazırladığı için rıza olmadan uygulama çalışamıyor. Rızanı geri alırsan hesabın, PDF'lerin ve bütün çalışma kayıtların kalıcı silinir.",
+  sil: "Hesabın, PDF'lerin ve bütün çalışma kayıtların kalıcı silinir. Bu geri alınamaz.",
+};
+
+function Verilerim() {
+  const router = useRouter();
+  const [soru, setSoru] = useState<keyof typeof ONAY_METNI | null>(null);
+  const [mesgul, setMesgul] = useState(false);
+  const [hata, setHata] = useState<string>();
+
+  async function sil() {
+    setMesgul(true);
+    setHata(undefined);
+    try {
+      const id = kullaniciIdOku();
+      if (id) await api.sil(id);
+      yerelVeriyiSil();
+      router.replace("/kurulum");
+    } catch (h) {
+      setHata((h as Error).message);
+      setMesgul(false);
+    }
+  }
+
+  return (
+    <section aria-labelledby="verilerim" className="mt-4 flex flex-col gap-3 rounded-kart border border-cizgi bg-yuzey p-4">
+      <h2 id="verilerim" className="font-bold">
+        Verilerin ve rızan
+      </h2>
+      {soru ? (
+        <div role="alertdialog" aria-labelledby="sil-soru" className="flex flex-col gap-3">
+          <p id="sil-soru">{ONAY_METNI[soru]}</p>
+          {hata && <p className="text-sm text-hata">{hata}</p>}
+          <div className="flex gap-3">
+            <button type="button" onClick={sil} disabled={mesgul} className="rounded-kart bg-yesil-koyu px-4 py-2 font-bold text-white disabled:opacity-50">
+              {mesgul ? "Siliniyor…" : "Evet, kalıcı sil"}
+            </button>
+            <button type="button" onClick={() => setSoru(null)} disabled={mesgul} className="px-4 py-2 text-soluk underline">
+              Vazgeç
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <button type="button" onClick={() => setSoru("riza")} className="py-2 text-soluk underline">
+            Rızamı geri al
+          </button>
+          <button type="button" onClick={() => setSoru("sil")} className="py-2 font-bold underline">
+            Verilerimi sil
+          </button>
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,18 +1,21 @@
-// Kayıt ekranındaki aydınlatma ve rıza metinleri. Metin değişirse sürümü artır: backend riza_surumu olarak saklar.
-// shortcut: taslak metin; hukuki son hali #20'de yazılacak.
-export const RIZA_SURUMU = "2026-12-05-taslak-3";
+// Kayıt ekranındaki aydınlatma (KVKK md. 10) ve açık rıza (md. 5, 9) metinleri. Metin değişirse sürümü artır:
+// backend riza_surumu olarak saklar. Hukuki dayanak ve veri akışı: COMPLIANCE.md.
+// shortcut: hackathon prototipi metni; gerçek kullanıcıya açılmadan avukat kontrolü ve gerçek başvuru adresi gerekir.
+export const RIZA_SURUMU = "2026-12-06-v4";
 
 export const AYDINLATMA = [
-  "Adını ve e-posta adresini yalnızca hesabını tanımak ve sana seslenmek için saklıyoruz. Kimseyle paylaşmıyor, reklam göndermiyoruz.",
-  "Ders ve sınav tarihlerini, yüklediğin ders PDF'lerini ve çalışma kayıtlarını (süre tahmini, bitirdiğin adımlar, quiz cevapları) yalnızca sana çalışma planı hazırlamak için işliyoruz.",
-  "DEHB tanısı ya da başka bir sağlık bilgisi sormuyoruz, saklamıyoruz. Uygulama tanı koymaz, ilaç ya da tedavi önermez.",
-  "Yüklediğin PDF'ler yalnızca senin hesabında kalır, başka kullanıcıyla paylaşılmaz.",
-  "Verilerin AB'deki (Frankfurt) sunucularda tutulur. İstediğin an hepsinin silinmesini isteyebilirsin.",
+  "Veri sorumlusu: TearApart ekibi (YTÜ × Meta Hackathon 2026 prototipi). Başvuru: github.com/tbatuyorur-cmd/TearApart üzerinden.",
+  "Hangi verileri işliyoruz: adın ve e-posta adresin; günde kaç dakika, hangi günler ve saatlerde çalışabileceğin; dersler ve sınav tarihleri; yüklediğin ders PDF'leri ya da yazdığın konu başlıkları; çalışma kayıtların (başlama ve bitirme zamanı, süre tahminin, \"odağım dağıldı\" tıklamaları, puan ve rozetler).",
+  "Neden: sana çalışma planı hazırlamak ve hesabını tanımak için. Hukuki sebep, kullandığın hizmetin sunulmasıdır (KVKK md. 5/2-c). Reklam yapmıyor, verini satmıyor, başka kullanıcıyla paylaşmıyoruz.",
+  "Kime aktarılıyor: hesabın ve dosyaların AB'deki (Frankfurt) Supabase sunucularında saklanır. PDF metni, konu başlıkları ve profil sohbetindeki mesajların plan çıkarmak için OpenRouter üzerinden yurt dışındaki yapay zekâ modellerine gönderilir. Adın ve e-postan modele gönderilmez. İkisi de yurt dışı aktarımdır; aşağıdaki açık rızana dayanır (KVKK md. 9).",
+  "Sağlık: DEHB tanısı ya da başka bir sağlık bilgisi sormuyoruz, saklamıyoruz. Uygulama tanı koymaz, ilaç ya da tedavi önermez. Sohbette sağlık bilgisi yazmamanı rica ederiz: yazarsan kaydedilmez, ama cevap üretilmesi için modele gider.",
+  "Ne kadar saklıyoruz: hesabını silene kadar. Profil sohbetinin metni hiç saklanmaz. \"Verilerimi sil\" dediğinde PDF'ler dahil her şey kalıcı silinir.",
+  "Hakların (KVKK md. 11): verinin işlenip işlenmediğini ve nereye aktarıldığını öğrenme, düzeltme, silme, otomatik analizle aleyhine çıkan sonuca itiraz ve zararının giderilmesini isteme. Rızanı ve verilerini İlerleme ekranından geri alabilir, silebilirsin.",
 ];
 
 export const YURT_DISI_RIZA =
-  "Ders PDF'lerimin metninin ve çalışma sorularımın, adımlara bölünmesi ve quiz üretilmesi için yurt dışındaki yapay zekâ modellerine (OpenRouter üzerinden) gönderilmesine açık rıza veriyorum.";
+  "Hesap bilgilerimin AB'de (Frankfurt) saklanmasına ve ders PDF'lerimin metninin, konu başlıklarımın ve profil sohbeti mesajlarımın plan hazırlanması için yurt dışındaki yapay zekâ modellerine (OpenRouter üzerinden) gönderilmesine açık rıza veriyorum.";
 
-// #20 kararı: bu rıza kayıt için zorunlu; metin nedenini açıkça söylemeli.
+// #20 kararı: bu rıza kayıt için gerekli. Metin nedenini ve kayıtsız seçeneği açıkça söylemeli.
 export const YURT_DISI_NEDEN =
-  "Bu rıza olmadan uygulamayı kullanamazsın, çünkü PDF'i adımlara bölme, quiz ve açıklamaların hepsi bu modellerle çalışıyor.";
+  "Kayıt için bu rıza gerekiyor, çünkü planını bu modeller hazırlıyor. Vermek istemezsen kayıt olmadan demoyu deneyebilirsin. Rızanı istediğin an İlerleme ekranından geri alabilirsin.";

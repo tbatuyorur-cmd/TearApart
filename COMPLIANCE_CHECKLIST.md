@@ -6,38 +6,38 @@
 
 ## 1. Ürün kararı ve risk sınıfı · Hedef: Cmt 11:00
 
-- [ ] 🔴 **AI Act risk sınıfı belirlendi ve COMPLIANCE.md'ye yazıldı** · AI Act md. 6, Ek III · Yanlış sınıflandırma: 15 M€ / %3
-- [ ] 🔴 **Yasak uygulama yapmadığımız kontrol edildi** (manipülasyon, sosyal puanlama, duygu tanıma, yüz kazıma) · AI Act md. 5 · 35 M€ / %7
-- [ ] 🔴 **Yüksek risk alanı dışında kaldığımız doğrulandı** (Ek III; sağlıkta tanı/tedavi önerilmiyor) · AI Act Ek I/III · 15 M€ / %3
-- [ ] 🔴 **Toplanan kişisel verilerin listesi çıkarıldı** · KVKK md. 4
-- [ ] 🟡 **Özel nitelikli veriler (sağlık, biyometrik) işaretlendi** · KVKK md. 6 · TCK 135/2: hapis cezası yarı oranında artar
+- [x] 🔴 **AI Act risk sınıfı belirlendi ve COMPLIANCE.md'ye yazıldı** · AI Act md. 6, Ek III · Yanlış sınıflandırma: 15 M€ / %3
+- [x] 🔴 **Yasak uygulama yapmadığımız kontrol edildi** (manipülasyon, sosyal puanlama, duygu tanıma, yüz kazıma) · AI Act md. 5 · 35 M€ / %7
+- [x] 🔴 **Yüksek risk alanı dışında kaldığımız doğrulandı** (Ek III; sağlıkta tanı/tedavi önerilmiyor) · AI Act Ek I/III · 15 M€ / %3
+- [x] 🔴 **Toplanan kişisel verilerin listesi çıkarıldı** · KVKK md. 4
+- [x] 🟡 **Özel nitelikli veriler (sağlık, biyometrik) işaretlendi** · KVKK md. 6 · TCK 135/2: hapis cezası yarı oranında artar
 
 ## 2. Aydınlatma ve açık rıza · Hedef: Cmt 11:00
 
-- [ ] 🔴 **Aydınlatma metni eklendi** · KVKK md. 10 · 85.437 – 1.709.200 TL
-- [ ] 🔴 **Açık rıza ekranı eklendi** (aydınlatma metninden ayrı) · KVKK md. 5
-- [ ] 🔴 **Onay kutuları boş başlıyor** (önceden işaretli değil) · KVKK md. 5
-- [ ] 🔴 **Sağlık verisi için ayrı açık rıza eklendi** · KVKK md. 6 · TCK 135/2
-- [ ] 🟡 **Rızayı geri alma ayarı eklendi** · KVKK md. 5
-- [ ] 🟡 **Rıza kaydı (zaman + metin sürümü) loglanıyor** · KVKK md. 5
+- [x] 🔴 **Aydınlatma metni eklendi** · KVKK md. 10 · 85.437 – 1.709.200 TL
+- [x] 🔴 **Açık rıza ekranı eklendi** (aydınlatma metninden ayrı) · KVKK md. 5
+- [x] 🔴 **Onay kutuları boş başlıyor** (önceden işaretli değil) · KVKK md. 5
+- [ ] 🔴 **Sağlık verisi için ayrı açık rıza eklendi** · KVKK md. 6 · TCK 135/2 · _gerekmiyor: sağlık verisi toplanmıyor (COMPLIANCE.md §2)_
+- [x] 🟡 **Rızayı geri alma ayarı eklendi** · KVKK md. 5
+- [x] 🟡 **Rıza kaydı (zaman + metin sürümü) loglanıyor** · KVKK md. 5
 
 ## 3. Model ve veri işleme · Hedef: Cmt 20:00
 
 - [ ] 🔴 **Kişisel bilgi maskeleme katmanı eklendi** (TCKN, telefon, e-posta, IBAN, isim) · KVKK md. 12 · 256.357 – 17.092.242 TL
-- [ ] 🔴 **Fotoğraflardan EXIF (konum, cihaz) temizleme eklendi** · KVKK md. 4, 12
-- [ ] 🔴 **Modelin nerede çalıştığı netleştirildi** (yerel/bulut, sunucu ülkesi) · KVKK md. 9
-- [ ] 🔴 **Yurt dışı aktarım çözüldü** (yerel model ya da yalnızca maskelenmiş veri) · KVKK md. 9 · bildirim ihlali ~90.309 – 1.806.178 TL*
-- [ ] 🔴 **API anahtarları .env'de, repoda değil** · KVKK md. 12
+- [ ] 🔴 **Fotoğraflardan EXIF (konum, cihaz) temizleme eklendi** · KVKK md. 4, 12 · _gerekmiyor: fotoğraf alınmıyor_
+- [x] 🔴 **Modelin nerede çalıştığı netleştirildi** (yerel/bulut, sunucu ülkesi) · KVKK md. 9
+- [ ] 🔴 **Yurt dışı aktarım çözüldü** (yerel model ya da yalnızca maskelenmiş veri) · KVKK md. 9 · bildirim ihlali ~90.309 – 1.806.178 TL* · _prototipte açık rıza; gerçek üründe standart sözleşme (COMPLIANCE.md §3-4)_
+- [x] 🔴 **API anahtarları .env'de, repoda değil** · KVKK md. 12
 - [ ] 🟡 **Prompt injection filtresi eklendi** · AI Act md. 15
-- [ ] 🟡 **Fotoğraflarda yüz bulanıklaştırma eklendi** · KVKK md. 6
+- [ ] 🟡 **Fotoğraflarda yüz bulanıklaştırma eklendi** · KVKK md. 6 · _gerekmiyor: fotoğraf alınmıyor_
 
 ## 4. Çıktı ve kullanıcı deneyimi · Hedef: Cmt 20:00
 
-- [ ] 🔴 **"Yapay zekâ ile etkileşimdesiniz" bildirimi eklendi** · AI Act md. 50/1 · 15 M€ / %3
+- [x] 🔴 **"Yapay zekâ ile etkileşimdesiniz" bildirimi eklendi** · AI Act md. 50/1 · 15 M€ / %3
 - [ ] 🔴 **Üretilen görsel/metin "YZ ile üretildi" diye etiketlendi** · AI Act md. 50/2 · 15 M€ / %3
 - [ ] 🔴 **Her çıktıya kaynak/madde atfı eklendi** · KVKK md. 4 (doğruluk)
 - [ ] 🔴 **Kaynaksız cevap yerine "emin değilim" mesajı eklendi** · KVKK md. 4
-- [ ] 🔴 **Son karar kullanıcıda: onay adımı eklendi** · AI Act md. 14
+- [x] 🔴 **Son karar kullanıcıda: onay adımı eklendi** · AI Act md. 14
 - [ ] 🔴 **"Bu sonuca itiraz et" butonu eklendi** · KVKK md. 11(g)
 - [ ] 🟡 **Güven skoru / 🟢🟡🔴 göstergesi eklendi** · AI Act md. 13
 - [ ] 🟡 **"Tıbbi/hukuki tavsiye değildir" uyarısı eklendi** · AI Act Ek I
@@ -46,14 +46,14 @@
 
 - [ ] 🔴 **Saklama süreleri tanımlandı** (ör. fotoğraf 24 saat, log 90 gün) · KVKK md. 7 · TCK 138: 1-2 yıl hapis
 - [ ] 🔴 **Süresi dolan veriyi otomatik silme (TTL) çalışıyor** · KVKK md. 7 · TCK 138
-- [ ] 🔴 **Repoda gerçek kişisel veri olmadığı kontrol edildi** (repo public!) · KVKK md. 12 · TCK 136: 2-4 yıl hapis
+- [x] 🔴 **Repoda gerçek kişisel veri olmadığı kontrol edildi** (repo public!) · KVKK md. 12 · TCK 136: 2-4 yıl hapis
 - [ ] 🟡 **Denetim izi (audit log) eklendi** · AI Act md. 12
 - [ ] 🟡 **HTTPS ve şifreli depolama ayarlandı** · KVKK md. 12
 - [ ] ⚪ **72 saatlik veri ihlali bildirim planı yazıldı** · KVKK md. 12/5
 
 ## 6. Kullanıcı hakları · Hedef: Paz 10:00
 
-- [ ] 🔴 **"Verilerimi sil" butonu eklendi** · KVKK md. 7, 11
+- [x] 🔴 **"Verilerimi sil" butonu eklendi** · KVKK md. 7, 11
 - [ ] 🟡 **"Verilerimi indir" (JSON/CSV) eklendi** · KVKK md. 11
 - [ ] 🟡 **Veri düzeltme talebi eklendi** · KVKK md. 11
 - [ ] ⚪ **Başvuru e-postası ve 30 günlük cevap süreci yazıldı** · KVKK md. 13
@@ -61,7 +61,7 @@
 
 ## 7. Dokümantasyon (GitHub, Paz 13:00) · Hedef: Paz 10:00
 
-- [ ] 🔴 **COMPLIANCE.md repoya eklendi** (risk sınıfı, veri akışı, saklama süreleri)
+- [x] 🔴 **COMPLIANCE.md repoya eklendi** (risk sınıfı, veri akışı, saklama süreleri)
 - [ ] 🔴 **Model kartı eklendi** (Muse Glimmer, Muse Image, sınırlar, testler)
 - [ ] 🟡 **Mini etki analizi (DPIA) tablosu eklendi**
 - [ ] 🟡 **Aydınlatma ve rıza metinleri docs/ klasörüne eklendi**
