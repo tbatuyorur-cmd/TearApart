@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  KUPALAR,
+  kupalar,
   adimPuani, gercekDakika, haftalikHedef, hazirlikYuzdesi, quizPuani, rozetler, tahminIsabeti, tahminOzeti, verimliSaat,
 } from './oyun.ts';
 import type { BitenAdim } from './oyun.ts';
@@ -101,4 +103,11 @@ test('tahmin ustası üst üste 3 isabet ister; sıra bitiş zamanına göre', (
   const iyi = (t: string) => biten(t, { tahminIsabeti: 0.9 });
   assert.ok(!kod([iyi('2026-12-07T12:00:00'), biten('2026-12-07T13:00:00', { tahminIsabeti: 0.2 }), iyi('2026-12-07T14:00:00'), iyi('2026-12-07T15:00:00')]).includes('tahmin_ustasi'));
   assert.ok(kod([iyi('2026-12-07T15:00:00'), iyi('2026-12-07T12:00:00'), iyi('2026-12-07T13:00:00')]).includes('tahmin_ustasi'));
+});
+
+test('kupalar: eşik geçilince kazanılır, eşikler artan sırada', () => {
+  assert.deepEqual(kupalar(0).filter((k) => k.kazanildi), []);
+  assert.deepEqual(kupalar(150).filter((k) => k.kazanildi).map((k) => k.kod), ['bronz', 'gumus']);
+  assert.equal(kupalar(99_999).every((k) => k.kazanildi), true);
+  assert.ok(KUPALAR.every((k, i) => i === 0 || k.esik > KUPALAR[i - 1].esik));
 });

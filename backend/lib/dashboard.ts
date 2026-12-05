@@ -1,6 +1,6 @@
 // GET /api/dashboard cevabı (#8): veritabanından gelen ham satırlardan oyun kurallarıyla (oyun.ts) hesaplanır.
 // Saf fonksiyon: veritabanı yok, "şimdi" dışarıdan verilir (testli).
-import { gercekDakika, haftalikHedef, hazirlikYuzdesi, quizPuani, rozetler, tahminIsabeti, tahminOzeti, verimliSaat } from './oyun.ts';
+import { gercekDakika, haftalikHedef, hazirlikYuzdesi, kupalar, quizPuani, rozetler, tahminIsabeti, tahminOzeti, verimliSaat } from './oyun.ts';
 import type { BitenAdim } from './oyun.ts';
 import { turkiyeGunu } from './zaman.ts';
 
@@ -70,6 +70,7 @@ export function dashboardCevabi(veri: DashboardVerisi, simdi: Date = new Date())
 
   return {
     odak_puani,
+    kupalar: kupalar(odak_puani),
     hafta: haftalikHedef(bitenler, bugun, veri.haftalik_hedef_gun),
     sinav_yollari,
     tahmin_isabeti: tahminOzeti(bitenler.flatMap((b) => (b.tahminIsabeti == null ? [] : [b.tahminIsabeti]))),

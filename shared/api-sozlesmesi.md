@@ -72,6 +72,12 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 ```json
 {
   "odak_puani": 340,
+  "kupalar": [
+    { "kod": "bronz", "ad": "Bronz kupa", "esik": 50, "kazanildi": true },
+    { "kod": "gumus", "ad": "Gümüş kupa", "esik": 150, "kazanildi": true },
+    { "kod": "altin", "ad": "Altın kupa", "esik": 300, "kazanildi": true },
+    { "kod": "platin", "ad": "Platin kupa", "esik": 500, "kazanildi": false }
+  ],
   "hafta": { "tamam_gun": 3, "hedef_gun": 4 },
   "sinav_yollari": [
     { "ders": "Mikroiktisat", "sinav": "vize", "kalan_gun": 9, "kalan_adim": 12, "hazirlik_yuzdesi": 62 },
@@ -86,7 +92,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 }
 ```
 - `sinav_yollari`: bugün ve sonraki her sınav, en yakını önce (sınava bağlı adımı olmayan sınav `kalan_adim: 0`, `hazirlik_yuzdesi: 0`).
-- `tahmin_isabeti.simdi` tahmin girilmiş bitmiş adım yoksa `null`, `trend` `[]`. `verimli_saat` 3'ten az bitmiş adımda `null`. `rozetler` yalnızca kazanılanlar; `yeni` = son 24 saatte.
+- `tahmin_isabeti.simdi` tahmin girilmiş bitmiş adım yoksa `null`, `trend` `[]`. `verimli_saat` 3'ten az bitmiş adımda `null`. `kupalar` bütün seviyeler (bronz 50, gümüş 150, altın 300, platin 500, elmas 800, efsane 1200 puan), eşik sırasıyla; örnekte kısaltıldı. `rozetler` yalnızca kazanılanlar; `yeni` = son 24 saatte.
 - Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
 
 `GET /api/takvim`
