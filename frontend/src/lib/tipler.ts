@@ -79,6 +79,7 @@ export type Sinav = { id: string; tur: SinavTuru; tarih: string };
 export type KayitIstegi = {
   ad: string;
   eposta: string;
+  sifre: string;
   riza_surumu: string;
   gunluk_dakika?: number;
   uygun_gunler?: number[]; // 1 = pazartesi … 7 = pazar
