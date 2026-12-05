@@ -67,7 +67,7 @@ Milestone'lar checkpoint saatleridir: `Cmt 20:00`, `Paz 10:00`, `Paz 13:00 tesli
 
 ## Teknik notlar
 
-- Backend: TypeScript. Testler Node'un kendi test aracıyla: `node --test backend/lib/` (Node 23.6+ gerekir).
+- Backend: Next.js route handler'ları, TypeScript. `backend/` içinde `npm test` (Node'un kendi test aracı, Node 23.6+), `npm run dev` → `http://localhost:3001`.
 - Hesaplar (plan, puan, süre) kodda yapılır; AI yalnızca metinle uğraşır. Gerekçe: [docs/backend-tasarim.md](docs/backend-tasarim.md).
 - Frontend gerçek backend hazır olmadan `shared/api-sozlesmesi.md`'deki örnek cevaplarla sahte veriyle çalışabilir.
 

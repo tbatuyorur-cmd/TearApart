@@ -4,14 +4,17 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 
 - Hepsi JSON (yalnızca PDF yükleme `multipart/form-data`).
 - Tarihler `YYYY-MM-DD`, zamanlar ISO 8601.
-- Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
+- Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`. Doğrulama hatasında (400) ek olarak `ayrintilar: ["$.alan: sorun", ...]` gelir.
+- Kayıt oluşturan uçlar 201 döner.
+- Yerelde backend adresi: `http://localhost:3001` (CORS açık).
+- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`; diğerleri yapılıyor.
 - MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
 
 ## Uçlar
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
+| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün) | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
