@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { Arena } from "@/components/Arena";
+import { DefterSayfasi } from "@/components/Defter";
 import { EgersePlani } from "@/components/EgersePlani";
 import { TozKart } from "@/components/TozKart";
 import { api } from "@/lib/api";
@@ -123,9 +124,7 @@ export default function Bugun() {
 
   return (
     <>
-      {/* Defterin pembe kenar çizgisi; içerik çizginin sağında akar. */}
-      <main className="relative flex flex-1 flex-col gap-6 pt-6 pr-5 pb-6 pl-10">
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-0.5 bg-kenar opacity-70" />
+      <DefterSayfasi>
 
         <header className="flex items-center gap-3">
           <Image src="/logo.webp" alt="" width={44} height={44} className="-ml-1 shrink-0 rounded-lg border-2 border-yesil" priority />
@@ -257,7 +256,7 @@ export default function Bugun() {
             </section>
           </TozKart>
         )}
-      </main>
+      </DefterSayfasi>
       <AltMenu />
     </>
   );
