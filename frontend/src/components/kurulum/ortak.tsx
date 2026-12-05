@@ -1,11 +1,38 @@
 // Kurulum ekranlarının ortak parçaları: başlık, metin alanı, onay kutusu, ana buton, hata kutusu.
 
+import { BossCizim } from "@/components/Defter";
+
 export function AdimBasligi({ sira, baslik, aciklama }: { sira: number; baslik: string; aciklama?: string }) {
   return (
     <div>
-      <p className="text-sm font-bold text-yesil">Adım {sira} / 5</p>
-      <h1 className="mt-1 font-baslik text-[32px] leading-tight font-semibold">{baslik}</h1>
+      <YolGostergesi sira={sira} />
+      <h1 className="mt-4 font-baslik text-[32px] leading-tight">{baslik}</h1>
       {aciklama && <p className="mt-2 text-lg text-soluk">{aciklama}</p>}
+    </div>
+  );
+}
+
+// Kurulum bossa giden bir yol: 5 durak, geçilenler fosforlu, yolun sonunda boss.
+export function YolGostergesi({ sira }: { sira: number }) {
+  return (
+    <div role="img" aria-label={`Adım ${sira} / 5`} className="flex items-center">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <div key={n} className="flex flex-1 items-center">
+          <span
+            className={`grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold ${
+              n < sira
+                ? "border-yesil bg-fosfor text-yesil"
+                : n === sira
+                  ? "border-yesil bg-yesil text-white"
+                  : "border-dashed border-yesil-orta bg-yuzey text-soluk"
+            }`}
+          >
+            {n}
+          </span>
+          <span className={`h-0.5 flex-1 ${n < sira ? "bg-yesil" : "border-t-2 border-dashed border-yesil-orta"}`} />
+        </div>
+      ))}
+      <BossCizim className="size-9 shrink-0" />
     </div>
   );
 }
@@ -98,7 +125,7 @@ export function Secim({
       aria-label={etiket}
       onClick={onClick}
       className={`rounded-kart border-2 px-1 py-2.5 font-bold transition-colors ${
-        secili ? "border-yesil bg-yesil-acik text-yesil-koyu" : "border-cizgi bg-yuzey"
+        secili ? "basilir border-yesil bg-fosfor text-yesil-koyu" : "border-cizgi bg-yuzey"
       }`}
     >
       {children}
@@ -117,7 +144,7 @@ export function AnaButon({
       type="submit"
       {...buton}
       aria-busy={mesgul}
-      className="w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white active:bg-yesil-koyu"
+      className="basilir w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white"
     >
       {mesgul ? mesgulYazi : children}
     </button>

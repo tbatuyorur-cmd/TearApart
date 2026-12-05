@@ -8,13 +8,15 @@ import { KayitAdimi, type KayitBilgisi } from "@/components/kurulum/KayitAdimi";
 import { KonularAdimi } from "@/components/kurulum/KonularAdimi";
 import { MusaitlikAdimi } from "@/components/kurulum/MusaitlikAdimi";
 import { ProfilSohbetAdimi } from "@/components/kurulum/ProfilSohbetAdimi";
+import { DefterSayfasi } from "@/components/Defter";
+import { PlanHazir } from "@/components/kurulum/PlanHazir";
 import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
 import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
 import { kullaniciIdYaz } from "@/lib/kullanici";
 import type { SlaytCevabi, SohbetProfili, SyllabusCevabi } from "@/lib/tipler";
 
-// Kurulum akışı (#13): kayıt + rıza → profil sohbeti (#49) ve müsaitlik onayı → dersler → PDF'ler → /bugun.
+// Kurulum akışı (#13): kayıt + rıza → profil sohbeti (#49) ve müsaitlik onayı → dersler → PDF'ler → "Planın hazır" → /bugun.
 // PDF'i olmayan ders varsa araya konu yazma girer; o derslerin adımlarını AI konu adından yazar (#55).
 // kullanici_id ancak kurulum bitince tarayıcıya yazılır; yarıda kalırsa giriş ekranı kuruluma geri getirir.
 // shortcut: ara durum yalnızca bellekte; sayfa yenilenirse kurulum baştan başlar. Sorun olursa sessionStorage'a taşı.
@@ -27,15 +29,19 @@ export default function Kurulum() {
   const [sohbetProfili, setSohbetProfili] = useState<SohbetProfili | null>();
   const [dersler, setDersler] = useState<EklenenDers[]>([]);
   const [belgeler, setBelgeler] = useState<Record<string, DersBelgeleri>>({});
+  const [adimSayisi, setAdimSayisi] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [adim]);
 
   // Adımı olmayan konulara (ör. yalnızca syllabus yüklenmiş ders) adım yazdırır; adımı olana dokunmaz (#55).
-  async function planiKur(id: string, avatar: string) {
-    for (const d of dersler) await api.adimlar(d.ders_id, id);
-    bitir(id, avatar);
+  // Sonra "Planın hazır" ekranı: bosslar ve adım sayısı, ilk vuruş öğrencinin elinde.
+  async function planiKur(id: string) {
+    let toplam = Object.values(belgeler).reduce((t, b) => t + b.slaytlar.reduce((s, x) => s + x.adim, 0), 0);
+    for (const d of dersler) toplam += (await api.adimlar(d.ders_id, id)).adim_sayisi;
+    setAdimSayisi(toplam);
+    setAdim(6);
   }
 
   function bitir(id: string, avatar: string) {
@@ -64,7 +70,7 @@ export default function Kurulum() {
   const pdfsizDersler = dersler.filter((d) => !belgeler[d.ders_id]?.konular?.length);
 
   return (
-    <main className="flex flex-1 flex-col gap-7 px-6 pt-12 pb-10">
+    <DefterSayfasi>
       {adim === 1 && (
         <KayitAdimi
           ilk={kayit}
@@ -109,7 +115,7 @@ export default function Kurulum() {
           dersler={dersler}
           belgeler={belgeler}
           yukle={belgeYukle}
-          devam={async () => (pdfsizDersler.length ? setAdim(5) : planiKur(kullaniciId, kayit.avatar))}
+          devam={async () => (pdfsizDersler.length ? setAdim(5) : planiKur(kullaniciId))}
         />
       )}
 
@@ -118,10 +124,13 @@ export default function Kurulum() {
           dersler={pdfsizDersler}
           kaydet={async (listeler) => {
             for (const [dersId, konular] of Object.entries(listeler)) await api.konular(dersId, kullaniciId, konular);
-            await planiKur(kullaniciId, kayit.avatar);
+            await planiKur(kullaniciId);
           }}
         />
       )}
-    </main>
+      {adim === 6 && kullaniciId && kayit && (
+        <PlanHazir dersler={dersler} adimSayisi={adimSayisi} basla={() => bitir(kullaniciId, kayit.avatar)} />
+      )}
+    </DefterSayfasi>
   );
 }
