@@ -7,7 +7,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`. Doğrulama hatasında (400) ek olarak `ayrintilar: ["$.alan: sorun", ...]` gelir.
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
-- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`; diğerleri yapılıyor.
+- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
 - MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
 
 ## Uçlar
@@ -48,7 +48,11 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   "sigmiyor": null
 }
 ```
-`plan_mesaji` yalnızca kaçırılan gün varsa gelir. Plan sığmıyorsa `sigmiyor`: `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`.
+- `siradaki`: bugüne planlanan ilk adım; bugüne adım kalmadıysa `null` ("Bugünlük bu kadar").
+- `bugun`: bugüne planlanan **bekleyen** adımlar (bitenler listede yok); `toplam_dk` bunların toplamı.
+- `plan_mesaji`: kaçırılan gün olduysa o gün boyunca aynı mesaj gelir (başka ekran planı yeniden kursa da kaybolmaz); yoksa `null`.
+- `sigmiyor`: plan sınava sığmıyorsa `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`. Öneri AI ile #10'da gelecek; o zamana kadar hep `null`, durum `plan_mesaji`'nda söylenir ("…her şey sığmıyor; en önemli konulara odaklanalım").
+- Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
 
 `POST /api/adim/:id/bitir`
 ```json
