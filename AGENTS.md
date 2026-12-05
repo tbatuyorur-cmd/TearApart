@@ -14,12 +14,12 @@ Tüm komutlar o bilgisayarda giriş yapmış GitHub kullanıcısı adına çalı
 | `furkan` | furkan-blt | `frontend/` |
 
 - Sahibi olmadığın klasörde değişiklik yapacaksan önce issue'da sahibine haber ver.
-- `shared/api-sozlesmesi.md` frontend ile backend arasındaki sözleşmedir. Değiştiren PR'a iki tarafın da onayı gerekir.
+- `shared/api-sozlesmesi.md` frontend ile backend arasındaki sözleşmedir. Değiştiren, push'tan sonra issue'da diğer tarafa haber verir.
 - Aynı bilgisayarda iki agent (ör. Claude ve Antigravity) aynı anda çalışmaz; sırayla çalışır.
 
 ## İş döngüsü
 
-0. **Başlamadan:** `git switch main && git pull`, sonra açık PR'lara bak: `gh pr list`.
+0. **Başlamadan:** `git switch main && git pull --rebase`.
 1. **İş seç:** Sadece kimseye atanmamış açık issue'lardan, önce kendi alanından (`backend` / `frontend` etiketi). Önce `oncelik:sart`, sonra en yakın milestone.
    ```
    gh issue list --state open --search "no:assignee" --label oncelik:sart
@@ -31,19 +31,20 @@ Tüm komutlar o bilgisayarda giriş yapmış GitHub kullanıcısı adına çalı
    ```
    Ardından `gh issue view <N> --json assignees` ile kontrol et. Senden başka biri de atanmışsa
    ve onun yorumu seninkinden önceyse işi bırak (`--remove-assignee @me`) ve başka bir issue seç.
-3. **Çalış:** `main`'den branch aç: `<isim>/issue-<N>-kisa-ad` (ör. `furkan/issue-14-bugun-ekrani`). Commit mesajlarında `#<N>` geçsin.
-4. **Bitir:** Testleri çalıştır, push et, PR aç. PR gövdesine `Closes #<N>` yaz.
+3. **Çalış:** Doğrudan `main` üzerinde çalış, branch açma. Commit mesajlarında `#<N>` geçsin.
+4. **Bitir:** Testleri çalıştır, sonra `git pull --rebase` ve doğrudan `main`'e push et (PR yok, 6 Aralık kararı). Son commit mesajına `Closes #<N>` yaz.
    ```
-   gh pr create --fill --body "Closes #<N>"
+   git pull --rebase && git push origin main
    ```
+   Push reddedilirse yine `git pull --rebase` yap, çakışmayı çöz, tekrar push et. **Force-push yok.**
 5. **Takıldıysan:** Issue'ya ne denediğini ve nerede takıldığını yaz, `durum:uzerinde` etiketini kaldır,
    kendini atamadan çıkar. Sessizce bırakma.
 
 ## Yasaklar
 
 - Başkasına atanmış issue'ya dokunma.
-- `main`'e doğrudan push yok; her şey PR ile.
-- Başka bir açık PR'ın değiştirdiği dosyaları aynı anda değiştiren bir iş alma.
+- Force-push (`git push -f`) ve geçmişi yeniden yazma yok: diğer kişinin işi silinir.
+- Başkasının üzerinde çalıştığı (`durum:uzerinde`) issue'nun dosyalarını aynı anda değiştirme.
 - `.env`, API anahtarı ve gerçek kişisel veri commit'leme. **Repo public.**
 - Issue kapatma, etiket silme ve milestone değiştirme işlerini kullanıcı istemedikçe yapma.
 
