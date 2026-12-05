@@ -33,7 +33,8 @@ export const POST = guvenli(async (istek) => {
       .insert(sinavlar.map((s) => ({ ...s, ders_id: ders.id })));
     if (sinavHatasi) {
       // Yarım kayıt kalmasın: sınavlar yazılamazsa dersi de geri al.
-      await db().from('dersler').delete().eq('id', ders.id);
+      const { error: geriAlmaHatasi } = await db().from('dersler').delete().eq('id', ders.id);
+      if (geriAlmaHatasi) console.error(`[POST /api/ders] yarım ders geri alınamadı: ${ders.id}`, geriAlmaHatasi);
       throw sinavHatasi;
     }
   }
