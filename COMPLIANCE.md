@@ -21,7 +21,7 @@
 | Ders PDF'leri | Yükleme | Supabase Storage (Frankfurt) | Metni evet |
 | Çalışma kayıtları (başlama/bitirme, süre tahmini, "dağıldım", puan, rozet) | Kullanım | Supabase | Adım metni evet ("küçült"), kişiye ait kayıt hayır |
 
-**Özel nitelikli veri (md. 6): toplanmıyor.** DEHB tanısı sorulmaz. Sohbet modelinin tanı/ilaç/tedavi sorması sistem isteminde yasak; sohbet kutusunun altında "sağlık bilgisi yazma" notu var. Kullanıcı yine de yazarsa metin kaydedilmez, yalnızca o turun cevabı için modele gider. Bu bir sorumluluk reddi değil, en aza indirme tedbiridir: KVKK'da veri sorumlusunun sorumluluğu bir metinle kaldırılamaz.
+**Özel nitelikli veri (md. 6): toplanmıyor.** DEHB tanısı sorulmaz. Sohbet modelinin tanı/ilaç/tedavi sorması sistem isteminde yasak; sohbet kutusunun altında "sadece çalışma saatlerini konuşuyoruz, mesajların kaydedilmez" bilgisi var. Kullanıcı yine de yazarsa metin kaydedilmez, yalnızca o turun cevabı için modele gider. Bu bir sorumluluk reddi değil, en aza indirme tedbiridir: KVKK'da veri sorumlusunun sorumluluğu bir metinle kaldırılamaz.
 
 ## 3. Hukuki sebep ve rıza (md. 5, 6, 9, 10)
 

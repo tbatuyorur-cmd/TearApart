@@ -134,7 +134,7 @@ export function ProfilSohbetAdimi({
                 </button>
               </form>
               <p className="text-sm text-soluk">
-                Sağlık bilgisi (tanı, ilaç, tedavi) yazmana gerek yok, lütfen yazma. Mesajların kaydedilmez ama cevap için yurt dışındaki bir yapay zekâ modeline gider.
+                Sadece çalışma saatlerini konuşuyoruz. Mesajların kaydedilmez.
               </p>
             </>
           )}
