@@ -79,8 +79,7 @@ Hepsi JSON. Hata olursa `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
 | `GET /api/bugun` | Sıradaki adım + bugünün listesi; gerekiyorsa planı yeniden kurar | `?kullanici_id=` | `{siradaki, bugun: [...], toplam_dk, plan_mesaji?, sigmiyor?: {ders, oneri}}` |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcıyı başlatır | `{kullanici_tahmini_dk}` | `{basladi_at}` |
 | `POST /api/adim/:id/dagildi` | Adımı küçültür ya da mola önerir | `{}` | `{kucuk_adim?: {id, metin, ai_tahmini_dk}, mola_dk?}` |
-| `POST /api/adim/:id/bitir` | Süreyi hesaplar, puanı verir, quiz üretir | `{}` | `{gercek_dk, puan, bonus_puan, tahmin_isabeti, quiz: [{id, soru, secenekler}]}` |
-| `POST /api/quiz/cevap` | Cevapları değerlendirir | `{cevaplar: [{soru_id, secilen_index}]}` | `{dogru_sayisi, puan, aciklamalar: [{soru_id, dogru_mu, aciklama}]}` |
+| `POST /api/adim/:id/bitir` | Süreyi hesaplar, puanı verir | `{}` | `{gercek_dk, puan, bonus_puan, tahmin_isabeti}` |
 | `POST /api/oncelik/onayla` | Sığmayan planda AI önerisini onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
 | `POST /api/anlat` | (olursa iyi) "Bu kavramı basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
 | `GET /api/dashboard` | Oyunlaştırma ekranı | `?kullanici_id=` | `{odak_puani, hafta: {tamam_gun, hedef_gun}, sinav_yollari: [{ders, sinav, kalan_gun, kalan_adim, hazirlik_yuzdesi}], tahmin_isabeti: {simdi, trend}, verimli_saat, rozetler}` |
