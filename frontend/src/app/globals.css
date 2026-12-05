@@ -1,32 +1,53 @@
 @import "tailwindcss";
 
-/* Renkler logodan (tilki): krem zemin, lacivert yazı, petrol ana renk, turuncu vurgu.
-   "yesil-*" adları eski; şimdi marka ana rengi (petrol) demek. Açık PR'lar çakışmasın diye adlar korunuyor. */
+/* Kareli Defter (DESIGN.md): beyaz kareli kâğıt, mavi tükenmez mürekkep, fosforlu kalem.
+   Eski token adları (yesil-*, gok-*, mercan) açık iş çakışmasın diye korundu; değerleri yeni dünyanın. */
 @theme {
-  --color-zemin: #f6f5f0;
+  --color-zemin: #fbfcff; /* kâğıt */
+  --color-izgara: #e1eaf7; /* kare çizgileri: silik */
+  --color-kenar: #ff6fb5; /* defterin pembe kenar çizgisi */
   --color-yuzey: #ffffff;
-  --color-yazi: #0e3642;
-  --color-soluk: #4f6a70; /* zemin üstünde 5,3:1 */
-  --color-cizgi: #d5e2e4;
-  --color-yesil-acik: #e5f0f2;
-  --color-yesil-orta: #b9d6da;
-  --color-yesil: #1e5460; /* beyaz yazıyla 8,4:1 */
-  --color-yesil-koyu: #0e3642;
-  --color-gok-acik: #ffe6dd; /* ikinci ders bloğu: turuncunun açığı */
-  --color-gok-orta: #ffcbb9;
-  --color-mercan: #fe7958; /* logonun turuncusu: bossun can çubuğu; üstüne yazı konmaz */
-  --color-hata: #a8432f; /* form hatası: kiremit; beyazda 6:1, zeminde 5,5:1 */
+  --color-yazi: #14213d;
+  --color-soluk: #4a5878; /* kâğıtta 6,9:1 */
+  --color-cizgi: #cddcf0;
+  --color-yesil-acik: #eef3fc; /* mürekkep sisi: sakin kutular */
+  --color-yesil-orta: #b8c8ea;
+  --color-yesil: #1f3c9c; /* tükenmez mavisi: ana eylem; beyazla 9,6:1 */
+  --color-yesil-koyu: #14213d;
+  --color-fosfor: #fff04a; /* fosforlu kalem: ilerleme ve vurgu; üstüne yalnızca lacivert yazı */
+  --color-gok-acik: #ffe3f1; /* ikinci ders: pembe fosforun açığı */
+  --color-gok-orta: #ffb3d9;
+  --color-mercan: #ff6fb5; /* pembe fosfor: boss ve sınav; üstüne yazı konmaz */
+  --color-hata: #a8432f; /* form hatası: kiremit; kâğıtta 5,8:1 */
 
   --font-sans: var(--font-atkinson);
-  --font-baslik: var(--font-fraunces);
+  --font-baslik: var(--font-atkinson);
+  --font-el: var(--font-el-yazisi); /* yalnızca karalama notları */
 
-  --radius-kart: 14px;
+  --radius-kart: 12px;
 }
+
+/* Başlıklar aynı yazının en kalın kesimi: hiyerarşi ölçek ve ağırlıkla. */
+.font-baslik { font-weight: 800; letter-spacing: -0.01em; }
 
 body {
-  background: var(--color-zemin);
   color: var(--color-yazi);
+  background-color: var(--color-zemin);
+  background-image:
+    linear-gradient(var(--color-izgara) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-izgara) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
+
+::selection { background: var(--color-fosfor); color: var(--color-yazi); }
+:focus-visible { outline: 3px solid var(--color-yesil); outline-offset: 2px; }
+
+/* Fosforlu kalem: kelimenin alt yarısına şerit. */
+.fosfor { background: linear-gradient(transparent 55%, var(--color-fosfor) 55%); }
+
+/* Basılabilir: gölge değil, kalın alt kenar; basınca göçer. */
+.basilir { border-bottom: 4px solid var(--color-yesil-koyu); transition: transform 0.08s ease-out, border-bottom-width 0.08s ease-out; }
+.basilir:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 1px; }
 
 /* --- Boss --- */
 @keyframes nefes {
