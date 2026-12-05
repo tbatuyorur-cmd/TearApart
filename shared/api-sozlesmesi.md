@@ -7,7 +7,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Hata olursa HTTP 4xx/5xx ve `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`. Doğrulama hatasında (400) ek olarak `ayrintilar: ["$.alan: sorun", ...]` gelir.
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
-- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`; diğerleri yapılıyor.
+- Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`; diğerleri yapılıyor.
 - MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
 
 ## Uçlar
@@ -24,6 +24,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `POST /api/adim/:id/bitir` | Süre, puan, quiz | `{}` | aşağıda |
 | `POST /api/quiz/cevap` | Quiz değerlendirme | `{cevaplar: [{soru_id, secilen_index}]}` | `{dogru_sayisi, puan, aciklamalar: [{soru_id, dogru_mu, aciklama}]}` |
 | `POST /api/oncelik/onayla` | Sığmayan planda öneriyi onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
+| `GET /api/takvim?kullanici_id=` | Takvim ekranı: bekleyen adımlar gün gün (#25) | | aşağıda |
 | `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
 | `DELETE /api/kullanici` | Verilerimi sil | `{kullanici_id}` | `{silindi: true}` |
 | `POST /api/anlat` | (olursa iyi) "Basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
@@ -76,3 +77,18 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   ]
 }
 ```
+
+`GET /api/takvim`
+```json
+{
+  "bugun": "2026-12-05",
+  "sinavlar": [{ "ders": "Mikroiktisat", "tur": "vize", "tarih": "2026-12-14" }],
+  "adimlar": [
+    { "id": "a1", "ders": "Mikroiktisat", "metin": "Slayt 1-12'yi oku...", "ai_tahmini_dk": 15, "planlanan_gun": "2026-12-05" }
+  ]
+}
+```
+- Yalnızca `bekliyor` ve `basladi` durumundaki adımlar; gün, sonra plan sırasına göre sıralı. Plan her çağrıda yeniden kurulup kaydedilir (kaçırılan gün kendiliğinden çözülür).
+- Planlayıcının sınavdan önce yerleştiremediği adımların günü yoktur, listede yer almazlar; uyarı `GET /api/bugun`'daki `sigmiyor` ile gelir.
+- `bugun` Türkiye saatine göredir. `sinavlar` yalnızca bugün ve sonrası.
+- Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
