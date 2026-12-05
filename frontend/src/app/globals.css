@@ -15,6 +15,7 @@
   --color-gok-acik: #ffe6dd; /* ikinci ders bloğu: turuncunun açığı */
   --color-gok-orta: #ffcbb9;
   --color-mercan: #fe7958; /* logonun turuncusu: bossun can çubuğu; üstüne yazı konmaz */
+  --color-hata: #a8432f; /* form hatası: kiremit; beyazda 6:1, zeminde 5,5:1 */
 
   --font-sans: var(--font-atkinson);
   --font-baslik: var(--font-fraunces);

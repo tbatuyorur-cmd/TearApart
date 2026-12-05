@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T20:37:06.023403+00:00",
+  "title": "Design System: TearApart",
+  "extensions": {
+    "colorMeta": {
+      "petrol": {
+        "role": "primary",
+        "displayName": "Rehber Petrolü",
+        "canonical": "#1e5460",
+        "tonalRamp": [
+          "#09191d",
+          "#0f2a30",
+          "#153b43",
+          "#1b4c56",
+          "#4b7680",
+          "#83a1a8",
+          "#bccccf",
+          "#e8eeef"
+        ]
+      },
+      "petrol-derin": {
+        "role": "primary",
+        "displayName": "Derin Petrol",
+        "canonical": "#0e3642",
+        "tonalRamp": [
+          "#041014",
+          "#071b21",
+          "#0a262e",
+          "#0d313b",
+          "#3e5e68",
+          "#7a9097",
+          "#b7c3c6",
+          "#e7ebec"
+        ]
+      },
+      "petrol-sis": {
+        "role": "primary",
+        "displayName": "Petrol Sisi",
+        "canonical": "#e5f0f2",
+        "tonalRamp": [
+          "#454849",
+          "#727879",
+          "#a0a8a9",
+          "#ced8da",
+          "#eaf3f5",
+          "#f1f7f8",
+          "#f7fafb",
+          "#fcfefe"
+        ]
+      },
+      "petrol-pus": {
+        "role": "primary",
+        "displayName": "Petrol Pusu",
+        "canonical": "#b9d6da",
+        "tonalRamp": [
+          "#384041",
+          "#5c6b6d",
+          "#829699",
+          "#a6c1c4",
+          "#c7dee1",
+          "#d8e8eb",
+          "#eaf3f4",
+          "#f8fbfb"
+        ]
+      },
+      "tilki-turuncu": {
+        "role": "secondary",
+        "displayName": "Tilki Turuncusu",
+        "canonical": "#fe7958",
+        "tonalRamp": [
+          "#4c241a",
+          "#7f3c2c",
+          "#b2553e",
+          "#e56d4f",
+          "#fe9479",
+          "#feb5a3",
+          "#ffd7cd",
+          "#fff2ee"
+        ]
+      },
+      "tilki-sis": {
+        "role": "secondary",
+        "displayName": "Tilki Sisi",
+        "canonical": "#ffe6dd",
+        "tonalRamp": [
+          "#4d4542",
+          "#80736e",
+          "#b2a19b",
+          "#e6cfc7",
+          "#ffebe4",
+          "#fff1ec",
+          "#fff8f5",
+          "#fffcfc"
+        ]
+      },
+      "tilki-pus": {
+        "role": "secondary",
+        "displayName": "Tilki Pusu",
+        "canonical": "#ffcbb9",
+        "tonalRamp": [
+          "#4d3d38",
+          "#80665c",
+          "#b28e82",
+          "#e6b7a6",
+          "#ffd5c7",
+          "#ffe2d8",
+          "#ffefea",
+          "#fffaf8"
+        ]
+      },
+      "krem-zemin": {
+        "role": "neutral",
+        "displayName": "Krem Zemin",
+        "canonical": "#f6f5f0",
+        "tonalRamp": [
+          "#4a4a48",
+          "#7b7a78",
+          "#acaca8",
+          "#dddcd8",
+          "#f8f7f3",
+          "#fafaf7",
+          "#fcfcfa",
+          "#fefefe"
+        ]
+      },
+      "kagit-beyaz": {
+        "role": "neutral",
+        "displayName": "Kâğıt Beyazı",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4d4d4d",
+          "#808080",
+          "#b2b2b2",
+          "#e6e6e6",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "gece-lacivert": {
+        "role": "neutral",
+        "displayName": "Gece Laciverdi",
+        "canonical": "#0e3642",
+        "tonalRamp": [
+          "#041014",
+          "#071b21",
+          "#0a262e",
+          "#0d313b",
+          "#3e5e68",
+          "#7a9097",
+          "#b7c3c6",
+          "#e7ebec"
+        ]
+      },
+      "sisli-gri": {
+        "role": "neutral",
+        "displayName": "Sisli Gri",
+        "canonical": "#4f6a70",
+        "tonalRamp": [
+          "#182022",
+          "#283538",
+          "#374a4e",
+          "#475f65",
+          "#72888d",
+          "#9eadb0",
+          "#cad2d4",
+          "#edf0f1"
+        ]
+      },
+      "buz-cizgi": {
+        "role": "neutral",
+        "displayName": "Buz Çizgi",
+        "canonical": "#d5e2e4",
+        "tonalRamp": [
+          "#404444",
+          "#6a7172",
+          "#959ea0",
+          "#c0cbcd",
+          "#dde8e9",
+          "#e8eff0",
+          "#f2f6f7",
+          "#fbfcfc"
+        ]
+      },
+      "kiremit": {
+        "role": "error",
+        "displayName": "Kiremit",
+        "canonical": "#a8432f",
+        "tonalRamp": [
+          "#320d0e",
+          "#541f17",
+          "#762f21",
+          "#97402b",
+          "#b9695a",
+          "#d59e93",
+          "#e9c6bf",
+          "#f6ece9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Yalnızca kurulumdaki uygulama adı."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Ekran başlıkları."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Bugün kartındaki sıradaki adım."
+      },
+      "timer": {
+        "displayName": "Timer",
+        "purpose": "Çalışan zamanlayıcı ve büyük sayılar."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Girişler, ana buton, açıklama paragrafları."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Gövde metni."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta satırları ve ikincil bilgi."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "nefes",
+        "value": "3s ease-in-out infinite",
+        "purpose": "Boşta bekleyen bossun nefes alması."
+      },
+      {
+        "name": "saldir",
+        "value": "0.7s cubic-bezier(0.3, 0, 0.2, 1)",
+        "purpose": "Adım bitince piyonun bossa atılması."
+      },
+      {
+        "name": "toz",
+        "value": "0.9s ease-in",
+        "purpose": "Biten adım kartının toz olup dağılması."
+      },
+      {
+        "name": "yuksel",
+        "value": "1.6s ease-out",
+        "purpose": "Kazanılan puanın yukarı süzülmesi."
+      },
+      {
+        "name": "plan-kayma",
+        "value": "0.8s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Takvimde blokların yeni günlerine kayması (View Transitions)."
+      },
+      {
+        "name": "bar-dolma",
+        "value": "1s ease-out",
+        "purpose": "Kupa barının açılışta dolması."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sutun",
+        "value": "448px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ana Buton",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ekranın tek dolu eylemi.",
+      "html": "<button class=\"ds-btn-primary\">Başla</button>",
+      "css": ".ds-btn-primary{width:100%;background:#1e5460;color:#fff;font:700 18px/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:16px;border:none;border-radius:14px;cursor:pointer;transition:background .15s,transform .1s}.ds-btn-primary:hover{background:#18474f}.ds-btn-primary:active{background:#0e3642;transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:3px solid #b9d6da;outline-offset:2px}"
+    },
+    {
+      "name": "İkincil Buton",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Moladan dönmek gibi ikinci önemdeki eylem.",
+      "html": "<button class=\"ds-btn-secondary\">Devam et</button>",
+      "css": ".ds-btn-secondary{width:100%;background:#fff;color:#1e5460;font:700 18px/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:16px;border:2px solid #1e5460;border-radius:14px;cursor:pointer}.ds-btn-secondary:hover{background:#e5f0f2}.ds-btn-secondary:focus-visible{outline:3px solid #b9d6da;outline-offset:2px}"
+    },
+    {
+      "name": "Metin Butonu",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Geri çekilen ikincil eylem.",
+      "html": "<button class=\"ds-btn-text\">Odağım dağıldı</button>",
+      "css": ".ds-btn-text{background:none;border:none;color:#4f6a70;font:400 16px/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.ds-btn-text:hover{color:#0e3642}.ds-btn-text:focus-visible{outline:3px solid #b9d6da;outline-offset:2px}"
+    },
+    {
+      "name": "Seçim Kutucuğu",
+      "kind": "chip",
+      "refersTo": "choice-chip",
+      "description": "Süre tahmini, gün ve piyon seçimi.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">5</button><button class=\"ds-chip\" aria-pressed=\"true\">10</button><button class=\"ds-chip\">15</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{flex:1;background:#e5f0f2;color:#0e3642;font:700 18px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:12px 0;border:2px solid #b9d6da;border-radius:14px;cursor:pointer}.ds-chip[aria-pressed=true]{border-color:#1e5460}.ds-chip:active{background:#b9d6da}.ds-chip:focus-visible{outline:3px solid #b9d6da;outline-offset:2px}"
+    },
+    {
+      "name": "Giriş Alanı",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Kurulumdaki metin alanları.",
+      "html": "<label class=\"ds-field\"><span>E-posta adresin</span><input class=\"ds-input\" placeholder=\"deniz@ogrenci.edu.tr\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font:700 16px 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#0e3642}.ds-input{background:#fff;color:#0e3642;font:400 18px 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:12px 16px;border:2px solid #d5e2e4;border-radius:14px;outline:none}.ds-input:focus{border-color:#1e5460}.ds-input[aria-invalid=true]{border-color:#a8432f}"
+    },
+    {
+      "name": "Sakin Mesaj",
+      "kind": "card",
+      "refersTo": "note-calm",
+      "description": "Kaçırılan gün, düşük enerji gibi suçlamasız bilgi.",
+      "html": "<p class=\"ds-note\">Dün olmadı, sorun değil. Planı kaydırdım; vizene hâlâ yetişiyorsun.</p>",
+      "css": ".ds-note{background:#e5f0f2;color:#0e3642;font:400 16px/1.6 'Atkinson Hyperlegible Next',system-ui,sans-serif;padding:16px;border-radius:14px;margin:0}"
+    },
+    {
+      "name": "Adım Kartı",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Bugün ekranında sıradaki tek adım.",
+      "html": "<section class=\"ds-card\"><p class=\"ds-meta\">Sıradaki adım · Talep esnekliği</p><h3 class=\"ds-title\">Slayt 1-12'yi oku, formülü kendi cümlenle yaz</h3><p class=\"ds-meta\">~15 dk · s. 1-12</p></section>",
+      "css": ".ds-card{background:#fff;border:1px solid #d5e2e4;border-radius:14px;padding:20px;color:#0e3642}.ds-meta{margin:0;font:400 14px 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#4f6a70}.ds-title{margin:8px 0 12px;font:600 26px/1.375 Fraunces,Georgia,serif}"
+    },
+    {
+      "name": "Alt Menü",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Üç sekme; aktif olan kalın petrol.",
+      "html": "<nav class=\"ds-nav\"><a aria-current=\"page\">Bugün</a><a>Takvim</a><a>İlerleme</a></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #d5e2e4}.ds-nav a{padding:16px 0;text-align:center;font:400 16px 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#4f6a70;cursor:pointer}.ds-nav a[aria-current=page]{color:#1e5460;font-weight:700}.ds-nav a:focus-visible{outline:3px solid #b9d6da;outline-offset:-3px}"
+    },
+    {
+      "name": "Kupa Barı",
+      "kind": "custom",
+      "refersTo": "meter",
+      "description": "Odak puanıyla dolan, asla geri gitmeyen bar.",
+      "html": "<div class=\"ds-kupa\"><div class=\"ds-kupa-ust\"><b>🥈 Gümüş kupa</b><span>Altın kupa: 84 puan kaldı</span></div><div class=\"ds-bar\"><div style=\"width:44%\"></div></div></div>",
+      "css": ".ds-kupa{background:#fff;border:1px solid #d5e2e4;border-radius:14px;padding:16px;font:400 14px 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#0e3642}.ds-kupa-ust{display:flex;justify-content:space-between;gap:12px}.ds-kupa-ust span{color:#4f6a70}.ds-bar{margin-top:12px;height:16px;background:#e5f0f2;border-radius:9999px;overflow:hidden}.ds-bar div{height:100%;background:#1e5460;border-radius:9999px;transition:width 1s ease-out}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tilkinin Rehberi (The Fox's Field Guide)",
+    "overview": "TearApart, logodaki tilkinin elinde tuttuğu küçük bir saha rehberi gibi davranır: sıcak bir krem kâğıt, gece laciverdi mürekkep, yolu gösteren derin bir petrol rengi ve yalnızca oyun anlarında yanan tilki turuncusu. Rehber öğrenciye bütün haritayı değil, bir sonraki adımı gösterir; sesi sakin, biraz muzip, asla azarlamaz.\n\nYoğunluk düşük, tek sütun ve telefon genişliğinde (en fazla 448px). Ekranın merkezinde hep tek bir kart ve tek bir dolu eylem durur; geri kalan her şey ince çizgili, gölgesiz beyaz kartlarda ikinci planda kalır. Başlıklar Fraunces'ın yumuşak serifleriyle kişilik taşır, metin Atkinson Hyperlegible Next ile okunabilirliğe adanmıştır.\n\nOyun katmanı (boss, piyon, toz olan kart, kupa barı) bu sakin masanın üstüne küçük bir sahne kurar. Bileşen yönü dokunsal ve oyunsu: dokunulan şey dokunulduğunu hissettirmeli. Bugünkü uygulama düzdür; yeni bileşenler basılma hissini (göçme, kalın kenar) bu sakin paletin içinde eklemelidir.",
+    "keyCharacteristics": [
+      "Krem zemin üstünde beyaz, ince çizgili, gölgesiz kartlar.",
+      "Ekran başına tek dolu petrol buton; ikincil eylemler altı çizili soluk metin.",
+      "Turuncu yalnızca oyun anlarında; üstüne yazı konmaz.",
+      "Fraunces başlıklar, Atkinson metin; Türkçe karakterler için latin-ext.",
+      "Animasyon anlam taşır (vuruş, toz olma, kayan plan) ve reduced-motion'da kapanır."
+    ],
+    "rules": [
+      {
+        "name": "The Tilki Kıvılcımı Rule",
+        "body": "Turuncu yalnızca oyun ve sınav anlarında görünür (boss canı, sınav etiketi) ve üstüne asla yazı konmaz. Bir ekranın %5'ini geçmez.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tek Mürekkep Rule",
+        "body": "Metin her zaman Gece Laciverdi ya da Sisli Gri'dir; renkli zemin üstünde gri metin kullanılmaz. Petrol Sisi kutularında metin Gece Laciverdi kalır.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Konuşur Rule",
+        "body": "Fraunces yalnızca başlıklarda, adım metninde ve büyük sayılarda (odak puanı, zamanlayıcı) kullanılır; düğme, etiket ve gövde metni her zaman Atkinson'dır.",
+        "section": "typography"
+      },
+      {
+        "name": "The Düz Kâğıt Rule",
+        "body": "Hiçbir yüzeye gölge verilmez. Öne çıkarmak için ton (Petrol Sisi) ve kenar kalınlığı (2px) kullanılır.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** her ekranda tek dolu Rehber Petrolü buton kullan; diğer eylemleri Sisli Gri altı çizili metne çevir.",
+      "**Do** sakin mesajları (kaçırılan gün, düşük enerji) Petrol Sisi kutusunda, 16px boşlukla ve suçlamasız dille göster.",
+      "**Do** kazanılmamış ödülü kesikli Buz Çizgi kenar ve gri tonlu simgeyle göster, gizleme.",
+      "**Do** her animasyonu `prefers-reduced-motion` altında kapat (globals.css bunu zaten yapıyor).",
+      "**Do** ilerleme ve sayaçları `role=\"meter\"` / `role=\"timer\"` ve okunabilir etiketle işaretle; WCAG 2.2 AA kontrastını koru."
+    ],
+    "donts": [
+      "**Don't** Tilki Turuncusu üstüne yazı koyma ya da onu oyun dışı (normal buton, uyarı) için kullanma.",
+      "**Don't** gölge ekleme; derinliği ton ve kenarla ver.",
+      "**Don't** kırmızı, ceza ya da kayıp hissi veren renk ve dil kullanma (puan kaybı, sıfırlanan seri, kızan uyarı yok).",
+      "**Don't** Fraunces'ı düğme, etiket ya da uzun gövde metninde kullanma.",
+      "**Don't** Bugün ekranında birden fazla adımı ya da bütün planı aynı anda gösterme."
+    ]
+  }
+}
