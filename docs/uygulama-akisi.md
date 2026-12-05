@@ -29,7 +29,7 @@ Dashboard (oyunlaştırma): puan, haftalık hedef, sınav yolları, rozetler
 
 ## 2. Kurulum (~5 dakika)
 
-- Kayıt ve rıza. **DEHB tanısı sorulmaz** (hem tanısız kullanıcıyı kapsar hem de özel nitelikli sağlık verisi tutulmamış olur).
+- Kayıt: **isim ve e-posta** (şifre yok, 5 Aralık kararı) ve rıza. **DEHB tanısı sorulmaz** (hem tanısız kullanıcıyı kapsar hem de özel nitelikli sağlık verisi tutulmamış olur).
 - Ders adı, vize ve final tarihleri.
 - Syllabus ve ders slaytları (PDF) yüklenir. AI konu listesini ve haftalara dağılımını çıkarır; öğrenci kontrol edip düzeltir.
 - "Günde kaç dakika ayırabilirsin, hangi saatlerde kafan daha iyi çalışır, hangi günler müsaitsin?"

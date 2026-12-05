@@ -50,7 +50,7 @@ Hackathon için bu işlem istek içinde, sırayla çalışır (bir PDF için bir
 
 | Tablo | Ne tutar | Önemli alanlar |
 |---|---|---|
-| `kullanicilar` | Hesap, rıza, müsaitlik | `id` (uuid), `takma_ad`, `riza_surumu`, `riza_zamani`, `gunluk_dakika` (ör. 60), `uygun_gunler` (int[], 1=pzt), `verimli_saatler` (text), `haftalik_hedef_gun` (varsayılan 4) |
+| `kullanicilar` | Hesap, rıza, müsaitlik | `id` (uuid), `ad`, `eposta` (şifre yok), `riza_surumu`, `riza_zamani`, `gunluk_dakika` (ör. 60), `uygun_gunler` (int[], 1=pzt), `verimli_saatler` (text), `haftalik_hedef_gun` (varsayılan 4) |
 | `dersler` | Öğrencinin dersleri | `id`, `kullanici_id`, `ad`, `renk` |
 | `sinavlar` | Vize, final, quiz | `id`, `ders_id`, `tur`, `tarih` |
 | `belgeler` | Yüklenen PDF'ler | `id`, `ders_id`, `tur` (syllabus / slayt), `dosya_yolu`, `durum` (isleniyor / hazir / hata) |
@@ -72,9 +72,9 @@ Hepsi JSON. Hata olursa `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
+| `POST /api/kullanici` | Kayıt (isim + e-posta) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
-| `POST /api/belge` | PDF yükler ve işler (bölüm 2) | form-data: `ders_id`, `tur`, `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
+| `POST /api/belge` | PDF yükler ve işler (bölüm 2) | form-data: `ders_id`, `tur`, `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi, konular}` |
 | `PUT /api/ders/:id/konular` | Öğrencinin düzelttiği konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
 | `GET /api/bugun` | Sıradaki adım + bugünün listesi; gerekiyorsa planı yeniden kurar | `?kullanici_id=` | `{siradaki, bugun: [...], toplam_dk, plan_mesaji?, sigmiyor?: {ders, oneri}}` |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcıyı başlatır | `{kullanici_tahmini_dk}` | `{basladi_at}` |
@@ -138,18 +138,19 @@ Maliyet: 30 sayfalık bir PDF'i bölmek yaklaşık 20K giriş + 3K çıkış tok
 
 | Kural | Değer (başlangıç, sonra ayarlanır) |
 |---|---|
-| Adım puanı | bitti: 10 |
+| Adım puanı | bitti: 10 (`puan`). Bonuslar ayrı tutulur: tahmin + toparlanma + sürpriz = `bonus_puan` |
 | Tahmin bonusu | `tahmin_isabeti ≥ 0,8` → +5 |
-| Tahmin isabeti | `1 - |gercek - kullanici_tahmini| / gercek`, 0 ile 1 arasında; dashboard'da son 10 adımın ortalaması |
+| Tahmin isabeti | `1 - |gercek - kullanici_tahmini| / gercek`, 0 ile 1 arasında; tahmin girilmediyse yok. Dashboard: son 10 adımın ortalaması; trend 5'erli grupların ortalaması (son 6 grup) |
 | Quiz | doğru cevap başına +2 |
 | Toparlanma bonusu | `dagildi_sayisi > 0` olan adım bitince +3 |
 | Sürpriz | adım bitişinde %10 ihtimalle +10 (`bonus_puan`'a yazılır, tekrar hesaplanmaz) |
+| Gerçek süre | `bitti_at - basladi_at`, dakikaya yuvarlanır, en az 1 |
 | Haftalık hedef | en az 1 adım bitirilen gün sayısı / `haftalik_hedef_gun` (pazartesi sıfırlanır, bu bir ceza değil, yeni hafta) |
-| Hazırlık yüzdesi | `0,7 × bitmiş adım oranı + 0,3 × quiz doğruluk oranı` (o sınavın konuları için, opsiyonel adımlar hariç) |
-| En verimli saat | Tahmin isabeti ve tamamlanma en yüksek olan 2 saatlik dilim |
-| Rozetler | "İlk adım", "Dağıldı ama bitirdi", "Geri dönüş" (kaçırılan günün ertesi adım bitirmek), "Sabah kuşu" (10:00 öncesi adım), "Tahmin ustası" (3 adım üst üste isabet ≥ 0,8) |
+| Hazırlık yüzdesi | `0,7 × bitmiş adım oranı + 0,3 × quiz doğruluk oranı` (o sınavın konuları için, opsiyonel adımlar hariç). Henüz quiz çözülmediyse yalnızca bitmiş adım oranı |
+| En verimli saat | En çok adım bitirilen 2 saatlik dilim (eşitlikte erken olan); 3 adımdan az veride gösterilmez |
+| Rozetler | "İlk adım", "Dağıldı ama bitirdi", "Geri dönüş" (planlandığı günden sonra bitirilen adım), "Sabah kuşu" (10:00 öncesi adım), "Tahmin ustası" (3 adım üst üste isabet ≥ 0,8) |
 
-Bu hesaplar da saf fonksiyonlar; küçük testleri yazılır.
+Kod: `backend/lib/oyun.ts` (testli). Bütün gün ve saat hesapları Türkiye saatiyle (`backend/lib/zaman.ts`); sunucunun saat dilimi sonucu değiştirmez. Rozetin `yeni` alanı: son 24 saatte kazanıldı.
 
 ---
 
