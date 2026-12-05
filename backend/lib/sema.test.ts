@@ -56,3 +56,9 @@ test('dizi öğe sayısı ve isteğe bağlı alanlar', () => {
   assert.deepEqual(dogrula({ gunler: [] }, S), ['$.gunler: en az 1 öğe']);
   assert.deepEqual(dogrula({ gunler: [8] }, S), ['$.gunler[0]: 8 > 7']);
 });
+
+test('geçersiz ay ve gün hata fırlatmadan reddedilir', () => {
+  for (const t of ['2026-13-01', '2026-00-10', '2026-12-00', '2026-12-32']) {
+    assert.deepEqual(dogrula(t, TARIH), ['$: YYYY-AA-GG biçiminde geçerli bir tarih değil'], t);
+  }
+});

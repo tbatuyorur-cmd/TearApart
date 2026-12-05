@@ -14,8 +14,12 @@ export const tam = (minimum: number, maximum: number): Sema => ({ type: 'integer
 export const UUID: Sema = metin({ pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' });
 export const TARIH: Sema = metin({ format: 'date' });
 
-const gercekTarih = (s: string) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);
+// Ay 00 ya da 13+ geçersiz Date üretir; toISOString() o zaman hata fırlatır, önce isNaN ile elenir.
+const gercekTarih = (s: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(s + 'T00:00:00Z');
+  return !isNaN(d.getTime()) && d.toISOString().startsWith(s);
+};
 
 export function dogrula(deger: unknown, sema: Sema, yol = '$'): string[] {
   const tipler = ([] as unknown[]).concat(sema.type ?? []);
