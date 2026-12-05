@@ -14,6 +14,7 @@ colors:
   gece-lacivert: "#0e3642"
   sisli-gri: "#4f6a70"
   buz-cizgi: "#d5e2e4"
+  kiremit: "#a8432f"
 typography:
   display:
     fontFamily: "Fraunces, Georgia, serif"
@@ -150,6 +151,9 @@ Sıcak krem bir kâğıt, üstünde petrol ve gece laciverdi mürekkep; tilki tu
 - **Sisli Gri** (#4f6a70): ikincil metin, açıklamalar, pasif sekme, metin butonları. Krem zemin üstünde 5,3:1.
 - **Buz Çizgi** (#d5e2e4): kart kenarları, ayırıcılar, alt menü üst çizgisi, kesikli "henüz değil" kenarları.
 
+### Feedback
+- **Kiremit** (#a8432f): yalnızca form hatası (hatalı alanın kenarı ve altındaki not). Beyazda 6:1, krem zeminde 5,5:1. Turuncudan ayrı ve daha koyu; oyun rengi değildir. Hata mesajı her zaman ne yapılacağını söyler, suçlamaz.
+
 ### Named Rules
 **The Tilki Kıvılcımı Rule.** Turuncu yalnızca oyun ve sınav anlarında görünür (boss canı, sınav etiketi) ve üstüne asla yazı konmaz. Bir ekranın %5'ini geçmez.
 
@@ -214,7 +218,7 @@ Tek dolu buton ekranın kararıdır; geri kalanı geri çekilir.
 ### Inputs / Fields
 - **Style:** Kâğıt Beyazı zemin, 2px Buz Çizgi kenar, 14px köşe, 18px metin, üstte kalın etiket, altta 14px Sisli Gri not.
 - **Focus:** kenar Rehber Petrolü'ne döner.
-- **Error / Disabled:** kod hata kenarı ve notu için `hata` rengini kullanıyor ama bu renk temada tanımlı değil (bkz. açık iş); devre dışı onay kutusu %50 saydam ve `cursor-not-allowed`, altında ne yapılması gerektiğini söyleyen not ("Önce yukarıdaki metni aç.").
+- **Error / Disabled:** hatalı alanın kenarı ve altındaki not Kiremit; devre dışı onay kutusu %50 saydam ve `cursor-not-allowed`, altında ne yapılması gerektiğini söyleyen not ("Önce yukarıdaki metni aç.").
 
 ### Navigation
 - **Style:** alt menüde yapışkan üç eşit sekme (Bugün · Takvim · İlerleme), beyaz zemin, üstte 1px Buz Çizgi. Pasif sekme Sisli Gri 16px, aktif sekme kalın Rehber Petrolü ve `aria-current="page"`. Bilerek üç sekme: az seçenek.
