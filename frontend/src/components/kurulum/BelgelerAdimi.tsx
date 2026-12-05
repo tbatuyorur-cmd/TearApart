@@ -24,10 +24,24 @@ export function BelgelerAdimi({
   dersler: EklenenDers[];
   belgeler: Record<string, DersBelgeleri>;
   yukle: (dersId: string, tur: "syllabus" | "slayt", dosya: File) => Promise<SyllabusCevabi | SlaytCevabi>;
-  devam: () => void;
+  devam: () => Promise<void>;
 }) {
   const [isleniyor, setIsleniyor] = useState<{ dersId: string; dosya: string } | null>(null);
   const [hata, setHata] = useState<{ dersId: string; mesaj: string } | null>(null);
+  const [kuruluyor, setKuruluyor] = useState(false);
+  const [devamHatasi, setDevamHatasi] = useState<string>();
+
+  async function ilerle() {
+    if (kuruluyor) return;
+    setKuruluyor(true);
+    setDevamHatasi(undefined);
+    try {
+      await devam();
+    } catch (h) {
+      setDevamHatasi((h as Error).message);
+      setKuruluyor(false);
+    }
+  }
   const syllabussuz = dersler.filter((d) => !belgeler[d.ders_id]?.syllabus);
 
   async function sec(dersId: string, tur: "syllabus" | "slayt", e: React.ChangeEvent<HTMLInputElement>) {
@@ -91,11 +105,19 @@ export function BelgelerAdimi({
 
       {syllabussuz.length > 0 && !isleniyor && (
         <p className="text-sm text-soluk">
-          Syllabus eklersen konular ve sınavlara dağılımı daha doğru çıkar. Şimdilik atlayıp sonra da ekleyebilirsin.
+          PDF&apos;in yoksa sorun değil: o derslerin konu başlıklarını bir sonraki adımda yazarsın, adımları yapay zekâ çıkarır.
         </p>
       )}
 
-      <AnaButon type="button" onClick={devam} disabled={!!isleniyor} mesgul={!!isleniyor} mesgulYazi="PDF okunuyor…">
+      <HataKutusu mesaj={devamHatasi} />
+
+      <AnaButon
+        type="button"
+        onClick={ilerle}
+        disabled={!!isleniyor || kuruluyor}
+        mesgul={!!isleniyor || kuruluyor}
+        mesgulYazi={isleniyor ? "PDF okunuyor…" : "Planın kuruluyor…"}
+      >
         Devam
       </AnaButon>
     </div>

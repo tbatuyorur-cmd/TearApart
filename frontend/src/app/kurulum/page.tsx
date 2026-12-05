@@ -12,9 +12,10 @@ import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
 import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
 import { kullaniciIdYaz } from "@/lib/kullanici";
-import type { Konu, SlaytCevabi, SohbetProfili, SyllabusCevabi } from "@/lib/tipler";
+import type { SlaytCevabi, SohbetProfili, SyllabusCevabi } from "@/lib/tipler";
 
-// Kurulum akışı (#13): kayıt + rıza → profil sohbeti (#49) ve müsaitlik onayı → dersler → PDF'ler → konu düzeltme → /bugun.
+// Kurulum akışı (#13): kayıt + rıza → profil sohbeti (#49) ve müsaitlik onayı → dersler → PDF'ler → /bugun.
+// PDF'i olmayan ders varsa araya konu yazma girer; o derslerin adımlarını AI konu adından yazar (#55).
 // kullanici_id ancak kurulum bitince tarayıcıya yazılır; yarıda kalırsa giriş ekranı kuruluma geri getirir.
 // shortcut: ara durum yalnızca bellekte; sayfa yenilenirse kurulum baştan başlar. Sorun olursa sessionStorage'a taşı.
 export default function Kurulum() {
@@ -30,6 +31,12 @@ export default function Kurulum() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [adim]);
+
+  // Adımı olmayan konulara (ör. yalnızca syllabus yüklenmiş ders) adım yazdırır; adımı olana dokunmaz (#55).
+  async function planiKur(id: string, avatar: string) {
+    for (const d of dersler) await api.adimlar(d.ders_id, id);
+    bitir(id, avatar);
+  }
 
   function bitir(id: string, avatar: string) {
     avatarYaz(avatar);
@@ -53,9 +60,8 @@ export default function Kurulum() {
     return cevap;
   }
 
-  const ilkKonular: Record<string, Konu[]> = Object.fromEntries(
-    Object.entries(belgeler).flatMap(([id, b]) => (b.konular?.length ? [[id, b.konular]] : [])),
-  );
+  // PDF'ten konu çıkmış derslerde konu ekranı atlanır; kalanların konusunu öğrenci yazar.
+  const pdfsizDersler = dersler.filter((d) => !belgeler[d.ders_id]?.konular?.length);
 
   return (
     <main className="flex flex-1 flex-col gap-7 px-6 pt-12 pb-10">
@@ -103,17 +109,16 @@ export default function Kurulum() {
           dersler={dersler}
           belgeler={belgeler}
           yukle={belgeYukle}
-          devam={() => (Object.keys(ilkKonular).length ? setAdim(5) : bitir(kullaniciId, kayit.avatar))}
+          devam={async () => (pdfsizDersler.length ? setAdim(5) : planiKur(kullaniciId, kayit.avatar))}
         />
       )}
 
       {adim === 5 && kullaniciId && kayit && (
         <KonularAdimi
-          dersler={dersler}
-          ilkKonular={ilkKonular}
+          dersler={pdfsizDersler}
           kaydet={async (listeler) => {
             for (const [dersId, konular] of Object.entries(listeler)) await api.konular(dersId, kullaniciId, konular);
-            bitir(kullaniciId, kayit.avatar);
+            await planiKur(kullaniciId, kayit.avatar);
           }}
         />
       )}

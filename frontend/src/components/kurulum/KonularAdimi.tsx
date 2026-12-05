@@ -13,26 +13,22 @@ const ONEM = [
 ] as const;
 
 const anahtar = () => crypto.randomUUID();
+const bosKonu = (d: EklenenDers, sira: number): Satir => ({ anahtar: anahtar(), ad: "", sira, onem: 2, sinav_id: d.sinavlar[0]?.id ?? null });
 
-// 5. adım: syllabus'tan çıkan konuları düzelt (ad, sıra, önem, sınav, sil, ekle). Her ders için
-// bütün liste PUT /api/ders/:id/konular ile gider: id'li güncellenir, id'siz eklenir, listede olmayan silinir.
+// 5. adım, yalnızca PDF yüklenmemiş dersler için (#55): öğrenci konu başlıklarını yazar (ad, sıra, önem, sınav).
+// Her ders için liste PUT /api/ders/:id/konular ile gider; adımları sonra POST .../adimlar yazdırır.
 export function KonularAdimi({
   dersler,
-  ilkKonular,
   kaydet,
 }: {
   dersler: EklenenDers[];
-  ilkKonular: Record<string, Konu[]>;
   kaydet: (listeler: Record<string, Konu[]>) => Promise<void>;
 }) {
   const [listeler, setListeler] = useState<Record<string, Satir[]>>(() =>
-    Object.fromEntries(
-      Object.entries(ilkKonular).map(([id, l]) => [id, l.map((k) => ({ ...k, anahtar: anahtar() }))]),
-    ),
+    Object.fromEntries(dersler.map((d) => [d.ders_id, [bosKonu(d, 1)]])),
   );
   const [hata, setHata] = useState<string>();
   const [mesgul, setMesgul] = useState(false);
-  const konuluDersler = dersler.filter((d) => listeler[d.ders_id]);
 
   const guncelle = (dersId: string, f: (l: Satir[]) => Satir[]) => {
     setListeler((x) => ({ ...x, [dersId]: f(x[dersId]) }));
@@ -42,8 +38,9 @@ export function KonularAdimi({
   async function bitir(e: React.FormEvent) {
     e.preventDefault();
     if (mesgul) return;
-    for (const d of konuluDersler) {
+    for (const d of dersler) {
       const adlar = listeler[d.ders_id].map((k) => k.ad.trim().toLocaleLowerCase("tr"));
+      if (!adlar.length) return setHata(`${d.ad}: en az bir konu yaz.`);
       if (adlar.some((a) => !a)) return setHata(`${d.ad}: adı boş kalan bir konu var.`);
       if (new Set(adlar).size !== adlar.length) return setHata(`${d.ad}: aynı konu iki kez yazılmış.`);
     }
@@ -51,7 +48,7 @@ export function KonularAdimi({
     try {
       await kaydet(
         Object.fromEntries(
-          konuluDersler.map((d) => [
+          dersler.map((d) => [
             d.ders_id,
             listeler[d.ders_id].map((k, i) => ({ id: k.id, ad: k.ad.trim(), sira: i + 1, onem: k.onem, sinav_id: k.sinav_id })),
           ]),
@@ -67,17 +64,11 @@ export function KonularAdimi({
     <form onSubmit={bitir} noValidate className="flex flex-col gap-7">
       <AdimBasligi
         sira={5}
-        baslik="Konuları kontrol et"
-        aciklama="Yapay zekâ syllabus'tan bu konuları çıkardı. Yanlış olanı düzelt; son söz senin."
+        baslik="Konularını yaz"
+        aciklama="Bu derslere PDF eklemedin. Sınava kadar çalışacağın konu başlıklarını yaz; 15 dakikalık adımları yapay zekâ çıkarır."
       />
 
-      {konuluDersler.length === 0 && (
-        <p className="rounded-kart bg-yesil-acik px-4 py-3">
-          Syllabus eklemediğin için düzeltilecek konu yok. Sonra ekleyebilirsin.
-        </p>
-      )}
-
-      {konuluDersler.map((d) => (
+      {dersler.map((d) => (
         <section key={d.ders_id} aria-labelledby={`konu-${d.ders_id}`} className="flex flex-col gap-3">
           <h2 id={`konu-${d.ders_id}`} className="text-lg font-bold">
             {d.ad}
@@ -106,7 +97,7 @@ export function KonularAdimi({
           <button
             type="button"
             onClick={() =>
-              guncelle(d.ders_id, (x) => [...x, { anahtar: anahtar(), ad: "", sira: x.length + 1, onem: 2, sinav_id: d.sinavlar[0]?.id ?? null }])
+              guncelle(d.ders_id, (x) => [...x, bosKonu(d, x.length + 1)])
             }
             className="self-start text-sm font-bold text-yesil underline"
           >
