@@ -11,6 +11,9 @@
   --color-yesil-orta: #cfe6d4;
   --color-yesil: #2f7a4d; /* beyaz üstünde AA kontrast */
   --color-yesil-koyu: #245f3c;
+  --color-gok-acik: #e3edf5; /* ikinci ders bloğu */
+  --color-gok-orta: #c5d7e7;
+  --color-mercan: #d9765e; /* yalnızca bossun can çubuğu */
 
   --font-sans: var(--font-atkinson);
   --font-baslik: var(--font-fraunces);
@@ -23,7 +26,69 @@ body {
   color: var(--color-yazi);
 }
 
+/* --- Boss --- */
+@keyframes nefes {
+  50% { transform: scale(1.03, 0.97); }
+}
+.anim-nefes { animation: nefes 3s ease-in-out infinite; transform-origin: bottom; }
+
+@keyframes saldir {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-8px) rotate(-6deg); }
+  55% { transform: translateX(min(55vw, 220px)) rotate(10deg); }
+}
+.anim-saldir { animation: saldir 0.7s cubic-bezier(0.3, 0, 0.2, 1); transform-origin: bottom; }
+
+@keyframes sars {
+  0%, 100% { transform: translateX(0); filter: none; }
+  45% { transform: translateX(8px); filter: brightness(1.6); }
+  60% { transform: translateX(-6px); }
+  75% { transform: translateX(4px); }
+}
+.anim-sars { animation: sars 0.7s ease-out; }
+
+/* --- Toz olma --- */
+.toz-icerik { transition: opacity 0.9s ease-in, filter 0.9s ease-in, transform 0.9s ease-in; }
+.toz-aktif .toz-icerik { opacity: 0; filter: blur(6px); transform: translate(14px, -6px); }
+
+@keyframes zerre {
+  0% { opacity: 0.9; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(120deg); }
+}
+.zerre {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--color-soluk);
+  opacity: 0;
+  animation: zerre 1.3s ease-out forwards;
+}
+.zerre:nth-child(3n) { background: var(--color-yesil); }
+.zerre:nth-child(4n) { width: 3px; height: 3px; }
+
+/* --- Kazanılan puan --- */
+@keyframes yuksel {
+  0% { opacity: 0; transform: translateY(8px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28px); }
+}
+.anim-yuksel { animation: yuksel 1.6s ease-out forwards; }
+
+/* --- Takvim --- */
+@keyframes belir {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.anim-belir { animation: belir 0.45s ease-out both; }
+
+/* Plan yeniden kurulunca bloklar yeni günlerine kayar (View Transitions). */
+::view-transition-group(*) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation: none !important; }
+
   *,
   *::before,
   *::after {

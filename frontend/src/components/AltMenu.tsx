@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Bilerek iki sekme: az seçenek, az dikkat dağınıklığı.
+// Bilerek üç sekme: az seçenek, az dikkat dağınıklığı. Ana ekran Bugün.
 const sekmeler = [
   { yol: "/bugun", ad: "Bugün" },
+  { yol: "/takvim", ad: "Takvim" },
   { yol: "/ilerleme", ad: "İlerleme" },
 ];
 
 export function AltMenu() {
   const yol = usePathname();
   return (
-    <nav className="sticky bottom-0 grid grid-cols-2 border-t border-cizgi bg-yuzey">
+    <nav className="sticky bottom-0 grid grid-cols-3 border-t border-cizgi bg-yuzey">
       {sekmeler.map((s) => {
         const aktif = yol.startsWith(s.yol);
         return (

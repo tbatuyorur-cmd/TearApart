@@ -1,7 +1,7 @@
 # DEHB'li üniversite öğrencileri için akademik asistan: uygulama akışı (v1)
 
 Hazırlanma: 5 Aralık 2026. Takımın iş kanvasına ve sohbette alınan kararlara dayanıyor.
-Kararlar: seviye sistemi şimdilik yok; oyunlaştırma dashboard'da. Teknik tasarım: [backend-tasarim.md](backend-tasarim.md).
+Kararlar: seviye sistemi şimdilik yok; oyunlaştırma dashboard'da ve günlük ekrandaki boss savaşında (5 Aralık, furkan). Takvim ayrı sekme. Teknik tasarım: [backend-tasarim.md](backend-tasarim.md).
 
 **Problem cümlesi:** DEHB'li öğrenci konuyu bilmediği için değil, çalışmaya başlayamadığı, zamanı yanlış tahmin ettiği ve planı tutturamadığı için dersten kalıyor.
 
@@ -52,10 +52,14 @@ Her konu somut adımlara ayrılır. Her adımın metni, türü (oku / özetle / 
 - "Sence kaç dakika sürer?" → zamanlayıcı → gerçek süre kaydedilir.
 - Adım bitince PDF'ten 3 soruluk mini quiz. Yanlış cevapta AI o kavramı basitçe tekrar anlatır.
 - **"Odağım dağıldı":** adım 5 dakikalık küçük bir parçaya bölünür ya da 3 dakikalık mola önerilir. Ceza yok.
+- **Boss savaşı:** her sınav bir boss; canı sınava hazırlıkla azalır. Biten her adım, öğrencinin seçtiği piyonun bossa bir vuruşudur; adım kartı toz olup dağılır. Avatar (piyon rengi) kurulumda seçilir, yalnızca cihazda tutulur.
+- **Takvim (ayrı sekme):** bekleyen adımlar gün gün bloklar halinde. Bugün ekranından bakmadan çalışılabilir; isteyen bütün planı burada görür. Alt menü: Bugün · Takvim · İlerleme.
 
 ## 6. Kaçırılan gün
 
 > "Dün olmadı, sorun değil. Planı kaydırdım; vizeye hâlâ yetişiyorsun, salı günü 20 dakika eklendi."
+
+Takvim ekranında bloklar eski günlerinden yeni günlerine animasyonla kayar; "yapılmadı" gün bitince anlaşılır (ayrıca bir buton yok).
 
 Artık sığmıyorsa önceliklendirme: AI syllabus'taki vurguya bakıp hangi konulara odaklanılacağını önerir ("Kalan 4 günde en çok ağırlığı olan 3 konuya odaklanalım"), öğrenci onaylar.
 
@@ -70,7 +74,7 @@ Artık sığmıyorsa önceliklendirme: AI syllabus'taki vurguya bakıp hangi kon
 | Toparlanma rozetleri | "Odağım dağıldı dedin ama bitirdin", "Kaçırdığın günün ertesi geri döndün", "İlk sabah çalışması" |
 | Sürpriz ödül | Ara sıra beklenmedik bonus puan (dozunda) |
 
-Konmayacaklar: sıralama tablosu, puan kaybı, sıfırlanan seri, kızan bildirimler. Odak puanı demoda sadece sayı; harcama (tema, avatar) sonraya.
+Konmayacaklar: sıralama tablosu, puan kaybı, sıfırlanan seri, kızan bildirimler. Odak puanı demoda sadece sayı; harcama (tema, avatar kostümü) sonraya.
 
 ```
 ┌─────────────────────────────┐
