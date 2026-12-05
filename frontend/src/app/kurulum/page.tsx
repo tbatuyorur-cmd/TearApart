@@ -38,17 +38,20 @@ export default function Kurulum() {
     const cevap = await api.belge<SyllabusCevabi | SlaytCevabi>(dersId, tur, dosya);
     setBelgeler((b) => {
       const eski = b[dersId] ?? { slaytlar: [] };
-      const yeni =
-        tur === "syllabus"
-          ? { ...eski, syllabus: { dosya: dosya.name, cevap: cevap as SyllabusCevabi } }
-          : { ...eski, slaytlar: [...eski.slaytlar, { dosya: dosya.name, adim: (cevap as SlaytCevabi).adim_sayisi }] };
+      const yeni: DersBelgeleri = {
+        ...eski,
+        ...(tur === "syllabus"
+          ? { syllabus: { dosya: dosya.name, konuSayisi: cevap.konular.length } }
+          : { slaytlar: [...eski.slaytlar, { dosya: dosya.name, adim: (cevap as SlaytCevabi).adim_sayisi }] }),
+        konular: cevap.konular, // her yükleme dersin güncel listesini döner (#45); konu ekranı son geleni gösterir
+      };
       return { ...b, [dersId]: yeni };
     });
     return cevap;
   }
 
   const ilkKonular: Record<string, Konu[]> = Object.fromEntries(
-    Object.entries(belgeler).flatMap(([id, b]) => (b.syllabus ? [[id, b.syllabus.cevap.konular]] : [])),
+    Object.entries(belgeler).flatMap(([id, b]) => (b.konular?.length ? [[id, b.konular]] : [])),
   );
 
   return (
@@ -81,7 +84,7 @@ export default function Kurulum() {
           dersler={dersler}
           dersEkle={async (ad, sinavlar) => {
             const c = await api.ders({ kullanici_id: kullaniciId, ad, sinavlar });
-            setDersler((d) => [...d, { ders_id: c.ders_id, ad, sinavlar: c.sinavlar ?? [] }]);
+            setDersler((d) => [...d, { ders_id: c.ders_id, ad, sinavlar: c.sinavlar }]);
           }}
           devam={() => setAdim(4)}
         />

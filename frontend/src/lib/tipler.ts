@@ -85,8 +85,8 @@ export type KayitIstegi = {
   verimli_saatler?: string | null;
 };
 
-// sinavlar: konuları sınava bağlamak için gerekli; sözleşmede henüz yok (#38).
-export type DersCevabi = { ders_id: string; sinavlar?: Sinav[] };
+// sinavlar: tarihe göre sıralı; konu düzeltmede sinav_id olarak kullanılır (#38).
+export type DersCevabi = { ders_id: string; sinavlar: Sinav[] };
 
 export type Konu = { id?: string; ad: string; sira: number; onem: 1 | 2 | 3; sinav_id: string | null };
 
@@ -94,4 +94,6 @@ export type SyllabusCevabi = {
   konular: (Konu & { id: string })[];
   sinavlar: { tur: SinavTuru; tarih: string | null; kapsam: string }[];
 };
-export type SlaytCevabi = { adim_sayisi: number };
+// Slayt yeni konu açabilir; konular dersin güncel listesidir (#45). Konu ekranı son gelen listeyi göstermeli,
+// yoksa listede olmayan konular PUT .../konular'da adımlarıyla silinir.
+export type SlaytCevabi = { adim_sayisi: number; konular: (Konu & { id: string })[] };

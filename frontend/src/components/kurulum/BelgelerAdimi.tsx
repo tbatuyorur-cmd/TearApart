@@ -1,13 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import type { SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
+import type { Konu, SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
 import type { EklenenDers } from "./DerslerAdimi";
 import { AdimBasligi, AnaButon, HataKutusu } from "./ortak";
 
 const EN_BUYUK = 20 * 1024 * 1024; // sözleşme: en fazla 20 MB
 
-export type DersBelgeleri = { syllabus?: { dosya: string; cevap: SyllabusCevabi }; slaytlar: { dosya: string; adim: number }[] };
+export type DersBelgeleri = {
+  syllabus?: { dosya: string; konuSayisi: number };
+  slaytlar: { dosya: string; adim: number }[];
+  konular?: Konu[]; // son yüklemenin döndürdüğü güncel liste
+};
 
 // 4. adım: her ders için syllabus (konuları çıkarır) ve slaytlar (adımları çıkarır).
 // İşleme bir dakikaya kadar sürebilir: aynı anda tek yükleme, bekleme mesajı, iki kez basılamaz.
@@ -62,7 +66,7 @@ export function BelgelerAdimi({
 
             <DosyaSatiri
               baslik="Syllabus"
-              durum={b.syllabus ? `${b.syllabus.dosya} · ${b.syllabus.cevap.konular.length} konu bulundu` : undefined}
+              durum={b.syllabus ? `${b.syllabus.dosya} · ${b.syllabus.konuSayisi} konu bulundu` : undefined}
               buton={b.syllabus ? "Değiştir" : "Syllabus seç"}
               kapali={!!isleniyor}
               sec={(e) => sec(d.ders_id, "syllabus", e)}
@@ -87,7 +91,7 @@ export function BelgelerAdimi({
 
       {syllabussuz.length > 0 && !isleniyor && (
         <p className="text-sm text-soluk">
-          Syllabus eklemediğin derslerde konu listesi çıkmaz; şimdilik atlayıp sonra ekleyebilirsin.
+          Syllabus eklersen konular ve sınavlara dağılımı daha doğru çıkar. Şimdilik atlayıp sonra da ekleyebilirsin.
         </p>
       )}
 
