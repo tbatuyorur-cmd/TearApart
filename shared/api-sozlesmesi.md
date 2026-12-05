@@ -27,7 +27,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `GET /api/takvim?kullanici_id=` | Takvim ekranı: bekleyen adımlar gün gün (#25) | | aşağıda |
 | `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
 | `DELETE /api/kullanici` | Verilerimi sil: PDF'ler ve bütün kayıtlar, geri alınamaz. Kullanıcı yoksa 404 | `{kullanici_id}` | `{silindi: true}` |
-| `POST /api/anlat` | (olursa iyi) "Basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
+| `POST /api/anlat` | Sor ekranı / "Basitçe anlat" (#11): yalnızca o dersin PDF'lerinden cevap. Her soru bağımsız (geçmiş gönderilmez) | `{ders_id, soru}` (soru 1-500 karakter) | `{cevap, kaynak_sayfalar}`: `kaynak_sayfalar` PDF sayfa numaraları (sayı listesi, sıralı). Cevap PDF'lerde yoksa ya da derse PDF yüklenmemişse `[]` ve cevap bunu söyler. Ders yoksa 404, AI cevap veremezse 502 |
 
 ## Örnek cevaplar (sahte veri için)
 

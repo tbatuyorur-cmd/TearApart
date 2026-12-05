@@ -7,6 +7,7 @@ import {
 } from '../../../lib/belge.ts';
 import type { SlaytCevabi, SyllabusCevabi } from '../../../lib/belge.ts';
 import { db } from '../../../lib/db.ts';
+import { gomme, parcala, sayfaMetinleri, vektorMetni } from '../../../lib/rag.ts';
 import { guvenli, hata } from '../../../lib/http.ts';
 import { dogrula, UUID } from '../../../lib/sema.ts';
 
@@ -61,14 +62,20 @@ export const POST = guvenli(async (istek) => {
   const durumYaz = (durum: 'hazir' | 'hata', hataMesaji: string | null = null) =>
     db().from('belgeler').update({ durum, hata_mesaji: hataMesaji }).eq('id', belgeId);
 
+  // RAG parçaları (#11) AI işlemesiyle aynı anda yazılır. Başarısız olursa yükleme yine başarılı:
+  // yalnızca Sor ekranı bu belgeden kaynak bulamaz.
+  const ragIsi = parcalariKaydet(belgeId, bayt).catch((e) => console.error('[POST /api/belge] RAG parçaları', e));
+
   try {
     const pdf = pdfParcasi(dosya.name || 'belge.pdf', bayt);
     const cevap = tur === 'syllabus'
       ? await syllabusIsle(ders, pdf)
       : { adim_sayisi: await slaytIsle(ders, pdf, sayfaSayisi), konular: await dersKonulari(ders.id) };
+    await ragIsi;
     await durumYaz('hazir');
     return Response.json(cevap);
   } catch (e) {
+    await ragIsi; // sunucusuz ortamda yarım kalmasın
     await durumYaz('hata', (e as Error).message.slice(0, 500));
     if (e instanceof BelgeHatasi) return hata(e.durum, e.message);
     if (e instanceof AiHatasi) {
@@ -78,6 +85,16 @@ export const POST = guvenli(async (istek) => {
     throw e;
   }
 });
+
+async function parcalariKaydet(belgeId: string, bayt: Uint8Array) {
+  const parcalar = parcala(await sayfaMetinleri(bayt));
+  if (parcalar.length === 0) return; // taranmış (yalnızca resim) PDF: metin yok
+  const vektorler = await gomme(parcalar.map((p) => p.metin));
+  const { error } = await db()
+    .from('belge_parcalari')
+    .insert(parcalar.map((p, i) => ({ ...p, belge_id: belgeId, embedding: vektorMetni(vektorler[i]) })));
+  if (error) throw error;
+}
 
 // Syllabus: konular dersin konu listesi olur. Daha önce slayttan çıkmış, adımı olan konular korunur (listenin sonuna).
 async function syllabusIsle(ders: Ders, pdf: object) {

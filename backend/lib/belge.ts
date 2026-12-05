@@ -1,6 +1,6 @@
 // PDF işleme (#4): syllabus → konular ve sınav önerileri; slaytlar → 10-15 dakikalık adımlar.
 // AI metinle uğraşır (PDF'i okur, böler); sıra, sayfa sınırları ve sınav eşlemesi kodda yapılır.
-// shortcut: RAG için metin parçalama ve embedding burada yok; quiz (#7) yazılırken eklenecek.
+// RAG parçaları (metin + embedding) lib/rag.ts'te; route her yüklemede yazar.
 import { extractText, getDocumentProxy } from 'unpdf';
 import { dizi, metin, nesne, tam } from './sema.ts';
 import type { Sema } from './sema.ts';
