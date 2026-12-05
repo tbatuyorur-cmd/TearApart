@@ -101,7 +101,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   "bugun": "2026-12-05",
   "sinavlar": [{ "ders": "Mikroiktisat", "tur": "vize", "tarih": "2026-12-14" }],
   "adimlar": [
-    { "id": "a1", "ders": "Mikroiktisat", "metin": "Slayt 1-12'yi oku...", "ai_tahmini_dk": 15, "planlanan_gun": "2026-12-05" }
+    { "id": "a1", "ders": "Mikroiktisat", "metin": "Slayt 1-12'yi oku...", "tur": "oku", "ai_tahmini_dk": 15, "planlanan_gun": "2026-12-05" }
   ]
 }
 ```

@@ -150,7 +150,7 @@ export const demo = {
       sinavlar: SINAVLAR.map((s) => ({ ders: s.ders, tur: s.tur, tarih: sinavTarihi(s) })),
       adimlar: plan(d)
         .filter((p) => !p.bitti)
-        .map((p) => ({ id: p.adim.id, ders: p.adim.ders, metin: p.adim.metin, ai_tahmini_dk: p.adim.ai_tahmini_dk, planlanan_gun: p.gun })),
+        .map((p) => ({ id: p.adim.id, ders: p.adim.ders, metin: p.adim.metin, tur: p.adim.tur, ai_tahmini_dk: p.adim.ai_tahmini_dk, planlanan_gun: p.gun })),
     };
   },
 
