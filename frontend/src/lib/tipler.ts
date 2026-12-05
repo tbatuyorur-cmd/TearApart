@@ -18,6 +18,7 @@ export type BugunCevabi = {
   bugun: { id: string; metin: string; ai_tahmini_dk: number; durum: AdimDurumu }[];
   toplam_dk: number;
   plan_mesaji?: string | null;
+  dusuk_enerji?: boolean; // "Bugün enerjim düşük" açık mı (yalnızca bugün)
   sigmiyor?: {
     ders_id: string;
     ders: string;

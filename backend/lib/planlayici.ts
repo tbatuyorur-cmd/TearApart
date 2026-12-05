@@ -19,6 +19,7 @@ export type Ayarlar = {
   gunlukDakika: number;
   uygunGunler: number[]; // 1 = pazartesi ... 7 = pazar
   katsayi: number; // kisiselKatsayi() sonucu
+  dusukEnerji?: boolean; // öğrenci "bugün enerjim düşük" dedi: bugünün yükü hafifler
 };
 
 export type PlanSonucu = {
@@ -29,6 +30,8 @@ export type PlanSonucu = {
 
 export const DOLULUK = 0.8; // günlük kapasitenin bu kadarı doldurulur, gerisi boşluk payı
 export const GUNLUK_EN_FAZLA_ADIM = 4;
+// Düşük enerjili günde bugünün kapasitesi yarıya, adım sayısı 2'ye iner; kalanlar sonraki günlere kayar.
+export const DUSUK_ENERJI = { oran: 0.5, enFazlaAdim: 2 };
 
 const GUN_MS = 86_400_000;
 const msOf = (tarih: string) => Date.parse(tarih + 'T00:00:00Z');
@@ -68,13 +71,16 @@ export function planla(adimlar: Adim[], sinavlar: Sinav[], ayar: Ayarlar): PlanS
     kalan = yetisen;
     if (kalan.length === 0 || !ayar.uygunGunler.includes(haftaGunu(gun))) continue;
 
+    const hafif = ayar.dusukEnerji && gun === msOf(ayar.bugun);
+    const gunKapasitesi = hafif ? kapasite * DUSUK_ENERJI.oran : kapasite;
+    const enFazlaAdim = hafif ? DUSUK_ENERJI.enFazlaAdim : GUNLUK_EN_FAZLA_ADIM;
     let dakika = 0;
     let adet = 0;
     for (const a of kalan) {
       if (gun < ilkGun(a)) continue; // tekrar adımı henüz erken; sıradakine bak
       const sure = a.aiTahminiDk * ayar.katsayi;
       // Sıra bozulmasın diye ilk sığmayanda gün kapanır. Boş güne büyük adım yine de konur.
-      if (adet >= GUNLUK_EN_FAZLA_ADIM || (adet > 0 && dakika + sure > kapasite)) break;
+      if (adet >= enFazlaAdim || (adet > 0 && dakika + sure > gunKapasitesi)) break;
       yerlesim[a.id] = tarihOf(gun);
       dakika += sure;
       adet++;

@@ -21,6 +21,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder (liste dersin yeni konu listesi olur) | `{kullanici_id, konular: [{id?, ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
 | `POST /api/ders/:id/adimlar` | PDF'siz kurulum (#55): adımı olmayan konulara konu adından 10-15 dk'lık adımlar (AI). Konu düzeltmeden (`PUT .../konular`) sonra çağrılır; adımı olan konuya dokunmaz, ikinci çağrı bir şey eklemez | `{kullanici_id}` | `{adim_sayisi}` (adımsız konu yoksa `0`, AI çağrılmaz). Ders yoksa ya da kullanıcının değilse 404, AI cevap veremezse 502 |
 | `GET /api/bugun?kullanici_id=` | Sıradaki adım + bugünün listesi | | aşağıda |
+| `POST /api/bugun/enerji` | "Bugün enerjim düşük" aç/kapat (yalnızca bugün; bugünün kapasitesi yarıya, en fazla 2 adım, kalanlar sonraki günlere) | `{kullanici_id, dusuk: boolean}` | `GET /api/bugun` ile aynı |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcı başlar | `{kullanici_tahmini_dk}` | `{basladi_at}` |
 | `POST /api/adim/:id/dagildi` | "Odağım dağıldı" | `{}` | `{kucuk_adim?: {id, metin, ai_tahmini_dk}, mola_dk?}` |
 | `POST /api/adim/:id/bitir` | Süre ve puan | `{}` | aşağıda |
@@ -46,12 +47,14 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
   ],
   "toplam_dk": 30,
   "plan_mesaji": "Dün olmadı, sorun değil. Planı kaydırdım; Mikroiktisat vizesine hâlâ yetişiyorsun, salı günü 20 dakika eklendi.",
+  "dusuk_enerji": false,
   "sigmiyor": null
 }
 ```
 - `siradaki`: bugüne planlanan ilk adım; bugüne adım kalmadıysa `null` ("Bugünlük bu kadar").
 - `bugun`: bugüne planlanan **bekleyen** adımlar (bitenler listede yok); `toplam_dk` bunların toplamı.
 - `plan_mesaji`: kaçırılan gün olduysa o gün boyunca aynı mesaj gelir (başka ekran planı yeniden kursa da kaybolmaz); yoksa `null`.
+- `dusuk_enerji`: öğrenci bugün "enerjim düşük" dediyse `true` (`POST /api/bugun/enerji`); ertesi gün kendiliğinden `false`.
 - `sigmiyor`: plan sınava sığmıyorsa `{"ders_id", "ders", "oneri": {"tutulacak_konu_idleri", "aciklama"}}`. Öneri AI ile #10'da gelecek; o zamana kadar hep `null`, durum `plan_mesaji`'nda söylenir ("…her şey sığmıyor; en önemli konulara odaklanalım").
 - Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
 

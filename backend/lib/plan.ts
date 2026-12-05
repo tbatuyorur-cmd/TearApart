@@ -21,7 +21,7 @@ export type BekleyenAdim = {
 
 // plan_verisi fonksiyonunun döndürdüğü yapı (supabase/migrations/20261205190000_plan_fonksiyonlari.sql).
 export type PlanVerisi = {
-  kullanici: { gunluk_dakika: number; uygun_gunler: number[] };
+  kullanici: { gunluk_dakika: number; uygun_gunler: number[]; dusuk_enerji_gun?: string | null };
   plan_mesaji?: { metin: string | null; gun: string | null }; // o gün için saklanan kaçırılan gün mesajı
   sinavlar: { id: string; ders: string; tur: string; tarih: string }[];
   bekleyenler: BekleyenAdim[];
@@ -46,6 +46,7 @@ export function planiHesapla(veri: PlanVerisi, bugun: string): KurulmusPlan {
     gunlukDakika: veri.kullanici.gunluk_dakika,
     uygunGunler: veri.kullanici.uygun_gunler,
     katsayi: kisiselKatsayi(veri.bitenler),
+    dusukEnerji: veri.kullanici.dusuk_enerji_gun === bugun,
   });
   const plan = { ...sonuc, bugun, veri, mesaj: null as string | null, yeniMesaj: null as string | null };
   plan.yeniMesaj = planMesaji(plan);
@@ -104,6 +105,7 @@ export function bugunCevabi(plan: KurulmusPlan) {
     bugun: bugunkuler.map((a) => ({ id: a.id, metin: a.metin, ai_tahmini_dk: a.ai_tahmini_dk, durum: a.durum })),
     toplam_dk: bugunkuler.reduce((t, a) => t + a.ai_tahmini_dk, 0),
     plan_mesaji: plan.mesaj,
+    dusuk_enerji: plan.veri.kullanici.dusuk_enerji_gun === plan.bugun,
     sigmiyor: null,
   };
 }

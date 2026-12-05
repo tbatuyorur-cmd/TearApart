@@ -75,6 +75,18 @@ test('bugün cevabı: sıradaki, bugünün listesi, toplam süre', () => {
   assert.equal(c.sigmiyor, null);
 });
 
+test('düşük enerji yalnızca işaretlendiği gün geçerli', () => {
+  const bekleyenler = [1, 2, 3].map((i) => adim(`a${i}`, 1000 + i));
+  const v = veri(bekleyenler);
+  const dusuk = { ...v, kullanici: { ...v.kullanici, dusuk_enerji_gun: '2026-12-07' } };
+  const bugun = bugunCevabi(planiHesapla(dusuk, '2026-12-07'));
+  assert.equal(bugun.dusuk_enerji, true);
+  assert.deepEqual(bugun.bugun.map((a) => a.id), ['a1']); // 24 dk
+  const yarin = bugunCevabi(planiHesapla(dusuk, '2026-12-08'));
+  assert.equal(yarin.dusuk_enerji, false);
+  assert.equal(yarin.bugun.length, 3);
+});
+
 test('bugüne adım kalmadıysa sıradaki null', () => {
   const uzak = { sinavlar: [{ id: 'vize', ders: 'Mikroiktisat', tur: 'vize', tarih: '2026-12-17' }] };
   const c = bugunCevabi(planiHesapla(veri([adim('t', 1009, { tur: 'tekrar' })], uzak), '2026-12-07'));
