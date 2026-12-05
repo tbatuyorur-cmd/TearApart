@@ -9,6 +9,7 @@ Tasarım: [../docs/backend-tasarim.md](../docs/backend-tasarim.md). Uçlar: [../
 |---|---|
 | `app/api/*/route.ts` | API uçları (Next.js route handler'ları) |
 | `lib/planlayici.ts` | Adımları günlere yerleştirir (saf fonksiyon, testli) |
+| `lib/profilSohbet.ts` | Kurulumdaki profil sohbeti: şemalar, istem, profil birleştirme (#49) |
 | `lib/sema.ts` | İstek ve AI cevabı doğrulama |
 | `lib/http.ts` | Ortak hata cevabı, gövde okuma, beklenmeyen hata yakalama |
 | `lib/db.ts` | Supabase istemcisi (yalnızca sunucuda) |

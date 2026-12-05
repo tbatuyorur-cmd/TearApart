@@ -12,6 +12,9 @@ import type {
   Konu,
   SinavTuru,
   SlaytCevabi,
+  SohbetCevabi,
+  SohbetMesaji,
+  SohbetProfili,
   SyllabusCevabi,
   TakvimCevabi,
 } from "./tipler";
@@ -38,6 +41,9 @@ const kid = (id: string) => encodeURIComponent(id);
 export const api = {
   kayit: (govde: KayitIstegi) =>
     sahteMi ? demoKurulum.kayit() : istek<{ kullanici_id: string }>("/api/kullanici", govde),
+
+  profilSohbet: (mesajlar: SohbetMesaji[], profil: SohbetProfili) =>
+    sahteMi ? demoKurulum.profilSohbet(mesajlar, profil) : istek<SohbetCevabi>("/api/profil/sohbet", { mesajlar, profil }),
 
   ders: (govde: { kullanici_id: string; ad: string; sinavlar: { tur: SinavTuru; tarih: string }[] }) =>
     sahteMi ? demoKurulum.ders(govde.sinavlar) : istek<DersCevabi>("/api/ders", govde),

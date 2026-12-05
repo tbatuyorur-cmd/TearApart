@@ -15,6 +15,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
 | `POST /api/kullanici` | Kayıt (isim + e-posta, şifre yok) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün). E-posta küçük harfe çevrilir; biçim hatalıysa 400 | `{kullanici_id}` |
+| `POST /api/profil/sohbet` | Kurulumdaki profil sohbetinin bir turu (#49). Kimliksiz; sohbet kaydedilmez | `{mesajlar: [{rol: kullanici\|asistan, metin}], profil}` (son mesaj öğrenciden) | `{mesaj, hizli_cevaplar, profil, bitti}`; AI yoksa 502 |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id, sinavlar: [{id, tur, tarih}]}` (tarihe göre sıralı; konu düzeltmede `sinav_id` için) |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular: [{id, ad, sira, onem, sinav_id}], sinavlar: [{tur, tarih \| null, kapsam}]}` (`sinavlar` yalnızca öneri; kayıt `POST /api/ders`'te) · slayt: `{adim_sayisi, konular}` (`konular` syllabus'takiyle aynı şekilde, dersin güncel listesi: slayt yeni konu açabilir; konu düzeltme ekranı her yüklemeden sonra son gelen listeyi göstermeli, yoksa eksik konular `PUT .../konular`'da adımlarıyla silinir). PDF değilse 400, 20 MB üstü 413, AI okuyamazsa 502 |
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder (liste dersin yeni konu listesi olur) | `{kullanici_id, konular: [{id?, ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
@@ -102,3 +103,8 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - `sinav_id` aynı dersin sınavı olmalı ya da `null`. Aynı konu ya da aynı `sira` iki kez olamaz. Bunlarda 400.
 - Ders yoksa ya da kullanıcının değilse 404.
 - Bitirilmiş adımı olan konu silinemez (puan ve rozet geçmişi kaybolmasın): 409.
+
+`POST /api/profil/sohbet` (#49)
+- `profil`: `{gunluk_dakika, uygun_gunler, verimli_saatler}`; `null` = henüz öğrenilmedi. `verimli_saatler` müsaitlik ekranındaki etiketlerin listesi (`"Sabah (08-12)"` …), `[]` = fark etmez.
+- İstemci geçmişi ve profili her turda gönderir; cevaptaki `profil` bir sonraki turda geri yollanır. Mesaj en fazla 500 karakter, sohbet en fazla 18 mesaj.
+- `bitti`: bütün alanlar dolunca ya da 8. öğrenci mesajında `true`. Sonra frontend değerleri müsaitlik ekranında onaylatır ve `POST /api/kullanici` ile kaydeder (`verimli_saatler` virgülle birleştirilir).

@@ -97,3 +97,9 @@ export type SyllabusCevabi = {
 // Slayt yeni konu açabilir; konular dersin güncel listesidir (#45). Konu ekranı son gelen listeyi göstermeli,
 // yoksa listede olmayan konular PUT .../konular'da adımlarıyla silinir.
 export type SlaytCevabi = { adim_sayisi: number; konular: (Konu & { id: string })[] };
+
+// --- Profil sohbeti (#49) ---
+// null = henüz öğrenilmedi; verimli_saatler [] = "fark etmez".
+export type SohbetProfili = { gunluk_dakika: number | null; uygun_gunler: number[] | null; verimli_saatler: string[] | null };
+export type SohbetMesaji = { rol: "kullanici" | "asistan"; metin: string };
+export type SohbetCevabi = { mesaj: string; hizli_cevaplar: string[]; profil: SohbetProfili; bitti: boolean };
