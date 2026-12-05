@@ -49,3 +49,25 @@ export type DashboardCevabi = {
   verimli_saat: string;
   rozetler: { kod: string; ad: string; yeni: boolean }[];
 };
+
+export type BaslaCevabi = { basladi_at: string };
+
+export type DagildiCevabi = {
+  kucuk_adim?: { id: string; metin: string; ai_tahmini_dk: number };
+  mola_dk?: number;
+};
+
+// GET /api/takvim (#25): bekleyen adımlar, planlandıkları günle.
+export type TakvimAdimi = {
+  id: string;
+  ders: string;
+  metin: string;
+  ai_tahmini_dk: number;
+  planlanan_gun: string;
+};
+
+export type TakvimCevabi = {
+  bugun: string;
+  sinavlar: { ders: string; tur: string; tarih: string }[];
+  adimlar: TakvimAdimi[];
+};
