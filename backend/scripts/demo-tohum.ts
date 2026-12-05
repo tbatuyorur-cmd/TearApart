@@ -153,8 +153,8 @@ yaz("  bugun date := (now() at time zone 'Europe/Istanbul')::date;");
 yaz('  v_ders uuid; v_sinav uuid; v_konu uuid; v_adim uuid;');
 yaz('begin');
 yaz(`  delete from public.kullanicilar where id = ${q(DEMO_KULLANICI)};`);
-yaz(`  insert into public.kullanicilar (id, takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler, haftalik_hedef_gun)`);
-yaz(`  values (${q(DEMO_KULLANICI)}, 'Ayşe', 'demo-v1', 60, '{1,2,3,4,5,6,7}', 'sabah', 4);`);
+yaz(`  insert into public.kullanicilar (id, ad, eposta, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler, haftalik_hedef_gun)`);
+yaz(`  values (${q(DEMO_KULLANICI)}, 'Ayşe', 'demo@tearapart.test', 'demo-v1', 60, '{1,2,3,4,5,6,7}', 'sabah', 4);`);
 
 for (const ders of DERSLER) {
   yaz(`  insert into public.dersler (kullanici_id, ad, renk) values (${q(DEMO_KULLANICI)}, ${q(ders.ad)}, ${q(ders.renk)}) returning id into v_ders;`);

@@ -8,13 +8,13 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
 - Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
-- MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
+- MVP'de giriş/şifre yok; kayıtta isim ve e-posta alınır, kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
 
 ## Uçlar
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün) | `{kullanici_id}` |
+=======
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id, sinavlar: [{id, tur, tarih}]}` (tarihe göre sıralı; konu düzeltmede `sinav_id` için) |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder (liste dersin yeni konu listesi olur) | `{kullanici_id, konular: [{id?, ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
