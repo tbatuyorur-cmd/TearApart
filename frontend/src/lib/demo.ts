@@ -16,6 +16,7 @@ type Durum = {
   gunKaydir: number; // "bir gün ileri sar" düğmesi
   dagildi: Record<string, number>;
   kucukler: Record<string, string>; // asıl adım id → bekleyen küçük adımın metni
+  dusukEnerjiGun?: string; // "Bugün enerjim düşük" denen gün
 };
 
 const ANAHTAR = "tearapart.demo";
@@ -92,8 +93,11 @@ function siradaki(d: Durum, adim: SiradakiAdim | undefined): SiradakiAdim | null
 export const demo = {
   bugun(): BugunCevabi {
     const d = oku();
-    const bugunkuler = plan(d).filter((p) => p.gun === bugunu(d));
-    const bekleyen = bugunkuler.filter((p) => !p.bitti);
+    const dusuk = d.dusukEnerjiGun === bugunu(d);
+    // shortcut: sahte planda düşük enerji yalnızca bugünün bekleyenlerini 2'ye indirir; kalanlar yarına taşınmaz.
+    const tumu = plan(d).filter((p) => p.gun === bugunu(d));
+    const bekleyen = tumu.filter((p) => !p.bitti).slice(0, dusuk ? 2 : undefined);
+    const bugunkuler = tumu.filter((p) => p.bitti || bekleyen.includes(p));
     return {
       siradaki: siradaki(d, bekleyen[0]?.adim),
       bugun: bugunkuler.map((p) => ({ ...p.adim, durum: p.bitti ? "bitti" : "bekliyor" })),
@@ -102,8 +106,16 @@ export const demo = {
         d.gunKaydir > 0
           ? "Dün olmadı, sorun değil. Planı kaydırdım; Mikroiktisat vizesine hâlâ yetişiyorsun."
           : null,
+      dusuk_enerji: dusuk,
       sigmiyor: null,
     };
+  },
+
+  enerji(dusuk: boolean): BugunCevabi {
+    const d = oku();
+    d.dusukEnerjiGun = dusuk ? bugunu(d) : undefined;
+    yaz(d);
+    return demo.bugun();
   },
 
   basla(): BaslaCevabi {

@@ -117,3 +117,10 @@ test('kişisel katsayı: son 10 adımın medyanı, 0,5 ile 3 arası', () => {
   const yeni = Array.from({ length: 10 }, () => b(10, 15));
   assert.equal(kisiselKatsayi([...eski, ...yeni]), 1.5);
 });
+
+test('düşük enerji: bugün yarı kapasite ve en fazla 2 adım, kalanlar sonraki günlere; yarın normal', () => {
+  const s = planla([adim('a', 1), adim('b', 2), adim('c', 3), adim('d', 4)], vize, ayar({ dusukEnerji: true }));
+  assert.deepEqual(s.yerlesim, { a: '2026-12-07', b: '2026-12-08', c: '2026-12-08', d: '2026-12-08' }); // 24 dk; yarın 48
+  const genis = planla(['a', 'b', 'c'].map((id, i) => adim(id, i, 10)), vize, ayar({ gunlukDakika: 300, dusukEnerji: true }));
+  assert.equal(Object.values(genis.yerlesim).filter((g) => g === '2026-12-07').length, 2);
+});

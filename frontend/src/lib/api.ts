@@ -71,6 +71,11 @@ export const api = {
   bugun: (kullaniciId: string) =>
     sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kid(kullaniciId)}`),
 
+  enerji: (kullaniciId: string, dusuk: boolean) =>
+    sahteMi
+      ? sahte(() => demo.enerji(dusuk))
+      : istek<BugunCevabi>("/api/bugun/enerji", { kullanici_id: kullaniciId, dusuk }),
+
   basla: (adimId: string, kullaniciTahminiDk: number) =>
     sahteMi
       ? sahte(demo.basla)

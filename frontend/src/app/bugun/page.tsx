@@ -102,6 +102,14 @@ export default function Bugun() {
       }
     });
 
+  // Planı bugün için hafifletir/normale döndürür; sunucu yeni bugün planını döner.
+  const enerji = (dusuk: boolean) =>
+    islem(async () => {
+      const b = await api.enerji(kullaniciIdOku() ?? "", dusuk);
+      setVeri(b);
+      setAdim(b.siradaki);
+    });
+
   const yol = panel?.sinav_yollari.find((y) => y.ders === adim?.ders) ?? panel?.sinav_yollari[0];
 
   return (
@@ -111,6 +119,15 @@ export default function Bugun() {
         {hata && <p className="rounded-kart border border-cizgi bg-yuzey p-4">{hata}</p>}
 
         {veri?.plan_mesaji && <p className="rounded-kart bg-yesil-acik p-4 leading-relaxed">{veri.plan_mesaji}</p>}
+
+        {veri?.dusuk_enerji && (
+          <div className="rounded-kart bg-yesil-acik p-4 leading-relaxed">
+            <p>Bugün hafif gidiyoruz. Planı yarıya indirdim, kalanları sonraki günlere yaydım.</p>
+            <button disabled={mesgul} onClick={() => enerji(false)} className="mt-2 font-bold text-yesil-koyu underline">
+              Normale dön
+            </button>
+          </div>
+        )}
 
         <div className="relative">
           <Arena yol={yol} piyonRengi={piyonRengi} vurus={asama === "bitti"} />
@@ -203,6 +220,11 @@ export default function Bugun() {
               )}
             </section>
           </TozKart>
+        )}
+        {adim && !veri?.dusuk_enerji && asama === "hazir" && (
+          <button disabled={mesgul} onClick={() => enerji(true)} className="py-2 text-soluk underline">
+            Bugün enerjim düşük
+          </button>
         )}
       </main>
       <AltMenu />
