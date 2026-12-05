@@ -26,7 +26,7 @@ test('şemaya uymayan gövde 400 ve ayrıntı döner', async () => {
 
 test('beklenmeyen hata ayrıntı sızdırmadan 500 olur', async (t) => {
   t.mock.method(console, 'error', () => {});
-  const yanit = await guvenli(async () => { throw new Error('gizli veritabanı ayrıntısı'); })(istek('{}'));
+  const yanit = await guvenli(async () => { throw new Error('gizli veritabanı ayrıntısı'); })(istek('{}'), undefined);
   assert.equal(yanit.status, 500);
   assert.doesNotMatch(JSON.stringify(await yanit.json()), /gizli/);
 });

@@ -27,10 +27,14 @@ export const POST = guvenli(async (istek) => {
   if (error?.code === YABANCI_ANAHTAR_YOK) return hata(404, 'Kullanıcı bulunamadı.');
   if (error) throw error;
 
+  // Sınav kimlikleri cevapta döner: konu düzeltme ekranı konuları bunlarla sınava bağlar (#32).
+  let kaydedilen: { id: string; tur: string; tarih: string }[] = [];
   if (sinavlar.length > 0) {
-    const { error: sinavHatasi } = await db()
+    const { data, error: sinavHatasi } = await db()
       .from('sinavlar')
-      .insert(sinavlar.map((s) => ({ ...s, ders_id: ders.id })));
+      .insert(sinavlar.map((s) => ({ ...s, ders_id: ders.id })))
+      .select('id, tur, tarih');
+    kaydedilen = data ?? [];
     if (sinavHatasi) {
       // Yarım kayıt kalmasın: sınavlar yazılamazsa dersi de geri al.
       const { error: geriAlmaHatasi } = await db().from('dersler').delete().eq('id', ders.id);
@@ -38,5 +42,6 @@ export const POST = guvenli(async (istek) => {
       throw sinavHatasi;
     }
   }
-  return Response.json({ ders_id: ders.id }, { status: 201 });
+  kaydedilen.sort((x, y) => x.tarih.localeCompare(y.tarih));
+  return Response.json({ ders_id: ders.id, sinavlar: kaydedilen }, { status: 201 });
 });

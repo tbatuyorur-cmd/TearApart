@@ -8,16 +8,16 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
 - Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
-- MVP'de giriş yok; kullanıcı `kullanici_id` (uuid) ile taşınır.
+- MVP'de giriş/şifre yok; kayıtta isim ve e-posta alınır, kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
 
 ## Uçlar
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün) | `{kullanici_id}` |
-| `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
+| `POST /api/kullanici` | Kayıt (isim + e-posta, şifre yok) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün). E-posta küçük harfe çevrilir; biçim hatalıysa 400 | `{kullanici_id}` |
+| `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id, sinavlar: [{id, tur, tarih}]}` (tarihe göre sıralı; konu düzeltmede `sinav_id` için) |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
-| `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
+| `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder (liste dersin yeni konu listesi olur) | `{kullanici_id, konular: [{id?, ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
 | `GET /api/bugun?kullanici_id=` | Sıradaki adım + bugünün listesi | | aşağıda |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcı başlar | `{kullanici_tahmini_dk}` | `{basladi_at}` |
 | `POST /api/adim/:id/dagildi` | "Odağım dağıldı" | `{}` | `{kucuk_adim?: {id, metin, ai_tahmini_dk}, mola_dk?}` |
@@ -96,3 +96,9 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Planlayıcının sınavdan önce yerleştiremediği adımların günü yoktur, listede yer almazlar; uyarı `GET /api/bugun`'daki `sigmiyor` ile gelir.
 - `bugun` Türkiye saatine göredir. `sinavlar` yalnızca bugün ve sonrası.
 - Kullanıcı yoksa 404, `kullanici_id` bozuksa 400.
+
+`PUT /api/ders/:id/konular`
+- `id`'li konu güncellenir, `id`'siz konu eklenir, listede olmayan konu (bekleyen adımlarıyla) silinir. Hepsi tek işlemde.
+- `sinav_id` aynı dersin sınavı olmalı ya da `null`. Aynı konu ya da aynı `sira` iki kez olamaz. Bunlarda 400.
+- Ders yoksa ya da kullanıcının değilse 404.
+- Bitirilmiş adımı olan konu silinemez (puan ve rozet geçmişi kaybolmasın): 409.

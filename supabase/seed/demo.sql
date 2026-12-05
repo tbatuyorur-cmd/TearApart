@@ -6,8 +6,8 @@ declare
   v_ders uuid; v_sinav uuid; v_konu uuid; v_adim uuid;
 begin
   delete from public.kullanicilar where id = 'de300000-0000-4000-8000-000000000001';
-  insert into public.kullanicilar (id, takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler, haftalik_hedef_gun)
-  values ('de300000-0000-4000-8000-000000000001', 'Ayşe', 'demo-v1', 60, '{1,2,3,4,5,6,7}', 'sabah', 4);
+  insert into public.kullanicilar (id, ad, eposta, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler, haftalik_hedef_gun)
+  values ('de300000-0000-4000-8000-000000000001', 'Ayşe', 'demo@tearapart.test', 'demo-v1', 60, '{1,2,3,4,5,6,7}', 'sabah', 4);
   insert into public.dersler (kullanici_id, ad, renk) values ('de300000-0000-4000-8000-000000000001', 'Mikroiktisat', '#2f7a4d') returning id into v_ders;
   insert into public.sinavlar (ders_id, tur, tarih) values (v_ders, 'vize', bugun + 10) returning id into v_sinav;
   insert into public.sinavlar (ders_id, tur, tarih) values (v_ders, 'final', bugun + 45);
