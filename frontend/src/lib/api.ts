@@ -25,7 +25,12 @@ async function istek<T>(yol: string, govde?: object): Promise<T> {
 
 const sahte = <T,>(f: () => T) => Promise.resolve().then(f);
 
+export type KayitIstegi = { takma_ad: string; riza_surumu: string };
+
 export const api = {
+  kayit: (govde: KayitIstegi) =>
+    sahteMi ? sahte(() => ({ kullanici_id: "demo" })) : istek<{ kullanici_id: string }>("/api/kullanici", govde),
+
   bugun: (kullaniciId: string) =>
     sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kullaniciId}`),
 
