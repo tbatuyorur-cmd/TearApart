@@ -45,8 +45,8 @@ export type DashboardCevabi = {
     kalan_adim: number;
     hazirlik_yuzdesi: number;
   }[];
-  tahmin_isabeti: { simdi: number; trend: number[] };
-  verimli_saat: string;
+  tahmin_isabeti: { simdi: number | null; trend: number[] }; // yeni kullanıcıda simdi null, trend boş
+  verimli_saat: string | null; // 3 adımdan az bitmişse null
   rozetler: { kod: string; ad: string; yeni: boolean }[];
 };
 
