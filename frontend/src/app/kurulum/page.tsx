@@ -7,13 +7,14 @@ import { DerslerAdimi, type EklenenDers } from "@/components/kurulum/DerslerAdim
 import { KayitAdimi, type KayitBilgisi } from "@/components/kurulum/KayitAdimi";
 import { KonularAdimi } from "@/components/kurulum/KonularAdimi";
 import { MusaitlikAdimi } from "@/components/kurulum/MusaitlikAdimi";
+import { ProfilSohbetAdimi } from "@/components/kurulum/ProfilSohbetAdimi";
 import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
 import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
 import { kullaniciIdYaz } from "@/lib/kullanici";
-import type { Konu, SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
+import type { Konu, SlaytCevabi, SohbetProfili, SyllabusCevabi } from "@/lib/tipler";
 
-// Kurulum akışı (#13): kayıt + rıza → müsaitlik → dersler → PDF'ler → konu düzeltme → /bugun.
+// Kurulum akışı (#13): kayıt + rıza → profil sohbeti (#49) ve müsaitlik onayı → dersler → PDF'ler → konu düzeltme → /bugun.
 // kullanici_id ancak kurulum bitince tarayıcıya yazılır; yarıda kalırsa giriş ekranı kuruluma geri getirir.
 // shortcut: ara durum yalnızca bellekte; sayfa yenilenirse kurulum baştan başlar. Sorun olursa sessionStorage'a taşı.
 export default function Kurulum() {
@@ -21,6 +22,8 @@ export default function Kurulum() {
   const [adim, setAdim] = useState(1);
   const [kayit, setKayit] = useState<KayitBilgisi | null>(null);
   const [kullaniciId, setKullaniciId] = useState<string | null>(null);
+  // undefined: sohbet sürüyor; null: öğrenci formu seçti; profil: sohbet bitti, form onay ekranı olur.
+  const [sohbetProfili, setSohbetProfili] = useState<SohbetProfili | null>();
   const [dersler, setDersler] = useState<EklenenDers[]>([]);
   const [belgeler, setBelgeler] = useState<Record<string, DersBelgeleri>>({});
 
@@ -67,9 +70,14 @@ export default function Kurulum() {
         />
       )}
 
-      {adim === 2 && kayit && (
+      {adim === 2 && kayit && sohbetProfili === undefined && (
+        <ProfilSohbetAdimi geri={() => setAdim(1)} formaGec={() => setSohbetProfili(null)} bitir={setSohbetProfili} />
+      )}
+
+      {adim === 2 && kayit && sohbetProfili !== undefined && (
         <MusaitlikAdimi
-          geri={() => setAdim(1)}
+          ilk={sohbetProfili ?? undefined}
+          geri={() => setSohbetProfili(undefined)}
           gonder={async (m) => {
             const { ad, eposta, riza_surumu } = kayit;
             const { kullanici_id } = await api.kayit({ ad, eposta, riza_surumu, ...m });

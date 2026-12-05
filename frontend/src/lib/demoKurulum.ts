@@ -1,5 +1,7 @@
 // Kurulum uçlarının sahte cevapları (NEXT_PUBLIC_API_URL boşken). Gerçek iş backend'de: #4 (PDF), #32 (konular).
-import type { DersCevabi, Konu, Sinav, SinavTuru, SlaytCevabi, SyllabusCevabi } from "./tipler";
+import type {
+  DersCevabi, Konu, Sinav, SinavTuru, SlaytCevabi, SohbetCevabi, SohbetMesaji, SohbetProfili, SyllabusCevabi,
+} from "./tipler";
 
 // Sözleşmedeki demo kullanıcısı: gerçek backend'de de var, sahte modda da aynı kimlik kullanılır.
 export const DEMO_KULLANICI_ID = "de300000-0000-4000-8000-000000000001";
@@ -10,7 +12,35 @@ const konularByDers = new Map<string, (Konu & { id: string })[]>();
 
 const ORNEK_KONULAR = ["Giriş ve temel kavramlar", "Talep ve arz", "Esneklik", "Tüketici tercihi", "Üretim ve maliyet"];
 
+const SAATLER: [string, RegExp][] = [
+  ["Sabah (08-12)", /sabah/i], ["Öğle (12-17)", /öğle|ogle/i], ["Akşam (17-21)", /akşam|aksam/i], ["Gece (21-01)", /gece/i],
+];
+
+// Sahte profil sohbeti: AI yok, sırayla dakika → günler → saatler sorar. Gerçek uç: POST /api/profil/sohbet.
+function sahteSohbet(mesajlar: SohbetMesaji[], profil: SohbetProfili): SohbetCevabi {
+  const son = mesajlar.at(-1)!.metin;
+  const p = { ...profil };
+  if (p.gunluk_dakika === null) {
+    const sayi = Number(son.match(/\d+/)?.[0] ?? NaN);
+    p.gunluk_dakika = /saat/i.test(son) ? (sayi || 1) * 60 : Math.min(Math.max(sayi || 60, 10), 600);
+  } else if (p.uygun_gunler === null) {
+    p.uygun_gunler = /hafta ?içi|hafta ?ici/i.test(son) ? [1, 2, 3, 4, 5] : /hafta ?sonu/i.test(son) ? [6, 7] : [1, 2, 3, 4, 5, 6, 7];
+  } else {
+    p.verimli_saatler = SAATLER.filter(([, r]) => r.test(son)).map(([s]) => s);
+  }
+  if (p.uygun_gunler === null)
+    return { mesaj: "Süper. Hangi günler çalışabilirsin?", hizli_cevaplar: ["Her gün", "Hafta içi", "Hafta sonu"], profil: p, bitti: false };
+  if (p.verimli_saatler === null)
+    return { mesaj: "Anladım. Kafan en iyi ne zaman çalışır?", hizli_cevaplar: ["Sabah", "Akşam", "Gece", "Fark etmez"], profil: p, bitti: false };
+  return { mesaj: "Tamamdır, seni anladım! Aşağıya özetledim; bir şey yanlışsa düzeltebilirsin.", hizli_cevaplar: [], profil: p, bitti: true };
+}
+
 export const demoKurulum = {
+  async profilSohbet(mesajlar: SohbetMesaji[], profil: SohbetProfili) {
+    await bekle(600);
+    return sahteSohbet(mesajlar, profil);
+  },
+
   async kayit() {
     await bekle(300);
     return { kullanici_id: DEMO_KULLANICI_ID };
