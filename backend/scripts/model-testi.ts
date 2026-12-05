@@ -99,8 +99,8 @@ async function calistir(model: string, gorev: (typeof GOREVLER)[number]) {
       model,
       messages: [{ role: 'system', content: gorev.sistem }, { role: 'user', content: gorev.icerik() }],
       response_format: { type: 'json_schema', json_schema: { name: gorev.ad, strict: true, schema: gorev.sema } },
+      // temperature yok: Claude Haiku 5.5 sağlayıcıları kabul etmiyor; iki model aynı istekle karşılaştırılsın.
       provider: { require_parameters: true }, // yalnızca JSON şemasını destekleyen sağlayıcılar
-      temperature: 0.2,
     }),
   });
   const sure = Math.round(performance.now() - bas);
