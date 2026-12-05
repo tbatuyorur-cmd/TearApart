@@ -108,3 +108,16 @@ export function rozetler(bitenler: BitenAdim[], simdi: Date = new Date()) {
     yeni: simdi.getTime() - Date.parse(kazanilma[r.kod]!) < GUN_MS,
   }));
 }
+
+// Kupa seviyeleri: odak puanı eşiği geçince kupa kazanılır. Puan hiç düşmediği için kupa da kaybedilmez.
+// Bir adım ~10-15 puan: ilk kupa ~4 adımda, sonrakiler giderek seyrek.
+export const KUPALAR = [
+  { kod: 'bronz', ad: 'Bronz kupa', esik: 50 },
+  { kod: 'gumus', ad: 'Gümüş kupa', esik: 150 },
+  { kod: 'altin', ad: 'Altın kupa', esik: 300 },
+  { kod: 'platin', ad: 'Platin kupa', esik: 500 },
+  { kod: 'elmas', ad: 'Elmas kupa', esik: 800 },
+  { kod: 'efsane', ad: 'Efsane kupa', esik: 1200 },
+] as const;
+
+export const kupalar = (puan: number) => KUPALAR.map((k) => ({ ...k, kazanildi: puan >= k.esik }));

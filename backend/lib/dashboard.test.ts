@@ -63,7 +63,9 @@ test('dashboard: puan, hafta, sınav yolları, isabet, verimli saat, rozetler', 
 
 test('dashboard: yeni kullanıcıda her şey boş ama çökmez', () => {
   const d = dashboardCevabi({ haftalik_hedef_gun: 4, dersler: [] }, SIMDI);
-  assert.deepEqual(d, {
+  assert.ok(d.kupalar.every((k) => !k.kazanildi));
+  const { kupalar: _k, ...gerisi } = d;
+  assert.deepEqual(gerisi, {
     odak_puani: 0, hafta: { tamam_gun: 0, hedef_gun: 4 }, sinav_yollari: [],
     tahmin_isabeti: { simdi: null, trend: [] }, verimli_saat: null, rozetler: [],
   });

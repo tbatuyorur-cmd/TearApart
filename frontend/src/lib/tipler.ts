@@ -36,8 +36,11 @@ export type BitirCevabi = {
   quiz: QuizSorusu[];
 };
 
+export type Kupa = { kod: string; ad: string; esik: number; kazanildi: boolean };
+
 export type DashboardCevabi = {
   odak_puani: number;
+  kupalar: Kupa[]; // eşik sırasıyla; odak puanı eşiği geçince kazanılır
   hafta: { tamam_gun: number; hedef_gun: number };
   sinav_yollari: {
     ders: string;

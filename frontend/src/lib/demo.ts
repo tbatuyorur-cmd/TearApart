@@ -157,8 +157,14 @@ export const demo = {
   dashboard(): DashboardCevabi {
     const d = oku();
     const bitenSayisi = Object.keys(d.bitenler).length;
+    const odak_puani = 340 + bitenSayisi * 15;
     return {
-      odak_puani: 340 + bitenSayisi * 15,
+      odak_puani,
+      // Backend'deki KUPALAR ile aynı eşikler (backend/lib/oyun.ts).
+      kupalar: (
+        [["bronz", "Bronz kupa", 50], ["gumus", "Gümüş kupa", 150], ["altin", "Altın kupa", 300],
+         ["platin", "Platin kupa", 500], ["elmas", "Elmas kupa", 800], ["efsane", "Efsane kupa", 1200]] as const
+      ).map(([kod, ad, esik]) => ({ kod, ad, esik, kazanildi: odak_puani >= esik })),
       hafta: { tamam_gun: 3, hedef_gun: 4 },
       sinav_yollari: SINAVLAR.map((s) => {
         const hepsi = ADIMLAR.filter((a) => a.ders === s.ders);

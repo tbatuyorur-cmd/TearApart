@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { api } from "@/lib/api";
 import { kullaniciIdOku, yerelVeriyiSil } from "@/lib/kullanici";
-import type { DashboardCevabi } from "@/lib/tipler";
+import type { DashboardCevabi, Kupa } from "@/lib/tipler";
 
 // Backend'deki rozetlerin tamamı (backend/lib/oyun.ts). Cevap yalnızca kazanılanları döner;
 // kazanılmayanlar soluk gösterilir ki öğrenci neyin peşinde olduğunu görsün.
@@ -69,6 +69,8 @@ function Panel({ veri }: { veri: DashboardCevabi }) {
           ? "Haftalık hedefin tamam. Bundan sonrası bonus."
           : "Bir gün kaçırırsan hiçbir şey sıfırlanmaz; hafta boyunca tamamlarsın."}
       </p>
+
+      <KupaBari puan={veri.odak_puani} kupalar={veri.kupalar} />
 
       <section aria-labelledby="yollar" className="flex flex-col gap-3">
         <h2 id="yollar" className="font-bold">
@@ -156,6 +158,61 @@ function Panel({ veri }: { veri: DashboardCevabi }) {
         </ul>
       </section>
     </>
+  );
+}
+
+const KUPA_SIMGE: Record<string, string> = { bronz: "🥉", gumus: "🥈", altin: "🥇", platin: "🏆", elmas: "💎", efsane: "👑" };
+
+// Kupa barı: son kazanılan kupadan sıradakine giden yol. Odak puanı hiç düşmediği için bar da hiç geri gitmez.
+function KupaBari({ puan, kupalar }: { puan: number; kupalar: Kupa[] }) {
+  const sonraki = kupalar.find((k) => !k.kazanildi);
+  const onceki = kupalar.filter((k) => k.kazanildi).at(-1);
+  const alt = onceki?.esik ?? 0;
+  const oran = sonraki ? Math.min(1, (puan - alt) / (sonraki.esik - alt)) : 1;
+  const [dolu, setDolu] = useState(0);
+  // Ekran açılınca bar boştan dolsun.
+  useEffect(() => {
+    const t = setTimeout(() => setDolu(oran), 50);
+    return () => clearTimeout(t);
+  }, [oran]);
+
+  return (
+    <section aria-labelledby="kupalar" className="rounded-kart border border-cizgi bg-yuzey p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="kupalar" className="font-bold">
+          {onceki ? `${KUPA_SIMGE[onceki.kod] ?? "🏆"} ${onceki.ad}` : "İlk kupana doğru"}
+        </h2>
+        <p className="text-sm text-soluk">
+          {sonraki ? `${sonraki.ad}: ${sonraki.esik - puan} puan kaldı` : "Bütün kupalar senin!"}
+        </p>
+      </div>
+      <div
+        role="meter"
+        aria-label={sonraki ? `${sonraki.ad} yolunda` : "Bütün kupalar kazanıldı"}
+        aria-valuemin={alt}
+        aria-valuemax={sonraki?.esik ?? puan}
+        aria-valuenow={puan}
+        className="mt-3 h-4 overflow-hidden rounded-full bg-yesil-acik"
+      >
+        <div
+          className="h-full rounded-full bg-yesil transition-[width] duration-1000 ease-out"
+          style={{ width: `${dolu * 100}%` }}
+        />
+      </div>
+      <ul className="mt-4 grid grid-cols-6 gap-1 text-center">
+        {kupalar.map((k) => (
+          <li key={k.kod} title={`${k.ad} · ${k.esik} puan`}>
+            <span aria-hidden className={`block text-2xl ${k.kazanildi ? "" : "opacity-25 grayscale"}`}>
+              {KUPA_SIMGE[k.kod] ?? "🏆"}
+            </span>
+            <span className={`block text-[11px] ${k.kazanildi ? "font-bold" : "text-soluk"}`}>{k.esik}</span>
+            <span className="sr-only">
+              {k.ad}, {k.esik} puan, {k.kazanildi ? "kazanıldı" : "henüz değil"}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
