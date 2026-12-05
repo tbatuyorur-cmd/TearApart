@@ -1,5 +1,5 @@
 // POST /api/belge: PDF yükle ve işle (#4). multipart: ders_id, tur (syllabus | slayt), dosya.
-// syllabus → {konular: [{id, ad, sira, onem, sinav_id}], sinavlar: [{tur, tarih, kapsam}]}; slayt → {adim_sayisi}.
+// syllabus → {konular: [{id, ad, sira, onem, sinav_id}], sinavlar: [{tur, tarih, kapsam}]}; slayt → {adim_sayisi, konular} (konular: dersin güncel listesi).
 // Sözleşme: shared/api-sozlesmesi.md
 import { AiHatasi, pdfParcasi, yapilandirilmis } from '../../../lib/ai.ts';
 import {
@@ -65,7 +65,7 @@ export const POST = guvenli(async (istek) => {
     const pdf = pdfParcasi(dosya.name || 'belge.pdf', bayt);
     const cevap = tur === 'syllabus'
       ? await syllabusIsle(ders, pdf)
-      : { adim_sayisi: await slaytIsle(ders, pdf, sayfaSayisi) };
+      : { adim_sayisi: await slaytIsle(ders, pdf, sayfaSayisi), konular: await dersKonulari(ders.id) };
     await durumYaz('hazir');
     return Response.json(cevap);
   } catch (e) {
@@ -101,13 +101,19 @@ async function syllabusIsle(ders: Ders, pdf: object) {
   if (error?.code === 'TA409') throw new BelgeHatasi(409, 'Bu derste bitirdiğin adımlar var; konu listesi değiştirilemedi.');
   if (error) throw error;
 
-  const { data: konular, error: okumaHatasi } = await db()
+  return { konular: await dersKonulari(ders.id), sinavlar: veri.sinavlar };
+}
+
+// Dersin güncel konu listesi. Slayt yeni konu açabildiği için iki cevapta da döner:
+// konu düzeltme ekranı bütün listeyi gönderir, eksik konu adımlarıyla silinir.
+async function dersKonulari(dersId: string) {
+  const { data, error } = await db()
     .from('konular')
     .select('id, ad, sira, onem, sinav_id')
-    .eq('ders_id', ders.id)
+    .eq('ders_id', dersId)
     .order('sira');
-  if (okumaHatasi) throw okumaHatasi;
-  return { konular, sinavlar: veri.sinavlar };
+  if (error) throw error;
+  return data;
 }
 
 // Slaytlar: adımlar dersin konularına dağıtılır; karşılığı olmayan bölümler yeni konu olur.
