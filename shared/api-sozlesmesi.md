@@ -8,7 +8,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
 - Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
-- MVP'de giriş/şifre yok; kayıtta isim ve e-posta alınır, kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
+- MVP'de giriş ekranı yok; kayıtta isim, e-posta ve şifre alınır (şifre özet olarak saklanır), kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
 
 ## Uçlar
 
