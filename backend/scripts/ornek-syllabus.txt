@@ -1,0 +1,29 @@
+[SENTETİK TEST VERİSİ: model testi için yazılmış örnek syllabus, gerçek bir dersin resmi izlencesi değildir]
+
+YILDIZ TEKNİK ÜNİVERSİTESİ – ENDÜSTRİ MÜHENDİSLİĞİ BÖLÜMÜ
+END3991 YÖNEYLEM ARAŞTIRMASI II – DERS İZLENCESİ (2026-2027 Güz)
+
+Dersin amacı: Ağ modelleri, tam sayılı programlama ve dinamik programlama yöntemlerini gerçek problemlere uygulayabilmek.
+
+Haftalık konular
+1. hafta: Derse giriş, yöneylem araştırması I tekrarı
+2. hafta: Ağ modellerine giriş, temel kavramlar (düğüm, ayrıt, yol, çevrim, ağaç)
+3. hafta: En kısa yol problemi – Dijkstra algoritması
+4. hafta: En kısa yol problemi – Floyd algoritması ve doğrusal programlama ile modelleme
+5. hafta: En küçük kapsayan ağaç (Kruskal, Prim)
+6. hafta: En büyük akış problemi – Ford-Fulkerson, en küçük kesme
+7. hafta: En küçük maliyetli akış problemi
+8. hafta: ARA SINAV (12 Kasım 2026 Perşembe, 13:00) – 2-7. hafta konuları
+9. hafta: Proje planlama: CPM
+10. hafta: Proje planlama: PERT ve zaman-maliyet ödünleşimi
+11. hafta: Tam sayılı programlamaya giriş, modelleme
+12. hafta: Dal-sınır yöntemi
+13. hafta: Dinamik programlamaya giriş
+14. hafta: Genel tekrar ve soru çözümü
+
+Değerlendirme
+- Ara sınav: %30
+- Ödevler (2 adet): %10 – 1. ödev teslimi 29 Ekim 2026, 2. ödev teslimi 10 Aralık 2026
+- Final sınavı: %60 – final haftası (5-16 Ocak 2027), kesin tarih fakülte tarafından duyurulacaktır
+
+Kaynaklar: Taha, H. A., Operations Research: An Introduction; ders notları (online sistem).
