@@ -10,6 +10,7 @@ import { MusaitlikAdimi } from "@/components/kurulum/MusaitlikAdimi";
 import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
 import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
+import { dersleriYaz } from "@/lib/dersler";
 import { kullaniciIdYaz } from "@/lib/kullanici";
 import type { Konu, SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
 
@@ -30,6 +31,7 @@ export default function Kurulum() {
 
   function bitir(id: string, avatar: string) {
     avatarYaz(avatar);
+    dersleriYaz(dersler.map(({ ders_id, ad }) => ({ ders_id, ad })));
     kullaniciIdYaz(id);
     router.push("/bugun");
   }

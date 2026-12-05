@@ -1,7 +1,9 @@
 // Backend'e tek giriş noktası. NEXT_PUBLIC_API_URL boşsa sahte backend (demo.ts, demoKurulum.ts) çalışır.
 import { demo } from "./demo";
 import { demoKurulum } from "./demoKurulum";
+import { demoAnlat } from "./demoSor";
 import type {
+  AnlatCevabi,
   BaslaCevabi,
   BitirCevabi,
   BugunCevabi,
@@ -55,6 +57,9 @@ export const api = {
     sahteMi
       ? demoKurulum.konular()
       : istek<{ tamam: true }>(`/api/ders/${kid(dersId)}/konular`, { kullanici_id: kullaniciId, konular }, "PUT"),
+
+  anlat: (dersId: string, soru: string) =>
+    sahteMi ? demoAnlat(soru) : istek<AnlatCevabi>("/api/anlat", { ders_id: dersId, soru }),
 
   bugun: (kullaniciId: string) =>
     sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kid(kullaniciId)}`),

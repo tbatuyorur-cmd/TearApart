@@ -95,3 +95,6 @@ export type SyllabusCevabi = {
   sinavlar: { tur: SinavTuru; tarih: string | null; kapsam: string }[];
 };
 export type SlaytCevabi = { adim_sayisi: number };
+
+// POST /api/anlat (#11). kaynak_sayfalar boşsa cevap belgeye dayanmıyor: ekranda "emin değilim" olarak gösterilir.
+export type AnlatCevabi = { cevap: string; kaynak_sayfalar: (number | string)[] };

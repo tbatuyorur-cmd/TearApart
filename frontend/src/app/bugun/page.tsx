@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { Arena } from "@/components/Arena";
@@ -138,6 +139,11 @@ export default function Bugun() {
               <p className="mt-3 text-soluk">
                 ~{adim.ai_tahmini_dk} dk · s. {adim.sayfalar}
               </p>
+              {asama !== "bitti" && (
+                <Link href={`/sor?ders=${encodeURIComponent(adim.ders)}`} className="mt-2 inline-block text-sm font-bold text-yesil underline">
+                  Anlamadığın bir yer mi var? Sor
+                </Link>
+              )}
 
               {asama === "hazir" && (
                 <button
