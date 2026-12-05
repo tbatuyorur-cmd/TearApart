@@ -71,3 +71,27 @@ export type TakvimCevabi = {
   sinavlar: { ders: string; tur: string; tarih: string }[];
   adimlar: TakvimAdimi[];
 };
+
+// --- Kurulum (#13) ---
+export type SinavTuru = "vize" | "final" | "quiz" | "odev";
+export type Sinav = { id: string; tur: SinavTuru; tarih: string };
+
+export type KayitIstegi = {
+  ad: string;
+  eposta: string;
+  riza_surumu: string;
+  gunluk_dakika?: number;
+  uygun_gunler?: number[]; // 1 = pazartesi … 7 = pazar
+  verimli_saatler?: string | null;
+};
+
+// sinavlar: konuları sınava bağlamak için gerekli; sözleşmede henüz yok (#38).
+export type DersCevabi = { ders_id: string; sinavlar?: Sinav[] };
+
+export type Konu = { id?: string; ad: string; sira: number; onem: 1 | 2 | 3; sinav_id: string | null };
+
+export type SyllabusCevabi = {
+  konular: (Konu & { id: string })[];
+  sinavlar: { tur: SinavTuru; tarih: string | null; kapsam: string }[];
+};
+export type SlaytCevabi = { adim_sayisi: number };

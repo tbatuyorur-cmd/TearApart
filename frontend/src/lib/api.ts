@@ -1,22 +1,31 @@
-// Backend'e tek giriş noktası. NEXT_PUBLIC_API_URL boşsa sahte backend (demo.ts) çalışır.
+// Backend'e tek giriş noktası. NEXT_PUBLIC_API_URL boşsa sahte backend (demo.ts, demoKurulum.ts) çalışır.
 import { demo } from "./demo";
+import { demoKurulum } from "./demoKurulum";
 import type {
   BaslaCevabi,
   BitirCevabi,
   BugunCevabi,
   DagildiCevabi,
   DashboardCevabi,
+  DersCevabi,
+  KayitIstegi,
+  Konu,
+  SinavTuru,
+  SlaytCevabi,
+  SyllabusCevabi,
   TakvimCevabi,
 } from "./tipler";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 export const sahteMi = API_URL === "";
 
-async function istek<T>(yol: string, govde?: object): Promise<T> {
+// govde FormData ise multipart gider (PDF yükleme); tarayıcı sınırı kendisi ekler.
+async function istek<T>(yol: string, govde?: object | FormData, method = govde ? "POST" : "GET"): Promise<T> {
+  const form = govde instanceof FormData;
   const cevap = await fetch(API_URL + yol, {
-    method: govde ? "POST" : "GET",
-    headers: { "Content-Type": "application/json" },
-    body: govde ? JSON.stringify(govde) : undefined,
+    method,
+    headers: form ? undefined : { "Content-Type": "application/json" },
+    body: govde ? (form ? govde : JSON.stringify(govde)) : undefined,
   });
   const veri = await cevap.json().catch(() => ({}));
   if (!cevap.ok) throw new Error(veri.hata ?? "Bir şey ters gitti, tekrar dener misin?");
@@ -24,30 +33,46 @@ async function istek<T>(yol: string, govde?: object): Promise<T> {
 }
 
 const sahte = <T,>(f: () => T) => Promise.resolve().then(f);
-
-export type KayitIstegi = { ad: string; eposta: string; riza_surumu: string };
+const kid = (id: string) => encodeURIComponent(id);
 
 export const api = {
   kayit: (govde: KayitIstegi) =>
-    sahteMi ? sahte(() => ({ kullanici_id: "demo" })) : istek<{ kullanici_id: string }>("/api/kullanici", govde),
+    sahteMi ? demoKurulum.kayit() : istek<{ kullanici_id: string }>("/api/kullanici", govde),
+
+  ders: (govde: { kullanici_id: string; ad: string; sinavlar: { tur: SinavTuru; tarih: string }[] }) =>
+    sahteMi ? demoKurulum.ders(govde.sinavlar) : istek<DersCevabi>("/api/ders", govde),
+
+  belge: <T extends SyllabusCevabi | SlaytCevabi>(dersId: string, tur: "syllabus" | "slayt", dosya: File) => {
+    if (sahteMi) return demoKurulum.belge(dersId, tur) as Promise<T>;
+    const form = new FormData();
+    form.append("ders_id", dersId);
+    form.append("tur", tur);
+    form.append("dosya", dosya);
+    return istek<T>("/api/belge", form);
+  },
+
+  konular: (dersId: string, kullaniciId: string, konular: Konu[]) =>
+    sahteMi
+      ? demoKurulum.konular()
+      : istek<{ tamam: true }>(`/api/ders/${kid(dersId)}/konular`, { kullanici_id: kullaniciId, konular }, "PUT"),
 
   bugun: (kullaniciId: string) =>
-    sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kullaniciId}`),
+    sahteMi ? sahte(demo.bugun) : istek<BugunCevabi>(`/api/bugun?kullanici_id=${kid(kullaniciId)}`),
 
   basla: (adimId: string, kullaniciTahminiDk: number) =>
     sahteMi
       ? sahte(demo.basla)
-      : istek<BaslaCevabi>(`/api/adim/${adimId}/basla`, { kullanici_tahmini_dk: kullaniciTahminiDk }),
+      : istek<BaslaCevabi>(`/api/adim/${kid(adimId)}/basla`, { kullanici_tahmini_dk: kullaniciTahminiDk }),
 
   dagildi: (adimId: string) =>
-    sahteMi ? sahte(() => demo.dagildi(adimId)) : istek<DagildiCevabi>(`/api/adim/${adimId}/dagildi`, {}),
+    sahteMi ? sahte(() => demo.dagildi(adimId)) : istek<DagildiCevabi>(`/api/adim/${kid(adimId)}/dagildi`, {}),
 
   bitir: (adimId: string, basladiAt: string | null) =>
-    sahteMi ? sahte(() => demo.bitir(adimId, basladiAt)) : istek<BitirCevabi>(`/api/adim/${adimId}/bitir`, {}),
+    sahteMi ? sahte(() => demo.bitir(adimId, basladiAt)) : istek<BitirCevabi>(`/api/adim/${kid(adimId)}/bitir`, {}),
 
   takvim: (kullaniciId: string) =>
-    sahteMi ? sahte(demo.takvim) : istek<TakvimCevabi>(`/api/takvim?kullanici_id=${kullaniciId}`),
+    sahteMi ? sahte(demo.takvim) : istek<TakvimCevabi>(`/api/takvim?kullanici_id=${kid(kullaniciId)}`),
 
   dashboard: (kullaniciId: string) =>
-    sahteMi ? sahte(demo.dashboard) : istek<DashboardCevabi>(`/api/dashboard?kullanici_id=${kullaniciId}`),
+    sahteMi ? sahte(demo.dashboard) : istek<DashboardCevabi>(`/api/dashboard?kullanici_id=${kid(kullaniciId)}`),
 };

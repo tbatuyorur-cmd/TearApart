@@ -1,6 +1,6 @@
 // Kayıt ekranındaki aydınlatma ve rıza metinleri. Metin değişirse sürümü artır: backend riza_surumu olarak saklar.
 // shortcut: taslak metin; hukuki son hali #20'de yazılacak.
-export const RIZA_SURUMU = "2026-12-05-taslak-2";
+export const RIZA_SURUMU = "2026-12-05-taslak-3";
 
 export const AYDINLATMA = [
   "Adını ve e-posta adresini yalnızca hesabını tanımak ve sana seslenmek için saklıyoruz. Kimseyle paylaşmıyor, reklam göndermiyoruz.",
@@ -12,3 +12,7 @@ export const AYDINLATMA = [
 
 export const YURT_DISI_RIZA =
   "Ders PDF'lerimin metninin ve çalışma sorularımın, adımlara bölünmesi ve quiz üretilmesi için yurt dışındaki yapay zekâ modellerine (OpenRouter üzerinden) gönderilmesine açık rıza veriyorum.";
+
+// #20 kararı: bu rıza kayıt için zorunlu; metin nedenini açıkça söylemeli.
+export const YURT_DISI_NEDEN =
+  "Bu rıza olmadan uygulamayı kullanamazsın, çünkü PDF'i adımlara bölme, quiz ve açıklamaların hepsi bu modellerle çalışıyor.";

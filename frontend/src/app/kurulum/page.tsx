@@ -1,234 +1,111 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Piyon } from "@/components/Piyon";
-import { api, sahteMi } from "@/lib/api";
+import { useEffect, useState } from "react";
+import { BelgelerAdimi, type DersBelgeleri } from "@/components/kurulum/BelgelerAdimi";
+import { DerslerAdimi, type EklenenDers } from "@/components/kurulum/DerslerAdimi";
+import { KayitAdimi, type KayitBilgisi } from "@/components/kurulum/KayitAdimi";
+import { KonularAdimi } from "@/components/kurulum/KonularAdimi";
+import { MusaitlikAdimi } from "@/components/kurulum/MusaitlikAdimi";
+import { api } from "@/lib/api";
 import { AVATARLAR, avatarYaz } from "@/lib/avatar";
+import { DEMO_KULLANICI_ID } from "@/lib/demoKurulum";
 import { kullaniciIdYaz } from "@/lib/kullanici";
-import { AYDINLATMA, RIZA_SURUMU, YURT_DISI_RIZA } from "@/lib/riza";
+import type { Konu, SlaytCevabi, SyllabusCevabi } from "@/lib/tipler";
 
-type Hatalar = { ad?: string; eposta?: string; riza?: string; genel?: string };
-
-// Backend'deki kullanicilar_eposta_bicim kısıtıyla aynı kural (backend/lib/kayit.ts).
-const EPOSTA = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-// shared/api-sozlesmesi.md'deki demo kullanıcısı; sahte modda demo.ts "demo" kimliğiyle çalışır.
-const DEMO_ID = sahteMi ? "demo" : "de300000-0000-4000-8000-000000000001";
-
-// Kayıt: isim + e-posta (şifresiz, #31) + piyon + aydınlatma ve açık rıza (ayrı, boş başlayan kutular). Ders ve PDF adımları #13'ün devamında.
+// Kurulum akışı (#13): kayıt + rıza → müsaitlik → dersler → PDF'ler → konu düzeltme → /bugun.
+// kullanici_id ancak kurulum bitince tarayıcıya yazılır; yarıda kalırsa giriş ekranı kuruluma geri getirir.
+// shortcut: ara durum yalnızca bellekte; sayfa yenilenirse kurulum baştan başlar. Sorun olursa sessionStorage'a taşı.
 export default function Kurulum() {
   const router = useRouter();
-  const [secili, setSecili] = useState<string>(AVATARLAR[0].kod);
-  const [ad, setAd] = useState("");
-  const [eposta, setEposta] = useState("");
-  const [okudum, setOkudum] = useState(false);
-  const [yurtDisi, setYurtDisi] = useState(false);
-  const [hatalar, setHatalar] = useState<Hatalar>({});
-  const [gonderiliyor, setGonderiliyor] = useState(false);
+  const [adim, setAdim] = useState(1);
+  const [kayit, setKayit] = useState<KayitBilgisi | null>(null);
+  const [kullaniciId, setKullaniciId] = useState<string | null>(null);
+  const [dersler, setDersler] = useState<EklenenDers[]>([]);
+  const [belgeler, setBelgeler] = useState<Record<string, DersBelgeleri>>({});
 
-  function bitir(kullaniciId: string) {
-    avatarYaz(secili);
-    kullaniciIdYaz(kullaniciId);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [adim]);
+
+  function bitir(id: string, avatar: string) {
+    avatarYaz(avatar);
+    kullaniciIdYaz(id);
     router.push("/bugun");
   }
 
-  async function kayitOl(e: React.FormEvent) {
-    e.preventDefault();
-    const isim = ad.trim();
-    const posta = eposta.trim().toLowerCase();
-    const yeni: Hatalar = {};
-    if (!isim) yeni.ad = "Sana nasıl seslenelim? Adını yaz.";
-    if (!posta) yeni.eposta = "E-posta adresini yaz.";
-    else if (!EPOSTA.test(posta) || posta.length > 254) yeni.eposta = "Bu e-posta adresi geçerli görünmüyor.";
-    if (!okudum || !yurtDisi) yeni.riza = "Devam etmek için iki kutuyu da işaretlemen gerekiyor.";
-    setHatalar(yeni);
-    if (Object.keys(yeni).length > 0 || gonderiliyor) return;
-
-    setGonderiliyor(true);
-    try {
-      const { kullanici_id } = await api.kayit({ ad: isim, eposta: posta, riza_surumu: RIZA_SURUMU });
-      bitir(kullanici_id);
-    } catch (hata) {
-      setHatalar({ genel: (hata as Error).message });
-      setGonderiliyor(false);
-    }
+  async function belgeYukle(dersId: string, tur: "syllabus" | "slayt", dosya: File) {
+    const cevap = await api.belge<SyllabusCevabi | SlaytCevabi>(dersId, tur, dosya);
+    setBelgeler((b) => {
+      const eski = b[dersId] ?? { slaytlar: [] };
+      const yeni =
+        tur === "syllabus"
+          ? { ...eski, syllabus: { dosya: dosya.name, cevap: cevap as SyllabusCevabi } }
+          : { ...eski, slaytlar: [...eski.slaytlar, { dosya: dosya.name, adim: (cevap as SlaytCevabi).adim_sayisi }] };
+      return { ...b, [dersId]: yeni };
+    });
+    return cevap;
   }
+
+  const ilkKonular: Record<string, Konu[]> = Object.fromEntries(
+    Object.entries(belgeler).flatMap(([id, b]) => (b.syllabus ? [[id, b.syllabus.cevap.konular]] : [])),
+  );
 
   return (
     <main className="flex flex-1 flex-col gap-7 px-6 pt-12 pb-10">
-      <div>
-        <h1 className="font-baslik text-[40px] leading-tight font-semibold">TearApart</h1>
-        <p className="mt-3 text-lg text-soluk">
-          Dersini 15 dakikalık adımlara bölelim. Her adım, sınav bossuna bir vuruş.
-        </p>
-      </div>
-
-      <form onSubmit={kayitOl} noValidate className="flex flex-col gap-7">
-        <div className="flex flex-col gap-5">
-          <Alan
-            id="ad"
-            etiket="Adın"
-            deger={ad}
-            degisti={(v) => {
-              setAd(v);
-              setHatalar((h) => ({ ...h, ad: undefined }));
-            }}
-            hata={hatalar.ad}
-            maxLength={60}
-            autoComplete="given-name"
-            placeholder="Deniz"
-          />
-          <Alan
-            id="eposta"
-            etiket="E-posta adresin"
-            deger={eposta}
-            degisti={(v) => {
-              setEposta(v);
-              setHatalar((h) => ({ ...h, eposta: undefined }));
-            }}
-            hata={hatalar.eposta}
-            not="Şifre istemiyoruz."
-            type="email"
-            maxLength={254}
-            autoComplete="email"
-            placeholder="deniz@ogrenci.edu.tr"
-          />
-        </div>
-
-        <fieldset>
-          <legend className="font-bold">Piyonunu seç</legend>
-          <div className="mt-3 grid grid-cols-4 gap-3">
-            {AVATARLAR.map((a) => (
-              <button
-                key={a.kod}
-                type="button"
-                aria-pressed={secili === a.kod}
-                aria-label={a.ad}
-                onClick={() => setSecili(a.kod)}
-                className={`flex justify-center rounded-kart border-2 bg-yuzey py-3 transition-colors ${
-                  secili === a.kod ? "border-yesil bg-yesil-acik" : "border-cizgi"
-                }`}
-              >
-                <Piyon renk={a.renk} className="h-12 w-9" />
-              </button>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="flex flex-col gap-3" aria-describedby={hatalar.riza ? "riza-hata" : undefined}>
-          <legend className="font-bold">Verilerin</legend>
-          <p className="mt-2 rounded-kart bg-yesil-acik px-4 py-3 text-sm">
-            Planını ve sorularını bir yapay zekâ hazırlıyor. Son karar her zaman sende.
-          </p>
-          <details className="rounded-kart border border-cizgi bg-yuzey px-4 py-3 text-sm">
-            <summary className="cursor-pointer font-bold">Aydınlatma metnini oku</summary>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-soluk">
-              {AYDINLATMA.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-          </details>
-          <Onay secili={okudum} degisti={setOkudum} temizle={() => setHatalar((h) => ({ ...h, riza: undefined }))}>
-            Aydınlatma metnini okudum.
-          </Onay>
-          <Onay secili={yurtDisi} degisti={setYurtDisi} temizle={() => setHatalar((h) => ({ ...h, riza: undefined }))}>
-            {YURT_DISI_RIZA}
-          </Onay>
-          {hatalar.riza && (
-            <p id="riza-hata" className="text-sm text-hata">
-              {hatalar.riza}
-            </p>
-          )}
-        </fieldset>
-
-        {hatalar.genel && (
-          <p role="alert" className="rounded-kart border border-hata bg-yuzey px-4 py-3 text-sm">
-            {hatalar.genel}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-3">
-          <button
-            type="submit"
-            aria-busy={gonderiliyor}
-            className="rounded-kart bg-yesil py-4 text-lg font-bold text-white active:bg-yesil-koyu"
-          >
-            {gonderiliyor ? "Hazırlanıyor…" : "Başla"}
-          </button>
-          <button type="button" onClick={() => bitir(DEMO_ID)} className="py-2 text-soluk underline">
-            Kayıt olmadan demoyu dene
-          </button>
-        </div>
-      </form>
-    </main>
-  );
-}
-
-function Alan({
-  id,
-  etiket,
-  deger,
-  degisti,
-  hata,
-  not,
-  ...input
-}: {
-  id: string;
-  etiket: string;
-  deger: string;
-  degisti: (v: string) => void;
-  hata?: string;
-  not?: string;
-} & React.InputHTMLAttributes<HTMLInputElement>) {
-  const aciklama = hata ?? not;
-  return (
-    <div>
-      <label htmlFor={id} className="font-bold">
-        {etiket}
-      </label>
-      <input
-        {...input}
-        id={id}
-        value={deger}
-        onChange={(e) => degisti(e.target.value)}
-        aria-invalid={!!hata}
-        aria-describedby={aciklama ? `${id}-not` : undefined}
-        className={`mt-2 w-full rounded-kart border-2 bg-yuzey px-4 py-3 text-lg outline-none focus:border-yesil ${
-          hata ? "border-hata" : "border-cizgi"
-        }`}
-      />
-      {aciklama && (
-        <p id={`${id}-not`} className={`mt-1.5 text-sm ${hata ? "text-hata" : "text-soluk"}`}>
-          {aciklama}
-        </p>
+      {adim === 1 && (
+        <KayitAdimi
+          ilk={kayit}
+          devam={(k) => {
+            setKayit(k);
+            setAdim(2);
+          }}
+          demoyuAc={() => bitir(DEMO_KULLANICI_ID, AVATARLAR[0].kod)}
+        />
       )}
-    </div>
-  );
-}
 
-function Onay({
-  secili,
-  degisti,
-  temizle,
-  children,
-}: {
-  secili: boolean;
-  degisti: (v: boolean) => void;
-  temizle: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
-      <input
-        type="checkbox"
-        checked={secili}
-        onChange={(e) => {
-          degisti(e.target.checked);
-          temizle();
-        }}
-        className="mt-0.5 size-5 shrink-0 accent-yesil"
-      />
-      <span>{children}</span>
-    </label>
+      {adim === 2 && kayit && (
+        <MusaitlikAdimi
+          geri={() => setAdim(1)}
+          gonder={async (m) => {
+            const { ad, eposta, riza_surumu } = kayit;
+            const { kullanici_id } = await api.kayit({ ad, eposta, riza_surumu, ...m });
+            setKullaniciId(kullanici_id);
+            setAdim(3);
+          }}
+        />
+      )}
+
+      {adim === 3 && kullaniciId && (
+        <DerslerAdimi
+          dersler={dersler}
+          dersEkle={async (ad, sinavlar) => {
+            const c = await api.ders({ kullanici_id: kullaniciId, ad, sinavlar });
+            setDersler((d) => [...d, { ders_id: c.ders_id, ad, sinavlar: c.sinavlar ?? [] }]);
+          }}
+          devam={() => setAdim(4)}
+        />
+      )}
+
+      {adim === 4 && kullaniciId && kayit && (
+        <BelgelerAdimi
+          dersler={dersler}
+          belgeler={belgeler}
+          yukle={belgeYukle}
+          devam={() => (Object.keys(ilkKonular).length ? setAdim(5) : bitir(kullaniciId, kayit.avatar))}
+        />
+      )}
+
+      {adim === 5 && kullaniciId && kayit && (
+        <KonularAdimi
+          dersler={dersler}
+          ilkKonular={ilkKonular}
+          kaydet={async (listeler) => {
+            for (const [dersId, konular] of Object.entries(listeler)) await api.konular(dersId, kullaniciId, konular);
+            bitir(kullaniciId, kayit.avatar);
+          }}
+        />
+      )}
+    </main>
   );
 }

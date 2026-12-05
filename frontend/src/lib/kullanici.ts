@@ -1,6 +1,10 @@
 // MVP'de giriş yok: kullanici_id tarayıcıda tutulur (shared/api-sozlesmesi.md).
 const ANAHTAR = "tearapart.kullanici_id";
 
-export const kullaniciIdOku = () => localStorage.getItem(ANAHTAR);
+// Eski sürüm sahte modda "demo" yazıyordu; gerçek backend uuid beklediği için yok sayılır (kurulum yeniden açılır).
+export const kullaniciIdOku = () => {
+  const id = localStorage.getItem(ANAHTAR);
+  return id === "demo" ? null : id;
+};
 export const kullaniciIdYaz = (id: string) => localStorage.setItem(ANAHTAR, id);
 export const kullaniciIdSil = () => localStorage.removeItem(ANAHTAR);
