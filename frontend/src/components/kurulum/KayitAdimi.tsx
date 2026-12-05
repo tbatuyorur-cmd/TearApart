@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { BossCizim } from "@/components/Defter";
-import { Piyon } from "@/components/Piyon";
+import { Maskot } from "@/components/Maskot";
 import { AVATARLAR } from "@/lib/avatar";
 import { AYDINLATMA, RIZA_SURUMU, YURT_DISI_KISA, YURT_DISI_NEDEN, YURT_DISI_RIZA } from "@/lib/riza";
 import { Alan, AnaButon, Onay, YolGostergesi } from "./ortak";
@@ -14,7 +14,7 @@ const EPOSTA = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export type KayitBilgisi = { ad: string; eposta: string; sifre: string; riza_surumu: string; avatar: string };
 type Hatalar = { ad?: string; eposta?: string; sifre?: string; riza?: string };
 
-// 1. adım iki ekran: "Kimsin" (ad, e-posta, şifre, aydınlatma ve kısa açık rıza) ve "Kahramanını seç" (piyon).
+// 1. adım iki ekran: "Kimsin" (ad, e-posta, şifre, aydınlatma ve kısa açık rıza) ve "Kahramanını seç" (maskot).
 // Backend'e burada gitmez: kayıt müsaitlikle birlikte tek istekte gönderilir (kullanıcıyı güncelleyen uç yok).
 export function KayitAdimi({
   ilk,
@@ -61,17 +61,17 @@ export function KayitAdimi({
         <YolGostergesi sira={1} />
         <div>
           <h1 className="font-baslik text-[32px] leading-tight">Kahramanını seç</h1>
-          <p className="mt-2 text-lg text-soluk">Her bitirdiğin adım, bu piyonun sınav bossuna bir vuruşu.</p>
+          <p className="mt-2 text-lg text-soluk">Her bitirdiğin adım, kahramanının sınav bossuna bir vuruşu.</p>
         </div>
 
         <div aria-hidden className="flex h-44 items-end justify-between border-b-2 border-yesil px-2">
-          <Piyon renk={secili.renk} className="h-28 w-20" />
+          <Maskot avatar={secili} boyut={136} />
           <p className="mb-16 -rotate-6 font-el text-xl text-yesil">hazır mısın?</p>
           <BossCizim className="size-32 anim-nefes" />
         </div>
 
         <fieldset>
-          <legend className="font-bold">Piyonunun rengi</legend>
+          <legend className="font-bold">Kahramanların</legend>
           <div className="mt-3 grid grid-cols-4 gap-3">
             {AVATARLAR.map((a) => (
               <button
@@ -80,11 +80,11 @@ export function KayitAdimi({
                 aria-pressed={avatar === a.kod}
                 aria-label={a.ad}
                 onClick={() => setAvatar(a.kod)}
-                className={`flex justify-center rounded-kart border-2 py-3 ${
+                className={`flex justify-center rounded-kart border-2 py-2 ${
                   avatar === a.kod ? "basilir border-yesil bg-fosfor" : "border-cizgi bg-yuzey"
                 }`}
               >
-                <Piyon renk={a.renk} className="h-12 w-9" />
+                <Maskot avatar={a} boyut={56} />
               </button>
             ))}
           </div>
@@ -97,7 +97,7 @@ export function KayitAdimi({
               devam({ ad: ad.trim(), eposta: eposta.trim().toLowerCase(), sifre, riza_surumu: RIZA_SURUMU, avatar })
             }
           >
-            Bu piyonla devam
+            {secili.ad} ile devam
           </AnaButon>
           <button type="button" onClick={() => setBolum("kim")} className="py-2 text-soluk underline underline-offset-4">
             Geri

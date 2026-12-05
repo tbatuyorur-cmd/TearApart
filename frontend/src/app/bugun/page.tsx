@@ -8,7 +8,7 @@ import { DefterSayfasi } from "@/components/Defter";
 import { EgersePlani } from "@/components/EgersePlani";
 import { TozKart } from "@/components/TozKart";
 import { api } from "@/lib/api";
-import { AVATARLAR, avatarOku } from "@/lib/avatar";
+import { AVATARLAR, avatarOku, type Avatar } from "@/lib/avatar";
 import { kullaniciIdOku } from "@/lib/kullanici";
 import type { BugunCevabi, DashboardCevabi, SiradakiAdim } from "@/lib/tipler";
 
@@ -34,7 +34,7 @@ export default function Bugun() {
   const [basladi, setBasladi] = useState<string | null>(null);
   const [molaDk, setMolaDk] = useState(0);
   const [kazanc, setKazanc] = useState(0);
-  const [piyonRengi, setPiyonRengi] = useState<string>(AVATARLAR[0].renk);
+  const [maskot, setMaskot] = useState<Avatar>(AVATARLAR[0]);
   const [mesgul, setMesgul] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
 
@@ -45,7 +45,7 @@ export default function Bugun() {
       setVeri(b);
       setPanel(d);
       setAdim(b.siradaki);
-      setPiyonRengi(avatarOku().renk);
+      setMaskot(avatarOku());
       const aktif = aktifOku();
       if (aktif && aktif.id === b.siradaki?.id) {
         setBasladi(aktif.basladi_at);
@@ -155,7 +155,7 @@ export default function Bugun() {
         )}
 
         <div className="relative">
-          <Arena yol={yol} piyonRengi={piyonRengi} vurus={asama === "bitti"} />
+          <Arena yol={yol} maskot={maskot} vurus={asama === "bitti"} />
           {asama === "bitti" && (
             <p className="anim-yuksel absolute top-16 right-4 font-el text-3xl text-yesil">+{kazanc}</p>
           )}

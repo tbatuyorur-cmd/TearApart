@@ -139,7 +139,7 @@ Bu dünya bir önceki "Tilkinin Rehberi" görünümünün (krem zemin, Fraunces 
 - Tek mürekkep: tükenmez mavisi metin vurgusu, kontür ve ana eylem.
 - Fosforlu sarı ilerleme ve seçim; fosforlu pembe yalnızca boss ve sınav.
 - Gölge yok; basılabilir öğeler kalın alt kenarla durur ve basınca göçer.
-- Boss, piyon, kupa ve rozet tükenmezle çizilmiş SVG; emoji yok.
+- Boss, kupa ve rozet tükenmezle çizilmiş SVG; emoji yok. Kahramanlar dört maskot (aslan, kartal, panter, karga), bossa dönük.
 - El yazısı yalnızca karalama notlarında ("%58 hasar!", tilkinin yorumu).
 
 ## Colors
@@ -237,7 +237,7 @@ Kartlar, girişler, butonlar ve kutucuklar 12px köşeli; hafta kutucukları 6px
 - **Yol göstergesi (kurulum):** 5 numaralı durak; geçilen fosfor, şimdiki dolu mavi, gelecek kesikli; sonda küçük boss.
 
 ### Boss Sahnesi (signature)
-Bugün ekranının odağı: ders ve kalan gün, 16px pembe can şeridi (mavi çerçeve), altında taban çizgisi üstünde öğrencinin piyonu ve tükenmezle çizilmiş pembe boss, aralarında el yazısıyla "%58 hasar!". Boss boşta nefes alır; adım bitince piyon atılır, boss sarsılır, adım metni toz olup dağılır ve "+puan" karalama gibi süzülür.
+Bugün ekranının odağı: ders ve kalan gün, 16px pembe can şeridi (mavi çerçeve), altında taban çizgisi üstünde öğrencinin maskotu ve tükenmezle çizilmiş pembe boss, aralarında el yazısıyla "%58 hasar!". Boss boşta nefes alır; adım bitince maskot atılır, boss sarsılır, adım metni toz olup dağılır ve "+puan" karalama gibi süzülür.
 
 ### Seviye ve Kupalar (signature)
 İlerleme'nin başı: kazanılan son kupa büyük (seviyenin renginde dolu SVG), büyük odak puanı, sıradaki kupaya giden 20px fosfor sarı bar (açılışta dolar, asla geri gitmez), altı kupa sırası (kazanılmayan kesikli), altında tilkinin el yazısıyla yorumu.

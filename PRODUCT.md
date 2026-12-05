@@ -41,7 +41,7 @@ Genel planlayıcılar (ör. Tiimo) öğrencinin yazdığını planlar; TearApart
 
 - Ad: TearApart. Logo: `frontend/public/logo.webp`, uygulama ikonu `frontend/src/app/icon.png`.
 - Ses: sakin, suçlamasız, kısa Türkçe; öğrenciye "sen" diye hitap ("Dün olmadı, sorun değil. Planı kaydırdım…"). Baskı ve utandırma yok.
-- Seçilen piyon (avatar rengi) yalnızca cihazda tutulur.
+- Seçilen maskot (aslan, kartal, panter, karga) yalnızca cihazda tutulur.
 
 ## Evidence on Hand
 

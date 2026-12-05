@@ -1,11 +1,12 @@
 import { BossCizim } from "./Defter";
-import { Piyon } from "./Piyon";
+import type { Avatar } from "@/lib/avatar";
+import { Maskot } from "./Maskot";
 
 type Yol = { ders: string; sinav: string; kalan_gun: number; kalan_adim: number; hazirlik_yuzdesi: number };
 
 // Sınav = boss, defter kenarına tükenmezle çizilmiş bir karalama. Bossun canı sınava hazırlıkla azalır;
-// biten her adım piyonun bir vuruşu. Hasar notu el yazısıyla, karalama gibi.
-export function Arena({ yol, piyonRengi, vurus }: { yol?: Yol; piyonRengi: string; vurus: boolean }) {
+// biten her adım maskotun bir vuruşu. Hasar notu el yazısıyla, karalama gibi.
+export function Arena({ yol, maskot, vurus }: { yol?: Yol; maskot: Avatar; vurus: boolean }) {
   if (!yol) return null;
   const can = 100 - yol.hazirlik_yuzdesi;
   const sinavAdi = yol.sinav.charAt(0).toLocaleUpperCase("tr-TR") + yol.sinav.slice(1);
@@ -32,7 +33,7 @@ export function Arena({ yol, piyonRengi, vurus }: { yol?: Yol; piyonRengi: strin
       </div>
 
       <div className="relative mt-2 flex h-36 items-end justify-between border-b-2 border-yesil">
-        <Piyon renk={piyonRengi} className={`h-16 w-12 ${vurus ? "anim-saldir" : ""}`} />
+        <Maskot avatar={maskot} boyut={104} className={vurus ? "anim-saldir" : ""} />
         {yol.hazirlik_yuzdesi > 0 && (
           <p aria-hidden className="absolute top-3 right-36 -rotate-6 font-el text-xl text-yesil">
             %{yol.hazirlik_yuzdesi} hasar!
