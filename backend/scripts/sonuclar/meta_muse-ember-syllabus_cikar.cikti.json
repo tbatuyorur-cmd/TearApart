@@ -1,0 +1,81 @@
+{
+  "konular": [
+    {
+      "ad": "Ağ modellerine giriş, temel kavramlar (düğüm, ayrıt, yol, çevrim, ağaç)",
+      "hafta": 2,
+      "onem": 1
+    },
+    {
+      "ad": "En kısa yol problemi – Dijkstra algoritması",
+      "hafta": 3,
+      "onem": 3
+    },
+    {
+      "ad": "En kısa yol problemi – Floyd algoritması ve doğrusal programlama ile modelleme",
+      "hafta": 4,
+      "onem": 3
+    },
+    {
+      "ad": "En küçük kapsayan ağaç (Kruskal, Prim)",
+      "hafta": 5,
+      "onem": 3
+    },
+    {
+      "ad": "En büyük akış problemi – Ford-Fulkerson, en küçük kesme",
+      "hafta": 6,
+      "onem": 3
+    },
+    {
+      "ad": "En küçük maliyetli akış problemi",
+      "hafta": 7,
+      "onem": 3
+    },
+    {
+      "ad": "Proje planlama: CPM",
+      "hafta": 9,
+      "onem": 3
+    },
+    {
+      "ad": "Proje planlama: PERT ve zaman-maliyet ödünleşimi",
+      "hafta": 10,
+      "onem": 3
+    },
+    {
+      "ad": "Tam sayılı programlamaya giriş, modelleme",
+      "hafta": 11,
+      "onem": 1
+    },
+    {
+      "ad": "Dal-sınır yöntemi",
+      "hafta": 12,
+      "onem": 3
+    },
+    {
+      "ad": "Dinamik programlamaya giriş",
+      "hafta": 13,
+      "onem": 1
+    }
+  ],
+  "sinavlar": [
+    {
+      "kapsam": "1. ödev teslimi",
+      "tarih": "2026-10-29",
+      "tur": "odev"
+    },
+    {
+      "kapsam": "2-7. hafta konuları",
+      "tarih": "2026-11-12",
+      "tur": "vize"
+    },
+    {
+      "kapsam": "2. ödev teslimi",
+      "tarih": "2026-12-10",
+      "tur": "odev"
+    },
+    {
+      "kapsam": "final haftası (5-16 Ocak 2027), kesin tarih fakülte tarafından duyurulacaktır",
+      "tarih": null,
+      "tur": "final"
+    }
+  ]
+}

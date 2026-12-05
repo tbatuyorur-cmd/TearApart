@@ -50,7 +50,7 @@ Hackathon için bu işlem istek içinde, sırayla çalışır (bir PDF için bir
 
 | Tablo | Ne tutar | Önemli alanlar |
 |---|---|---|
-| `kullanicilar` | Hesap, rıza, müsaitlik | `id` (uuid), `takma_ad`, `riza_surumu`, `riza_zamani`, `gunluk_dakika` (ör. 60), `uygun_gunler` (int[], 1=pzt), `verimli_saatler` (text), `haftalik_hedef_gun` (varsayılan 4) |
+| `kullanicilar` | Hesap, rıza, müsaitlik | `id` (uuid), `ad`, `eposta` (şifre yok), `riza_surumu`, `riza_zamani`, `gunluk_dakika` (ör. 60), `uygun_gunler` (int[], 1=pzt), `verimli_saatler` (text), `haftalik_hedef_gun` (varsayılan 4) |
 | `dersler` | Öğrencinin dersleri | `id`, `kullanici_id`, `ad`, `renk` |
 | `sinavlar` | Vize, final, quiz | `id`, `ders_id`, `tur`, `tarih` |
 | `belgeler` | Yüklenen PDF'ler | `id`, `ders_id`, `tur` (syllabus / slayt), `dosya_yolu`, `durum` (isleniyor / hazir / hata) |
@@ -72,7 +72,7 @@ Hepsi JSON. Hata olursa `{ "hata": "Kullanıcıya gösterilecek kısa mesaj" }`.
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt + rıza + müsaitlik | `{takma_ad, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
+| `POST /api/kullanici` | Kayıt (isim + e-posta) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika, uygun_gunler, verimli_saatler}` | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id}` |
 | `POST /api/belge` | PDF yükler ve işler (bölüm 2) | form-data: `ders_id`, `tur`, `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
 | `PUT /api/ders/:id/konular` | Öğrencinin düzelttiği konu listesini kaydeder | `{konular: [{ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
