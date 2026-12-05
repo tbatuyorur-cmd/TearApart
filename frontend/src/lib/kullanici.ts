@@ -8,3 +8,7 @@ export const kullaniciIdOku = () => {
 };
 export const kullaniciIdYaz = (id: string) => localStorage.setItem(ANAHTAR, id);
 export const kullaniciIdSil = () => localStorage.removeItem(ANAHTAR);
+
+// Hesap silinince tarayıcıdaki bütün TearApart kayıtları da gider (avatar, takvim, aktif adım, demo durumu).
+export const yerelVeriyiSil = () =>
+  Object.keys(localStorage).filter((k) => k.startsWith("tearapart.")).forEach((k) => localStorage.removeItem(k));

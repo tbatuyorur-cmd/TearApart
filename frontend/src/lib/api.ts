@@ -87,4 +87,8 @@ export const api = {
 
   dashboard: (kullaniciId: string) =>
     sahteMi ? sahte(demo.dashboard) : istek<DashboardCevabi>(`/api/dashboard?kullanici_id=${kid(kullaniciId)}`),
+
+  // Verilerimi sil / rızamı geri al (#20, #33): PDF'ler ve bütün kayıtlar kalıcı silinir.
+  sil: (kullaniciId: string) =>
+    sahteMi ? sahte(() => ({ silindi: true })) : istek<{ silindi: true }>("/api/kullanici", { kullanici_id: kullaniciId }, "DELETE"),
 };
