@@ -128,7 +128,7 @@ components:
 
 **Creative North Star: "Kareli Defter" (The Grid Notebook)**
 
-TearApart, Türk üniversite öğrencisinin spiralli kareli defteridir. Plan o deftere mavi tükenmezle yazılmış gibi durur; biten iş fosforlu kalemle işaretlenir; sınav, defter kenarına çizilmiş sinirli bir boss karalamasıdır. Rehber tilki (logo) sayfa kenarından yorum yapar. Ton sakin ve suçlamasızdır, ama sayfa canlıdır: çalışma bir oyuna, oyun da kendi defterine dönüşür.
+TearApart, Türk üniversite öğrencisinin spiralli kareli defteridir. Plan o deftere mavi tükenmezle yazılmış gibi durur; biten iş fosforlu kalemle işaretlenir; sınav, kahramanın karşısındaki sinirli boğa bosstur. Rehber tilki (logo) sayfa kenarından yorum yapar. Ton sakin ve suçlamasızdır, ama sayfa canlıdır: çalışma bir oyuna, oyun da kendi defterine dönüşür.
 
 Ekranlar tek sütun ve telefon genişliğindedir (en fazla 448px). Her sayfanın solunda defterin pembe kenar çizgisi akar, içerik çizginin sağında başlar. Sayfanın sahibi tek öğedir: Bugün'de boss ve tek adım, İlerleme'de kazanılan kupa. Hiyerarşi yalnızca ölçek ve ağırlıkla kurulur: tek yazı ailesi, başlıklar en kalın kesiminde.
 
@@ -139,7 +139,7 @@ Bu dünya bir önceki "Tilkinin Rehberi" görünümünün (krem zemin, Fraunces 
 - Tek mürekkep: tükenmez mavisi metin vurgusu, kontür ve ana eylem.
 - Fosforlu sarı ilerleme ve seçim; fosforlu pembe yalnızca boss ve sınav.
 - Gölge yok; basılabilir öğeler kalın alt kenarla durur ve basınca göçer.
-- Boss, kupa ve rozet tükenmezle çizilmiş SVG; emoji yok. Kahramanlar dört maskot (aslan, kartal, panter, karga), bossa dönük.
+- Kupa ve rozet tükenmezle çizilmiş SVG; emoji yok. Kahramanlar dört maskot (aslan, kartal, panter, karga), boss bir boğa; birbirlerine bakarlar.
 - El yazısı yalnızca karalama notlarında ("%58 hasar!", tilkinin yorumu).
 
 ## Colors
@@ -154,7 +154,7 @@ Beyaz kareli kâğıt, mavi tükenmez mürekkep ve iki fosforlu kalem.
 
 ### Secondary
 - **Fosfor Sarı** (#fff04a): ilerleme barları, işaretlenmiş hafta kutucukları, seçili seçim kutucuğu, geçilmiş kurulum durakları, rozet madalyası, metin seçimi. Üstüne yalnızca Derin Mürekkep yazılır (13,5:1).
-- **Fosfor Pembe** (#ff6fb5): boss gövdesi, boss can şeridi, sınav ayracının kenarı, yeni rozet noktası. Defterin kenar çizgisi de bu renktir.
+- **Fosfor Pembe** (#ff6fb5): boss can şeridi, sınav ayracının kenarı, yeni rozet noktası. Defterin kenar çizgisi de bu renktir.
 - **Pembe Sis** (#ffe3f1) / **Pembe Pus** (#ffb3d9): sınav ayracının zemini; takvimde ikinci dersin blokları.
 
 ### Neutral
@@ -237,7 +237,7 @@ Kartlar, girişler, butonlar ve kutucuklar 12px köşeli; hafta kutucukları 6px
 - **Yol göstergesi (kurulum):** 5 numaralı durak; geçilen fosfor, şimdiki dolu mavi, gelecek kesikli; sonda küçük boss.
 
 ### Boss Sahnesi (signature)
-Bugün ekranının odağı: ders ve kalan gün, 16px pembe can şeridi (mavi çerçeve), altında taban çizgisi üstünde öğrencinin maskotu ve tükenmezle çizilmiş pembe boss, aralarında el yazısıyla "%58 hasar!". Boss boşta nefes alır; adım bitince maskot atılır, boss sarsılır, adım metni toz olup dağılır ve "+puan" karalama gibi süzülür.
+Bugün ekranının odağı: ders ve kalan gün, 16px pembe can şeridi (mavi çerçeve), altında taban çizgisi üstünde öğrencinin maskotu ve boğa boss (kahramana bakar), aralarında el yazısıyla "%58 hasar!". Boss boşta nefes alır; adım bitince maskot atılır, boss sarsılır, adım metni toz olup dağılır ve "+puan" karalama gibi süzülür.
 
 ### Seviye ve Kupalar (signature)
 İlerleme'nin başı: kazanılan son kupa büyük (seviyenin renginde dolu SVG), büyük odak puanı, sıradaki kupaya giden 20px fosfor sarı bar (açılışta dolar, asla geri gitmez), altı kupa sırası (kazanılmayan kesikli), altında tilkinin el yazısıyla yorumu.
@@ -257,7 +257,7 @@ Hedef gün kadar 40px kutucuk; çalışılan günler Fosfor Sarı zemin ve mavi 
 
 ### Don't:
 - **Don't** gölge ekleme; derinliği ton, kenar ve göçen alt kenarla ver.
-- **Don't** emoji ya da unicode simgeyi ikon yerine kullanma; kupa, rozet, boss çizilmiş SVG'dir.
+- **Don't** emoji ya da unicode simgeyi ikon yerine kullanma; kupa ve rozet çizilmiş SVG'dir; maskotlar ve boss şeffaf arka planlı görsellerdir (frontend/public/maskot).
 - **Don't** başlık üstüne küçük etiket koyma.
 - **Don't** kırmızı, ceza ya da kayıp hissi veren renk ve dil kullanma (puan kaybı, sıfırlanan seri, kızan uyarı yok).
 - **Don't** fosfor üstüne beyaz ya da gri yazı koyma.
