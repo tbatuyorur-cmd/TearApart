@@ -2,35 +2,40 @@
 name: TearApart
 description: Dersleri gün gün küçük adımlara bölen, suçlamasız çalışma takvimi
 colors:
-  petrol: "#1e5460"
-  petrol-derin: "#0e3642"
-  petrol-sis: "#e5f0f2"
-  petrol-pus: "#b9d6da"
-  tilki-turuncu: "#fe7958"
-  tilki-sis: "#ffe6dd"
-  tilki-pus: "#ffcbb9"
-  krem-zemin: "#f6f5f0"
-  kagit-beyaz: "#ffffff"
-  gece-lacivert: "#0e3642"
-  sisli-gri: "#4f6a70"
-  buz-cizgi: "#d5e2e4"
+  kagit: "#fbfcff"
+  izgara: "#e1eaf7"
+  kenar-pembesi: "#ff6fb5"
+  kagit-beyazi: "#ffffff"
+  murekkep: "#1f3c9c"
+  murekkep-derin: "#14213d"
+  murekkep-sisi: "#eef3fc"
+  murekkep-pusu: "#b8c8ea"
+  cizgi: "#cddcf0"
+  silik-murekkep: "#4a5878"
+  fosfor-sari: "#fff04a"
+  fosfor-pembe: "#ff6fb5"
+  pembe-sis: "#ffe3f1"
+  pembe-pus: "#ffb3d9"
   kiremit: "#a8432f"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "40px"
-    fontWeight: 600
-    lineHeight: 1.25
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "28px"
-    fontWeight: 600
-    lineHeight: 1.3
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "26px"
-    fontWeight: 600
-    lineHeight: 1.375
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 800
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "16px"
@@ -46,68 +51,74 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.45
-  timer:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "48px"
-    fontWeight: 600
-    lineHeight: 1
-    fontFeature: "\"tnum\""
+  karalama:
+    fontFamily: "Patrick Hand, cursive"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.2
 rounded:
-  kart: "14px"
+  kart: "12px"
+  kutucuk: "6px"
   hap: "9999px"
 spacing:
   xs: "8px"
   sm: "12px"
   md: "16px"
-  lg: "20px"
-  xl: "24px"
-  xxl: "28px"
+  lg: "24px"
 components:
   button-primary:
-    backgroundColor: "{colors.petrol}"
-    textColor: "{colors.kagit-beyaz}"
+    backgroundColor: "{colors.murekkep}"
+    textColor: "{colors.kagit-beyazi}"
     typography: "{typography.body-large}"
     rounded: "{rounded.kart}"
     padding: "16px"
     width: "100%"
-  button-primary-active:
-    backgroundColor: "{colors.petrol-derin}"
   button-secondary:
-    backgroundColor: "{colors.kagit-beyaz}"
-    textColor: "{colors.petrol}"
+    backgroundColor: "{colors.kagit-beyazi}"
+    textColor: "{colors.murekkep}"
     rounded: "{rounded.kart}"
     padding: "16px"
   button-text:
-    textColor: "{colors.sisli-gri}"
-    padding: "8px 0"
-  choice-chip:
-    backgroundColor: "{colors.petrol-sis}"
-    textColor: "{colors.petrol-derin}"
+    textColor: "{colors.silik-murekkep}"
+    padding: "4px 0"
+  choice-tile:
+    backgroundColor: "{colors.kagit-beyazi}"
+    textColor: "{colors.murekkep-derin}"
     rounded: "{rounded.kart}"
     padding: "12px 0"
+  choice-tile-selected:
+    backgroundColor: "{colors.fosfor-sari}"
+    textColor: "{colors.murekkep-derin}"
   card:
-    backgroundColor: "{colors.kagit-beyaz}"
-    textColor: "{colors.gece-lacivert}"
+    backgroundColor: "{colors.kagit-beyazi}"
+    textColor: "{colors.murekkep-derin}"
     rounded: "{rounded.kart}"
-    padding: "20px"
+    padding: "12px"
   note-calm:
-    backgroundColor: "{colors.petrol-sis}"
-    textColor: "{colors.gece-lacivert}"
+    backgroundColor: "{colors.murekkep-sisi}"
+    textColor: "{colors.murekkep-derin}"
     rounded: "{rounded.kart}"
-    padding: "16px"
+    padding: "12px 16px"
+  exam-divider:
+    backgroundColor: "{colors.pembe-sis}"
+    textColor: "{colors.murekkep-derin}"
+    rounded: "{rounded.kart}"
+    padding: "8px 12px"
   input:
-    backgroundColor: "{colors.kagit-beyaz}"
-    textColor: "{colors.gece-lacivert}"
+    backgroundColor: "{colors.kagit-beyazi}"
+    textColor: "{colors.murekkep-derin}"
     typography: "{typography.body-large}"
     rounded: "{rounded.kart}"
     padding: "12px 16px"
-  meter:
-    backgroundColor: "{colors.petrol-sis}"
-    rounded: "{rounded.hap}"
-    height: "8px"
+  meter-progress:
+    backgroundColor: "{colors.kagit-beyazi}"
+    height: "20px"
+  meter-boss:
+    backgroundColor: "{colors.kagit-beyazi}"
+    height: "16px"
   nav-bar:
-    backgroundColor: "{colors.kagit-beyaz}"
-    textColor: "{colors.sisli-gri}"
+    backgroundColor: "{colors.kagit-beyazi}"
+    textColor: "{colors.silik-murekkep}"
     padding: "16px 0"
 ---
 
@@ -115,132 +126,140 @@ components:
 
 ## Overview
 
-**Creative North Star: "Tilkinin Rehberi" (The Fox's Field Guide)**
+**Creative North Star: "Kareli Defter" (The Grid Notebook)**
 
-TearApart, logodaki tilkinin elinde tuttuğu küçük bir saha rehberi gibi davranır: sıcak bir krem kâğıt, gece laciverdi mürekkep, yolu gösteren derin bir petrol rengi ve yalnızca oyun anlarında yanan tilki turuncusu. Rehber öğrenciye bütün haritayı değil, bir sonraki adımı gösterir; sesi sakin, biraz muzip, asla azarlamaz.
+TearApart, Türk üniversite öğrencisinin spiralli kareli defteridir. Plan o deftere mavi tükenmezle yazılmış gibi durur; biten iş fosforlu kalemle işaretlenir; sınav, defter kenarına çizilmiş sinirli bir boss karalamasıdır. Rehber tilki (logo) sayfa kenarından yorum yapar. Ton sakin ve suçlamasızdır, ama sayfa canlıdır: çalışma bir oyuna, oyun da kendi defterine dönüşür.
 
-Yoğunluk düşük, tek sütun ve telefon genişliğinde (en fazla 448px). Ekranın merkezinde hep tek bir kart ve tek bir dolu eylem durur; geri kalan her şey ince çizgili, gölgesiz beyaz kartlarda ikinci planda kalır. Başlıklar Fraunces'ın yumuşak serifleriyle kişilik taşır, metin Atkinson Hyperlegible Next ile okunabilirliğe adanmıştır.
+Ekranlar tek sütun ve telefon genişliğindedir (en fazla 448px). Her sayfanın solunda defterin pembe kenar çizgisi akar, içerik çizginin sağında başlar. Sayfanın sahibi tek öğedir: Bugün'de boss ve tek adım, İlerleme'de kazanılan kupa. Hiyerarşi yalnızca ölçek ve ağırlıkla kurulur: tek yazı ailesi, başlıklar en kalın kesiminde.
 
-Oyun katmanı (boss, piyon, toz olan kart, kupa barı) bu sakin masanın üstüne küçük bir sahne kurar. Bileşen yönü dokunsal ve oyunsu: dokunulan şey dokunulduğunu hissettirmeli. Bugünkü uygulama düzdür; yeni bileşenler basılma hissini (göçme, kalın kenar) bu sakin paletin içinde eklemelidir.
+Bu dünya bir önceki "Tilkinin Rehberi" görünümünün (krem zemin, Fraunces serif, petrol yeşili) yerini aldı; tilki logosu ve suçlamasız ses korunarak taşındı.
 
 **Key Characteristics:**
-- Krem zemin üstünde beyaz, ince çizgili, gölgesiz kartlar.
-- Ekran başına tek dolu petrol buton; ikincil eylemler altı çizili soluk metin.
-- Turuncu yalnızca oyun anlarında; üstüne yazı konmaz.
-- Fraunces başlıklar, Atkinson metin; Türkçe karakterler için latin-ext.
-- Animasyon anlam taşır (vuruş, toz olma, kayan plan) ve reduced-motion'da kapanır.
+- Beyaz kâğıt üstünde silik mavi kare ızgara ve solda pembe kenar çizgisi.
+- Tek mürekkep: tükenmez mavisi metin vurgusu, kontür ve ana eylem.
+- Fosforlu sarı ilerleme ve seçim; fosforlu pembe yalnızca boss ve sınav.
+- Gölge yok; basılabilir öğeler kalın alt kenarla durur ve basınca göçer.
+- Boss, piyon, kupa ve rozet tükenmezle çizilmiş SVG; emoji yok.
+- El yazısı yalnızca karalama notlarında ("%58 hasar!", tilkinin yorumu).
 
 ## Colors
 
-Sıcak krem bir kâğıt, üstünde petrol ve gece laciverdi mürekkep; tilki turuncusu nadir bir kıvılcım.
+Beyaz kareli kâğıt, mavi tükenmez mürekkep ve iki fosforlu kalem.
 
 ### Primary
-- **Rehber Petrolü** (#1e5460): ana eylem butonu, dolu ilerleme barları, aktif sekme, seçili durumlar. Beyaz yazıyla 8,4:1.
-- **Derin Petrol** (#0e3642): basılı ana buton, seçili seçim kutucuğunun yazısı, bilgi kutusundaki bağlantılar.
-- **Petrol Sisi** (#e5f0f2): sakin bilgi kutuları ("Dün olmadı, sorun değil…", düşük enerji), boş bar izleri, seçili kutucuk zemini.
-- **Petrol Pusu** (#b9d6da): seçim kutucuklarının kenarı, seçili kartların çerçevesi.
+- **Tükenmez Mavisi** (#1f3c9c): ana buton, kontürler, bar ve kutucuk kenarları, aktif sekme, karalama notları. Beyazla 9,6:1.
+- **Derin Mürekkep** (#14213d): bütün gövde metni ve başlıklar; basılabilir öğelerin alt kenarı.
+- **Mürekkep Sisi** (#eef3fc): sakin bilgi kutuları (kaçırılan gün, düşük enerji), Bugün satırı vurgusu, sohbette tilkinin balonu.
+- **Mürekkep Pusu** (#b8c8ea): kazanılmamış kupa ve rozetlerin kesikli kontürü, gelecek durakların kesikli çizgisi.
 
 ### Secondary
-- **Tilki Turuncusu** (#fe7958): bossun can çubuğu ve takvimdeki sınav etiketinin çerçevesi. Oyun ve sınav anı demektir.
-- **Tilki Sisi** (#ffe6dd) ve **Tilki Pusu** (#ffcbb9): takvimde ikinci dersin blokları (zemin ve kenar), petrol tonlu birinci dersten ayırmak için.
+- **Fosfor Sarı** (#fff04a): ilerleme barları, işaretlenmiş hafta kutucukları, seçili seçim kutucuğu, geçilmiş kurulum durakları, rozet madalyası, metin seçimi. Üstüne yalnızca Derin Mürekkep yazılır (13,5:1).
+- **Fosfor Pembe** (#ff6fb5): boss gövdesi, boss can şeridi, sınav ayracının kenarı, yeni rozet noktası. Defterin kenar çizgisi de bu renktir.
+- **Pembe Sis** (#ffe3f1) / **Pembe Pus** (#ffb3d9): sınav ayracının zemini; takvimde ikinci dersin blokları.
 
 ### Neutral
-- **Krem Zemin** (#f6f5f0): sayfa zemini ve tarayıcı tema rengi.
+- **Kâğıt** (#fbfcff): sayfa zemini.
+- **Izgara** (#e1eaf7): 16px kare ızgara çizgileri; silik kalır, okunurluğa karışmaz.
 - **Kâğıt Beyazı** (#ffffff): kartlar, girişler, alt menü.
-- **Gece Laciverdi** (#0e3642): bütün gövde metni ve başlıklar.
-- **Sisli Gri** (#4f6a70): ikincil metin, açıklamalar, pasif sekme, metin butonları. Krem zemin üstünde 5,3:1.
-- **Buz Çizgi** (#d5e2e4): kart kenarları, ayırıcılar, alt menü üst çizgisi, kesikli "henüz değil" kenarları.
+- **Silik Mürekkep** (#4a5878): ikincil metin, meta satırları, metin butonları. Kâğıtta 6,9:1.
+- **Çizgi** (#cddcf0): kart ve giriş kenarları, ayırıcılar.
 
 ### Feedback
-- **Kiremit** (#a8432f): yalnızca form hatası (hatalı alanın kenarı ve altındaki not). Beyazda 6:1, krem zeminde 5,5:1. Turuncudan ayrı ve daha koyu; oyun rengi değildir. Hata mesajı her zaman ne yapılacağını söyler, suçlamaz.
+- **Kiremit** (#a8432f): yalnızca form hatası (hatalı alan kenarı ve notu). Kâğıtta 5,8:1. Oyun rengi değildir; hata mesajı ne yapılacağını söyler, suçlamaz.
 
 ### Named Rules
-**The Tilki Kıvılcımı Rule.** Turuncu yalnızca oyun ve sınav anlarında görünür (boss canı, sınav etiketi) ve üstüne asla yazı konmaz. Bir ekranın %5'ini geçmez.
+**The İki Fosfor Rule.** Sarı ilerleme ve seçim demektir, pembe boss ve sınav demektir. İkisi asla rol değiştirmez ve fosfor üstüne yalnızca Derin Mürekkep yazılır.
 
-**The Tek Mürekkep Rule.** Metin her zaman Gece Laciverdi ya da Sisli Gri'dir; renkli zemin üstünde gri metin kullanılmaz. Petrol Sisi kutularında metin Gece Laciverdi kalır.
+**The Tek Mürekkep Rule.** Her kontür, kenar ve vurgu Tükenmez Mavisi'dir; ikinci bir vurgu rengi (yeşil, mor, turuncu) eklenmez.
 
 ## Typography
 
-**Display Font:** Fraunces (Georgia, serif yedeği)
 **Body Font:** Atkinson Hyperlegible Next (system-ui yedeği)
+**Display Font:** aynı aile, 800 ağırlık
+**Karalama Font:** Patrick Hand (latin-ext; Türkçe karakterli)
 
-**Character:** Fraunces'ın yumuşak, hafif eğlenceli serifleri rehberin kişiliğini taşır; Atkinson Hyperlegible Next ise okumakta zorlanan göz için harfleri birbirinden ayırır. İkisi de `latin-ext` ile Türkçe karakterleri doğru çizer.
+**Character:** Okumakta zorlanan göz için tasarlanmış tek bir yazı; başlıklarda en kalın kesimi defter başlığı gibi kararlı durur. El yazısı yalnızca deftere düşülmüş notlar için.
 
 ### Hierarchy
-- **Display** (600, 40px, 1.25): yalnızca kurulumdaki "TearApart" adı.
-- **Headline** (600, 28-32px, 1.3): ekran başlıkları (İlerleme, Takvim, kurulum adımları 32px).
-- **Title** (600, 26px, 1.375): Bugün kartındaki sıradaki adımın metni; ekrandaki en önemli cümle.
-- **Timer** (600, 48px, 1, tabular rakamlar): çalışan zamanlayıcı.
-- **Body Large** (400, 18px): giriş alanları, ana buton yazısı, açıklama paragrafları.
-- **Body** (400, 16px, 1.5): gövde metni, kart içerikleri.
-- **Label** (400-700, 14px): ikincil bilgi, meta satırları ("~15 dk · s. 1-12"), bölüm başlıkları kalın.
-- **Caption** (12px, yalnızca takvim meta satırı ve kupa eşikleri 11px).
+- **Display** (800, 36px): kurulumda "TearApart" ve "Planın hazır".
+- **Headline** (800, 28-32px): ekran başlıkları.
+- **Title** (800, 30px, 1.12): Bugün'deki sıradaki adım; ekrandaki en önemli cümle.
+- **Section** (800, 20px): bölüm başlıkları ("Sınav bossları", "Bu hafta").
+- **Body Large** (400, 18px): girişler, ana buton, açıklamalar.
+- **Body** (400, 16px, 1.5): gövde metni.
+- **Label** (400-700, 12-14px): meta satırları, takvim blok altları.
+- **Karalama** (Patrick Hand, 18-24px): hasar notu, tilkinin yorumu, "boss savaşına 9 gün", "işte bu!".
+- **Sayaç** (800, 60px, tabular): çalışan zamanlayıcı.
 
 ### Named Rules
-**The Serif Konuşur Rule.** Fraunces yalnızca başlıklarda, adım metninde ve büyük sayılarda (odak puanı, zamanlayıcı) kullanılır; düğme, etiket ve gövde metni her zaman Atkinson'dır.
+**The Tek Aile Rule.** Bütün arayüz tek yazı ailesidir; hiyerarşi ölçek ve ağırlıktan gelir. El yazısı hiçbir zaman düğme, etiket ya da bilgi taşıyan metin olmaz; yalnızca karalamadır.
+
+**The Etiketsiz Başlık Rule.** Başlığın üstüne küçük etiket (kicker) konmaz; bağlam bilgisi başlığın altındaki meta satırına gider.
 
 ## Layout
 
-Tek sütun, telefon öncelikli: içerik en fazla 448px genişliğinde ortalanır, yan boşluk 24px. Ekranlar üstte başlık, ortada dikey akan kartlar (aralarında 20-28px), altta yapışkan üç sekmeli menü düzenindedir. Kart içi boşluk 16-20px, öğeler arası 8-12px. İkili bilgi kartları (odak puanı + haftalık halka, tahmin isabeti + verimli saat) iki eşit sütunda yan yana durur. Takvim günleri 72px'lik tarih sütunu ve içerik sütunundan oluşan bir ızgaradır. Masaüstünde de aynı dar sütun korunur; ayrı bir masaüstü düzeni yoktur.
+Tek sütun, telefon öncelikli, en fazla 448px ortalanmış. Sayfa iskeleti `DefterSayfasi`: üst 24px, sol 40px (kenar çizgisi 24px'te), sağ 20px; bölümler arası 24px. Alt menü yapışkan üç sekme. İkili bilgi kartları iki eşit sütun. Takvim günleri 72px tarih sütunu ve içerik sütunu; boş günler "N gün boş" satırına katlanır. Kurulumun üstünde 5 duraklı yol göstergesi. Masaüstünde ayrı düzen yok; aynı dar sütun.
 
 ## Elevation & Depth
 
-Sistem tamamen düzdür: gölge yoktur. Derinlik ton katmanlarıyla verilir: Krem Zemin → Kâğıt Beyazı kart (1px Buz Çizgi kenar) → Petrol Sisi vurgu kutusu. Seçili ya da kazanılmış öğeler zemin rengini Petrol Sisi'ne, kenarını Petrol Pusu'na çevirir; henüz kazanılmamış öğeler kesikli kenar ve soluk (gri tonlu) simgeyle gösterilir.
+Sistem düzdür: hiçbir yüzeye gölge verilmez. Derinlik üç katmanla gelir: Kâğıt (ızgaralı) → Kâğıt Beyazı kart (2px Çizgi kenar) → Mürekkep Sisi ya da fosfor vurgusu. Basılabilir öğeler (ana buton, seçili kutucuk, hızlı cevaplar) 4px Derin Mürekkep alt kenarla "kalkık" durur; basınca 3px aşağı göçer ve kenar 1px'e iner.
 
 ### Named Rules
-**The Düz Kâğıt Rule.** Hiçbir yüzeye gölge verilmez. Öne çıkarmak için ton (Petrol Sisi) ve kenar kalınlığı (2px) kullanılır.
+**The Göçen Düğme Rule.** Dokunulabilir olanın altında kalın mürekkep kenarı vardır ve basınca göçer; gölgeyle yükseltme yoktur.
 
 ## Shapes
 
-Tek bir köşe dili: her kart, buton, giriş, seçim kutucuğu ve takvim bloğu 14px yumuşak köşelidir. İlerleme barları, "Yeni" etiketi ve kupa barı tam yuvarlak (hap) uçludur. Kenarlar 1px (sakin kart) ya da 2px (giriş alanı, seçim kutucuğu, sınav etiketi, seçili piyon) olur. Karakter çizimleri (piyon, boss) yuvarlak, dolgun SVG silüetlerdir.
+Kartlar, girişler, butonlar ve kutucuklar 12px köşeli; hafta kutucukları 6px; barlar köşesiz (cetvelle çizilmiş gibi) ve 2px mavi çerçeveli; duraklar ve hızlı cevaplar tam yuvarlak. Kenar kalınlığı 2px. Kazanılmamış ya da gelecek her şey kesikli kenarlıdır. Karakter çizimleri yuvarlak, dolgun silüetler; tükenmez çizgisi 3px.
 
 ## Components
 
 ### Buttons
-Tek dolu buton ekranın kararıdır; geri kalanı geri çekilir.
-- **Shape:** yumuşak köşe (14px), tam genişlik.
-- **Primary:** Rehber Petrolü zemin, beyaz kalın 18px yazı, 16px dikey boşluk. Basılıyken Derin Petrol.
-- **Secondary:** beyaz zemin, 2px petrol kenar ve petrol yazı ("Devam et" molada).
-- **Text:** Sisli Gri, altı çizili, 8px dikey boşluk ("Odağım dağıldı", "Bugün enerjim düşük", "Kayıt olmadan demoyu dene").
-- **Direction:** dokunsal ve oyunsu; yeni butonlar basınca hafifçe göçmeli (ör. 1-2px aşağı, daha koyu ton), gölge eklemeden.
+- **Primary:** Tükenmez Mavisi zemin, beyaz kalın 18px, 16px boşluk, tam genişlik, 4px Derin Mürekkep alt kenar; basınca göçer. Ekran başına bir tane.
+- **Secondary:** beyaz zemin, 2px mavi kenar ve mavi yazı ("Devam et", süre tahmini düğmeleri).
+- **Text:** Silik Mürekkep, altı çizili (4px boşluklu): "Bugün enerjim düşük", "Odağım dağıldı", "Geri".
 
 ### Chips
-- **Style:** seçim kutucukları (süre tahmini 5/10/15/20, gün, piyon). Petrol Sisi zemin, 2px Petrol Pusu kenar, Derin Petrol kalın yazı.
-- **State:** seçili olan Petrol kenar ve `aria-pressed`; seçili piyon Petrol kenar + Petrol Sisi zemin.
+- **Seçim kutucuğu:** beyaz zemin, 2px Çizgi kenar; seçiliyken Fosfor Sarı zemin, mavi kenar ve göçen alt kenar (`aria-pressed`).
+- **Hızlı cevap (sohbet):** hap biçimi, 2px mavi kenar, mavi kalın yazı, göçen alt kenar.
 
 ### Cards / Containers
-- **Corner Style:** 14px.
-- **Background:** Kâğıt Beyazı; sakin mesajlar Petrol Sisi.
-- **Shadow Strategy:** yok (bkz. Elevation & Depth).
-- **Border:** 1px Buz Çizgi.
-- **Internal Padding:** 16px (bilgi kartı), 20px (Bugün adım kartı).
+- **Kart:** Kâğıt Beyazı, 2px Çizgi kenar, 12px köşe, gölgesiz.
+- **Sakin not:** Mürekkep Sisi zemin, kenarsız.
+- **Sınav ayracı:** Pembe Sis zemin, 2px Fosfor Pembe kenar, küçük boss ve el yazısı "boss savaşına N gün".
 
 ### Inputs / Fields
-- **Style:** Kâğıt Beyazı zemin, 2px Buz Çizgi kenar, 14px köşe, 18px metin, üstte kalın etiket, altta 14px Sisli Gri not.
-- **Focus:** kenar Rehber Petrolü'ne döner.
-- **Error / Disabled:** hatalı alanın kenarı ve altındaki not Kiremit; devre dışı onay kutusu %50 saydam ve `cursor-not-allowed`, altında ne yapılması gerektiğini söyleyen not ("Önce yukarıdaki metni aç.").
+- **Stil:** beyaz zemin, 2px Çizgi kenar, 12px köşe, 18px metin, üstte kalın etiket, altta 14px not.
+- **Focus:** kenar Tükenmez Mavisi; klavye odağında 3px mavi dış çizgi.
+- **Hata / Kapalı:** kenar ve not Kiremit; kapalı onay kutusu %50 saydam ve ne yapılacağını söyleyen not.
 
 ### Navigation
-- **Style:** alt menüde yapışkan üç eşit sekme (Bugün · Takvim · İlerleme), beyaz zemin, üstte 1px Buz Çizgi. Pasif sekme Sisli Gri 16px, aktif sekme kalın Rehber Petrolü ve `aria-current="page"`. Bilerek üç sekme: az seçenek.
+- **Alt menü:** üç eşit sekme (Bugün · Takvim · İlerleme), beyaz zemin, üstte çizgi; aktif sekme kalın Tükenmez Mavisi, `aria-current="page"`.
+- **Yol göstergesi (kurulum):** 5 numaralı durak; geçilen fosfor, şimdiki dolu mavi, gelecek kesikli; sonda küçük boss.
 
-### Arena (signature)
-Bugün ekranının üstündeki oyun sahnesi: beyaz kart içinde ders ve sınav adı, Tilki Turuncusu boss can çubuğu (8px hap), altta piyon (öğrencinin seçtiği renk) ve gri-yeşil boss. Boss boşta "nefes alır"; adım bitince piyon bossa atılır, boss sarsılır, adım kartı toz olup dağılır ve "+puan" yukarı süzülür.
+### Boss Sahnesi (signature)
+Bugün ekranının odağı: ders ve kalan gün, 16px pembe can şeridi (mavi çerçeve), altında taban çizgisi üstünde öğrencinin piyonu ve tükenmezle çizilmiş pembe boss, aralarında el yazısıyla "%58 hasar!". Boss boşta nefes alır; adım bitince piyon atılır, boss sarsılır, adım metni toz olup dağılır ve "+puan" karalama gibi süzülür.
 
-### Kupa Barı (signature)
-İlerleme ekranında son kazanılan kupadan sıradakine giden 16px kalınlığında hap bar; açılışta 1 saniyede boştan dolar. Altında altı kupa (bronz → efsane) emojiyle sıralanır; kazanılmayanlar %25 saydam ve gri tonlu. Bar asla geri gitmez.
+### Seviye ve Kupalar (signature)
+İlerleme'nin başı: kazanılan son kupa büyük (seviyenin renginde dolu SVG), büyük odak puanı, sıradaki kupaya giden 20px fosfor sarı bar (açılışta dolar, asla geri gitmez), altı kupa sırası (kazanılmayan kesikli), altında tilkinin el yazısıyla yorumu.
+
+### Hafta Kutucukları
+Hedef gün kadar 40px kutucuk; çalışılan günler Fosfor Sarı zemin ve mavi tik, kalanlar kesikli. Halka değil, işaretlenen defter kutucuğu.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** her ekranda tek dolu Rehber Petrolü buton kullan; diğer eylemleri Sisli Gri altı çizili metne çevir.
-- **Do** sakin mesajları (kaçırılan gün, düşük enerji) Petrol Sisi kutusunda, 16px boşlukla ve suçlamasız dille göster.
-- **Do** kazanılmamış ödülü kesikli Buz Çizgi kenar ve gri tonlu simgeyle göster, gizleme.
-- **Do** her animasyonu `prefers-reduced-motion` altında kapat (globals.css bunu zaten yapıyor).
-- **Do** ilerleme ve sayaçları `role="meter"` / `role="timer"` ve okunabilir etiketle işaretle; WCAG 2.2 AA kontrastını koru.
+- **Do** her sayfayı `DefterSayfasi` ile kur: kenar çizgisi ve sol boşluk her ekranda aynı.
+- **Do** ekran başına tek dolu Tükenmez Mavisi buton kullan; diğer eylemleri altı çizili Silik Mürekkep metne çevir.
+- **Do** ilerlemeyi Fosfor Sarı, boss ve sınavı Fosfor Pembe ile göster (İki Fosfor kuralı).
+- **Do** kazanılmamış ödülü ve gelecek adımı kesikli kenarla göster, gizleme.
+- **Do** her animasyonu `prefers-reduced-motion` altında kapat ve içeriği hiçbir zaman görünmez başlatma.
+- **Do** sayaç ve ölçerleri `role="timer"` / `role="meter"` ve okunur etiketle işaretle; WCAG 2.2 AA kontrastını koru.
 
 ### Don't:
-- **Don't** Tilki Turuncusu üstüne yazı koyma ya da onu oyun dışı (normal buton, uyarı) için kullanma.
-- **Don't** gölge ekleme; derinliği ton ve kenarla ver.
+- **Don't** gölge ekleme; derinliği ton, kenar ve göçen alt kenarla ver.
+- **Don't** emoji ya da unicode simgeyi ikon yerine kullanma; kupa, rozet, boss çizilmiş SVG'dir.
+- **Don't** başlık üstüne küçük etiket koyma.
 - **Don't** kırmızı, ceza ya da kayıp hissi veren renk ve dil kullanma (puan kaybı, sıfırlanan seri, kızan uyarı yok).
-- **Don't** Fraunces'ı düğme, etiket ya da uzun gövde metninde kullanma.
+- **Don't** fosfor üstüne beyaz ya da gri yazı koyma.
 - **Don't** Bugün ekranında birden fazla adımı ya da bütün planı aynı anda gösterme.
+- **Don't** yapay zekâ kullanım notunu bir açılır bölümün içine saklama; kayıtta her zaman görünür.

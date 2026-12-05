@@ -1,7 +1,7 @@
 // Kayıt ekranındaki aydınlatma (KVKK md. 10) ve açık rıza (md. 5, 9) metinleri. Metin değişirse sürümü artır:
 // backend riza_surumu olarak saklar. Hukuki dayanak ve veri akışı: COMPLIANCE.md.
 // shortcut: hackathon prototipi metni; gerçek kullanıcıya açılmadan avukat kontrolü ve gerçek başvuru adresi gerekir.
-export const RIZA_SURUMU = "2026-12-06-v5";
+export const RIZA_SURUMU = "2026-12-06-v6";
 
 export const AYDINLATMA = [
   "Veri sorumlusu: TearApart ekibi (YTÜ × Meta Hackathon 2026 prototipi). Başvuru: github.com/tbatuyorur-cmd/TearApart üzerinden.",
@@ -12,6 +12,10 @@ export const AYDINLATMA = [
   "Ne kadar saklıyoruz: hesabını silene kadar. Profil sohbetinin metni hiç saklanmaz. \"Verilerimi sil\" dediğinde PDF'ler dahil her şey kalıcı silinir.",
   "Hakların (KVKK md. 11): verinin işlenip işlenmediğini ve nereye aktarıldığını öğrenme, düzeltme, silme, otomatik analizle aleyhine çıkan sonuca itiraz ve zararının giderilmesini isteme. Rızanı ve verilerini İlerleme ekranından geri alabilir, silebilirsin.",
 ];
+
+// Onay kutusunun yanında görünen kısa cümle; tam metin (YURT_DISI_RIZA) hemen altında "Devamını oku" ile açılır.
+export const YURT_DISI_KISA =
+  "Planımı hazırlamak için ders metinlerimin, konu başlıklarımın ve sohbet mesajlarımın yurt dışındaki yapay zekâ modellerine gönderilmesine açık rıza veriyorum.";
 
 export const YURT_DISI_RIZA =
   "Hesap bilgilerimin AB'de (Frankfurt) saklanmasına ve ders PDF'lerimin metninin, konu başlıklarımın ve profil sohbeti mesajlarımın plan hazırlanması için yurt dışındaki yapay zekâ modellerine (OpenRouter üzerinden) gönderilmesine açık rıza veriyorum.";
