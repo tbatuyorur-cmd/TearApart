@@ -10,6 +10,12 @@ import { AVATARLAR, avatarOku } from "@/lib/avatar";
 import { kullaniciIdOku } from "@/lib/kullanici";
 import type { BugunCevabi, DashboardCevabi, SiradakiAdim } from "@/lib/tipler";
 
+// Eski uzun AI metinleri için: "Oku:" gibi öneki at, "(bitiş: …)" kısmını başlıktan ayır.
+const baslikAyir = (metin: string) => {
+  const m = metin.replace(/^\p{L}+:\s*/u, "").match(/^(.*?)\s*(\(bitiş:[^)]*\))?\.?$/u)!;
+  return { baslik: m[1], bitis: m[2]?.slice(1, -1) };
+};
+
 type Asama = "hazir" | "tahmin" | "calisiyor" | "mola" | "bitti";
 
 // Zamanlayıcı sayfa yenilense de sürsün diye başlama anı tarayıcıda tutulur.
@@ -151,9 +157,10 @@ export default function Bugun() {
               <p className="text-sm text-soluk">
                 Sıradaki adım · {adim.konu}
               </p>
-              <h1 className="font-baslik mt-2 text-[26px] leading-snug font-semibold">{adim.metin}</h1>
+              <h1 className="font-baslik mt-2 text-[26px] leading-snug font-semibold">{baslikAyir(adim.metin).baslik}</h1>
               <p className="mt-3 text-soluk">
                 ~{adim.ai_tahmini_dk} dk · s. {adim.sayfalar}
+                {baslikAyir(adim.metin).bitis && ` · ${baslikAyir(adim.metin).bitis}`}
               </p>
 
               {asama === "hazir" && <EgersePlani adimId={adim.id} />}

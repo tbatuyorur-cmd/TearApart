@@ -91,7 +91,7 @@ export function slaytIstemi(konular: { ad: string }[], sayfaSayisi: number) {
   return `${ORTAK}
 Ders slaytlarını/notunu 10-15 dakikalık somut çalışma adımlarına böl.
 ${liste}
-- Her adım bir eylem fiiliyle başlasın ve ne zaman bittiği belli olsun (ör. "Sayfa 3-5'i oku, Dijkstra'nın 3 adımını kendi cümlenle yaz (bitiş: 3 adım yazılı)").
+- Her adım kısa olsun (en fazla 60 karakter, "Oku:" gibi önek yok), tek somut eylem olsun ve ne zaman bittiği belli olsun (ör. "Dijkstra'nın 3 adımını yaz (bitiş: 3 adım)"). Sayfayı metne yazma; sayfa_bas/sayfa_bit'e koy.
 - "Konuyu çalış" gibi belirsiz adım yazma.
 - Her bölümde en az bir soru_coz adımı olsun.
 - Bu PDF ${sayfaSayisi} sayfa. sayfa_bas ve sayfa_bit PDF'in kendi sayfa sırasıdır (1-${sayfaSayisi}); belgenin içine basılmış slayt numaraları değil.`;
