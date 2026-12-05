@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { Arena } from "@/components/Arena";
@@ -117,19 +118,38 @@ export default function Bugun() {
     });
 
   const yol = panel?.sinav_yollari.find((y) => y.ders === adim?.ders) ?? panel?.sinav_yollari[0];
+  const baslik = adim ? baslikAyir(adim.metin) : { baslik: "", bitis: undefined };
+  const kalan = veri?.bugun.filter((a) => a.durum !== "bitti") ?? [];
 
   return (
     <>
-      <main className="flex flex-1 flex-col gap-5 px-6 pt-8 pb-6">
-        {!veri && !hata && <p className="text-soluk">Bugünün planı hazırlanıyor…</p>}
-        {hata && <p className="rounded-kart border border-cizgi bg-yuzey p-4">{hata}</p>}
+      {/* Defterin pembe kenar çizgisi; içerik çizginin sağında akar. */}
+      <main className="relative flex flex-1 flex-col gap-6 pt-6 pr-5 pb-6 pl-10">
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-0.5 bg-kenar opacity-70" />
 
-        {veri?.plan_mesaji && <p className="rounded-kart bg-yesil-acik p-4 leading-relaxed">{veri.plan_mesaji}</p>}
+        <header className="flex items-center gap-3">
+          <Image src="/logo.webp" alt="" width={44} height={44} className="-ml-1 shrink-0 rounded-lg border-2 border-yesil" priority />
+          <div className="min-w-0">
+            <h1 className="font-baslik text-xl leading-tight">
+              {!veri
+                ? "Bugün"
+                : kalan.length === 0
+                  ? "Bugünlük bu kadar"
+                  : `Bugün ${kalan.length} adım · ~${veri.toplam_dk} dk`}
+            </h1>
+            {veri?.dusuk_enerji && <p className="text-sm text-soluk">Hafif gün: plan yarıya indi.</p>}
+          </div>
+        </header>
+
+        {!veri && !hata && <p className="text-soluk">Bugünün planı hazırlanıyor…</p>}
+        {hata && <p className="rounded-kart border-2 border-cizgi bg-yuzey p-4">{hata}</p>}
+
+        {veri?.plan_mesaji && <p className="rounded-kart bg-yesil-acik px-4 py-3 leading-relaxed">{veri.plan_mesaji}</p>}
 
         {veri?.dusuk_enerji && (
-          <div className="rounded-kart bg-yesil-acik p-4 leading-relaxed">
+          <div className="rounded-kart bg-yesil-acik px-4 py-3 leading-relaxed">
             <p>Bugün hafif gidiyoruz. Planı yarıya indirdim, kalanları sonraki günlere yaydım.</p>
-            <button disabled={mesgul} onClick={() => enerji(false)} className="mt-2 font-bold text-yesil-koyu underline">
+            <button disabled={mesgul} onClick={() => enerji(false)} className="mt-1 font-bold text-yesil underline underline-offset-4">
               Normale dön
             </button>
           </div>
@@ -138,44 +158,53 @@ export default function Bugun() {
         <div className="relative">
           <Arena yol={yol} piyonRengi={piyonRengi} vurus={asama === "bitti"} />
           {asama === "bitti" && (
-            <p className="anim-yuksel absolute top-14 right-6 font-baslik text-2xl font-semibold text-yesil">
-              +{kazanc}
-            </p>
+            <p className="anim-yuksel absolute top-16 right-4 font-el text-3xl text-yesil">+{kazanc}</p>
           )}
         </div>
 
         {veri && !adim && (
-          <section className="rounded-kart border border-cizgi bg-yuzey p-5">
-            <h1 className="font-baslik text-[28px] leading-snug font-semibold">Bugünlük bu kadar.</h1>
+          <section>
+            <h2 className="font-baslik text-[28px] leading-tight">Bugünlük bu kadar.</h2>
             <p className="mt-2 text-soluk">Boss bekliyor; yarın kaldığın yerden devam.</p>
           </section>
         )}
 
         {adim && (
           <TozKart key={adim.id} dagil={asama === "bitti"}>
-            <section className="rounded-kart border border-cizgi bg-yuzey p-5">
-              <p className="text-sm text-soluk">
-                Sıradaki adım · {adim.konu}
-              </p>
-              <h1 className="font-baslik mt-2 text-[26px] leading-snug font-semibold">{baslikAyir(adim.metin).baslik}</h1>
+            <section aria-labelledby="siradaki">
+              <h2 id="siradaki" className="font-baslik text-[30px] leading-[1.12] text-balance">
+                {baslik.baslik}
+              </h2>
               <p className="mt-3 text-soluk">
-                ~{adim.ai_tahmini_dk} dk · s. {adim.sayfalar}
-                {baslikAyir(adim.metin).bitis && ` · ${baslikAyir(adim.metin).bitis}`}
+                {adim.konu} · ~{adim.ai_tahmini_dk} dk{adim.sayfalar ? ` · s. ${adim.sayfalar}` : ""}
+                {baslik.bitis && ` · ${baslik.bitis}`}
               </p>
-
-              {asama === "hazir" && <EgersePlani adimId={adim.id} />}
 
               {asama === "hazir" && (
-                <button
-                  onClick={() => setAsama("tahmin")}
-                  className="mt-6 w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white active:bg-yesil-koyu"
-                >
-                  Başla
-                </button>
+                <>
+                  <button
+                    onClick={() => setAsama("tahmin")}
+                    className="basilir mt-5 w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white"
+                  >
+                    Başla
+                  </button>
+                  <div className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <EgersePlani adimId={adim.id} />
+                    {!veri?.dusuk_enerji && (
+                      <button
+                        disabled={mesgul}
+                        onClick={() => enerji(true)}
+                        className="py-1 text-sm text-soluk underline underline-offset-4"
+                      >
+                        Bugün enerjim düşük
+                      </button>
+                    )}
+                  </div>
+                </>
               )}
 
               {asama === "tahmin" && (
-                <div className="mt-6">
+                <div className="mt-5">
                   <p className="font-bold">Sence kaç dakika sürer?</p>
                   <div className="mt-3 grid grid-cols-4 gap-2">
                     {[5, 10, 15, 20].map((dk) => (
@@ -183,7 +212,7 @@ export default function Bugun() {
                         key={dk}
                         disabled={mesgul}
                         onClick={() => basla(dk)}
-                        className="rounded-kart border-2 border-yesil-orta bg-yesil-acik py-3 text-lg font-bold text-yesil-koyu active:bg-yesil-orta"
+                        className="basilir rounded-kart border-2 border-yesil bg-yuzey py-3 text-lg font-bold text-yesil"
                       >
                         {dk}
                       </button>
@@ -193,19 +222,19 @@ export default function Bugun() {
               )}
 
               {(asama === "calisiyor" || asama === "bitti") && basladi && (
-                <div className="mt-6">
+                <div className="mt-5">
                   <Sayac basladi={basladi} />
                   <button
                     disabled={mesgul || asama === "bitti"}
                     onClick={bitir}
-                    className="mt-4 w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white active:bg-yesil-koyu"
+                    className="basilir mt-4 w-full rounded-kart bg-yesil py-4 text-lg font-bold text-white"
                   >
                     Bitirdim
                   </button>
                   <button
                     disabled={mesgul || asama === "bitti"}
                     onClick={dagildi}
-                    className="mt-2 w-full py-3 text-soluk underline-offset-4 active:underline"
+                    className="mt-2 w-full py-3 text-soluk underline underline-offset-4"
                   >
                     Odağım dağıldı
                   </button>
@@ -213,13 +242,13 @@ export default function Bugun() {
               )}
 
               {asama === "mola" && (
-                <div className="mt-6">
+                <div className="mt-5">
                   <p className="leading-relaxed">
                     {molaDk} dakika mola. Su iç, pencereden bak. Hazır olunca buradayım.
                   </p>
                   <button
                     onClick={() => setAsama("calisiyor")}
-                    className="mt-4 w-full rounded-kart border-2 border-yesil py-4 text-lg font-bold text-yesil"
+                    className="basilir mt-4 w-full rounded-kart border-2 border-yesil bg-yuzey py-4 text-lg font-bold text-yesil"
                   >
                     Devam et
                   </button>
@@ -227,11 +256,6 @@ export default function Bugun() {
               )}
             </section>
           </TozKart>
-        )}
-        {adim && !veri?.dusuk_enerji && asama === "hazir" && (
-          <button disabled={mesgul} onClick={() => enerji(true)} className="py-2 text-soluk underline">
-            Bugün enerjim düşük
-          </button>
         )}
       </main>
       <AltMenu />
@@ -248,7 +272,7 @@ function Sayac({ basladi }: { basladi: string }) {
   const sn = Math.max(0, Math.floor((simdi - Date.parse(basladi)) / 1000));
   const mmss = `${String(Math.floor(sn / 60)).padStart(2, "0")}:${String(sn % 60).padStart(2, "0")}`;
   return (
-    <p className="text-center font-baslik text-5xl font-semibold tabular-nums" role="timer" aria-live="off">
+    <p className="text-center font-baslik text-6xl tabular-nums text-yesil" role="timer" aria-live="off">
       {mmss}
     </p>
   );
