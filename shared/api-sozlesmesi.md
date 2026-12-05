@@ -16,7 +16,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 |---|---|---|---|
 | `POST /api/kullanici` | Kayıt (isim + e-posta, şifre yok) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün). E-posta küçük harfe çevrilir; biçim hatalıysa 400 | `{kullanici_id}` |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id, sinavlar: [{id, tur, tarih}]}` (tarihe göre sıralı; konu düzeltmede `sinav_id` için) |
-| `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular, sinavlar}` · slayt: `{adim_sayisi}` |
+| `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular: [{id, ad, sira, onem, sinav_id}], sinavlar: [{tur, tarih \| null, kapsam}]}` (`sinavlar` yalnızca öneri; kayıt `POST /api/ders`'te) · slayt: `{adim_sayisi}`. PDF değilse 400, 20 MB üstü 413, AI okuyamazsa 502 |
 | `PUT /api/ders/:id/konular` | Düzeltilen konu listesini kaydeder (liste dersin yeni konu listesi olur) | `{kullanici_id, konular: [{id?, ad, sira, onem, sinav_id}]}` | `{tamam: true}` |
 | `GET /api/bugun?kullanici_id=` | Sıradaki adım + bugünün listesi | | aşağıda |
 | `POST /api/adim/:id/basla` | Tahmini kaydeder, zamanlayıcı başlar | `{kullanici_tahmini_dk}` | `{basladi_at}` |
