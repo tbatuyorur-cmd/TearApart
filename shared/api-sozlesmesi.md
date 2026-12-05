@@ -26,7 +26,7 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 | `POST /api/oncelik/onayla` | Sığmayan planda öneriyi onaylar | `{ders_id, tutulacak_konu_idleri}` | `{tamam: true}` |
 | `GET /api/takvim?kullanici_id=` | Takvim ekranı: bekleyen adımlar gün gün (#25) | | aşağıda |
 | `GET /api/dashboard?kullanici_id=` | Oyunlaştırma ekranı | | aşağıda |
-| `DELETE /api/kullanici` | Verilerimi sil | `{kullanici_id}` | `{silindi: true}` |
+| `DELETE /api/kullanici` | Verilerimi sil: PDF'ler ve bütün kayıtlar, geri alınamaz. Kullanıcı yoksa 404 | `{kullanici_id}` | `{silindi: true}` |
 | `POST /api/anlat` | (olursa iyi) "Basitçe anlat" | `{ders_id, soru}` | `{cevap, kaynak_sayfalar}` |
 
 ## Örnek cevaplar (sahte veri için)
