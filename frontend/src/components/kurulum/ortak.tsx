@@ -55,17 +55,22 @@ export function Alan({
 export function Onay({
   secili,
   degisti,
+  kapali,
   children,
 }: {
   secili: boolean;
   degisti: (v: boolean) => void;
+  kapali?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+    <label
+      className={`flex items-start gap-3 text-sm leading-relaxed ${kapali ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+    >
       <input
         type="checkbox"
         checked={secili}
+        disabled={kapali}
         onChange={(e) => degisti(e.target.checked)}
         className="mt-0.5 size-5 shrink-0 accent-yesil"
       />

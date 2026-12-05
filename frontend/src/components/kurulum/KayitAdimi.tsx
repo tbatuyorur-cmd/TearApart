@@ -10,10 +10,10 @@ import { Alan, AnaButon, Onay } from "./ortak";
 // Backend'deki kullanicilar_eposta_bicim kısıtıyla aynı kural (backend/lib/kayit.ts).
 const EPOSTA = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-export type KayitBilgisi = { ad: string; eposta: string; riza_surumu: string; avatar: string };
-type Hatalar = { ad?: string; eposta?: string; riza?: string };
+export type KayitBilgisi = { ad: string; eposta: string; sifre: string; riza_surumu: string; avatar: string };
+type Hatalar = { ad?: string; eposta?: string; sifre?: string; riza?: string };
 
-// 1. adım: isim + e-posta (şifresiz, #31), piyon, aydınlatma ve açık rıza (ayrı, boş başlayan kutular).
+// 1. adım: isim + e-posta + şifre, piyon, aydınlatma ve açık rıza (ayrı, boş başlayan kutular).
 // Backend'e burada gitmez: kayıt müsaitlikle birlikte tek istekte gönderilir (kullanıcıyı güncelleyen uç yok).
 export function KayitAdimi({
   ilk,
@@ -27,6 +27,9 @@ export function KayitAdimi({
   const [avatar, setAvatar] = useState<string>(ilk?.avatar ?? AVATARLAR[0].kod);
   const [ad, setAd] = useState(ilk?.ad ?? "");
   const [eposta, setEposta] = useState(ilk?.eposta ?? "");
+  const [sifre, setSifre] = useState(ilk?.sifre ?? "");
+  // Aydınlatma metni açılmadan "okudum" kutusu işaretlenemez.
+  const [metniActi, setMetniActi] = useState(!!ilk);
   const [okudum, setOkudum] = useState(!!ilk);
   const [yurtDisi, setYurtDisi] = useState(!!ilk);
   const [hatalar, setHatalar] = useState<Hatalar>({});
@@ -39,9 +42,10 @@ export function KayitAdimi({
     if (!isim) yeni.ad = "Sana nasıl seslenelim? Adını yaz.";
     if (!posta) yeni.eposta = "E-posta adresini yaz.";
     else if (!EPOSTA.test(posta) || posta.length > 254) yeni.eposta = "Bu e-posta adresi geçerli görünmüyor.";
+    if (sifre.length < 8) yeni.sifre = "Şifren en az 8 karakter olsun.";
     if (!okudum || !yurtDisi) yeni.riza = "Devam etmek için iki kutuyu da işaretlemen gerekiyor.";
     setHatalar(yeni);
-    if (Object.keys(yeni).length === 0) devam({ ad: isim, eposta: posta, riza_surumu: RIZA_SURUMU, avatar });
+    if (Object.keys(yeni).length === 0) devam({ ad: isim, eposta: posta, sifre, riza_surumu: RIZA_SURUMU, avatar });
   }
 
   const temizle = (alan: keyof Hatalar) => setHatalar((h) => ({ ...h, [alan]: undefined }));
@@ -82,11 +86,25 @@ export function KayitAdimi({
               temizle("eposta");
             }}
             hata={hatalar.eposta}
-            not="Şifre istemiyoruz."
             type="email"
             maxLength={254}
             autoComplete="email"
             placeholder="deniz@ogrenci.edu.tr"
+          />
+          <Alan
+            id="sifre"
+            etiket="Şifren"
+            deger={sifre}
+            degisti={(v) => {
+              setSifre(v);
+              temizle("sifre");
+            }}
+            hata={hatalar.sifre}
+            not="En az 8 karakter."
+            type="password"
+            minLength={8}
+            maxLength={128}
+            autoComplete="new-password"
           />
         </div>
 
@@ -115,7 +133,10 @@ export function KayitAdimi({
           <p className="mt-2 rounded-kart bg-yesil-acik px-4 py-3 text-sm">
             Planını ve sorularını bir yapay zekâ hazırlıyor. Son karar her zaman sende.
           </p>
-          <details className="rounded-kart border border-cizgi bg-yuzey px-4 py-3 text-sm">
+          <details
+            onToggle={(e) => e.currentTarget.open && setMetniActi(true)}
+            className="rounded-kart border border-cizgi bg-yuzey px-4 py-3 text-sm"
+          >
             <summary className="cursor-pointer font-bold">Aydınlatma metnini oku</summary>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-soluk">
               {AYDINLATMA.map((m) => (
@@ -125,12 +146,14 @@ export function KayitAdimi({
           </details>
           <Onay
             secili={okudum}
+            kapali={!metniActi}
             degisti={(v) => {
               setOkudum(v);
               temizle("riza");
             }}
           >
             Aydınlatma metnini okudum.
+            {!metniActi && <span className="mt-1 block text-soluk">Önce yukarıdaki metni aç.</span>}
           </Onay>
           <Onay
             secili={yurtDisi}

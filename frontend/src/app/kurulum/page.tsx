@@ -85,8 +85,8 @@ export default function Kurulum() {
           ilk={sohbetProfili ?? undefined}
           geri={() => setSohbetProfili(undefined)}
           gonder={async (m) => {
-            const { ad, eposta, riza_surumu } = kayit;
-            const { kullanici_id } = await api.kayit({ ad, eposta, riza_surumu, ...m });
+            const { ad, eposta, sifre, riza_surumu } = kayit;
+            const { kullanici_id } = await api.kayit({ ad, eposta, sifre, riza_surumu, ...m });
             setKullaniciId(kullanici_id);
             setAdim(3);
           }}

@@ -1,4 +1,4 @@
-// POST /api/kullanici: kayıt (isim, e-posta), rıza ve müsaitlik. DELETE: verilerimi sil. Sözleşme: shared/api-sozlesmesi.md
+// POST /api/kullanici: kayıt (isim, e-posta, şifre), rıza ve müsaitlik. DELETE: verilerimi sil. Sözleşme: shared/api-sozlesmesi.md
 import { db } from '../../../lib/db.ts';
 import { govdeOku, guvenli, hata } from '../../../lib/http.ts';
 import { KAYIT_SEMA, kayitSatiri } from '../../../lib/kayit.ts';

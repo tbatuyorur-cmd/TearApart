@@ -8,13 +8,13 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Kayıt oluşturan uçlar 201 döner.
 - Yerelde backend adresi: `http://localhost:3001` (CORS açık).
 - Durum: ✅ `POST /api/kullanici`, ✅ `POST /api/ders`, ✅ `GET /api/takvim`, ✅ `GET /api/bugun`; diğerleri yapılıyor.
-- MVP'de giriş/şifre yok; kayıtta isim ve e-posta alınır, kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
+- MVP'de giriş ekranı yok; kayıtta isim, e-posta ve şifre alınır (şifre özet olarak saklanır), kullanıcı `kullanici_id` (uuid) ile taşınır. Demo kullanıcısı: `de300000-0000-4000-8000-000000000001`.
 
 ## Uçlar
 
 | Uç | Ne yapar | İstek | Cevap |
 |---|---|---|---|
-| `POST /api/kullanici` | Kayıt (isim + e-posta, şifre yok) + rıza + müsaitlik | `{ad, eposta, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün). E-posta küçük harfe çevrilir; biçim hatalıysa 400 | `{kullanici_id}` |
+| `POST /api/kullanici` | Kayıt (isim + e-posta + şifre) + rıza + müsaitlik | `{ad, eposta, sifre, riza_surumu, gunluk_dakika?, uygun_gunler?, verimli_saatler?}` (`?` = isteğe bağlı; varsayılan 60 dk, her gün). E-posta küçük harfe çevrilir; biçim hatalıysa ya da şifre 8 karakterden kısaysa 400. Şifre özet (scrypt) olarak saklanır | `{kullanici_id}` |
 | `POST /api/profil/sohbet` | Kurulumdaki profil sohbetinin bir turu (#49). Kimliksiz; sohbet kaydedilmez | `{mesajlar: [{rol: kullanici\|asistan, metin}], profil}` (son mesaj öğrenciden) | `{mesaj, hizli_cevaplar, profil, bitti}`; AI yoksa 502 |
 | `POST /api/ders` | Ders ve sınav tarihleri | `{kullanici_id, ad, sinavlar: [{tur, tarih}]}` | `{ders_id, sinavlar: [{id, tur, tarih}]}` (tarihe göre sıralı; konu düzeltmede `sinav_id` için) |
 | `POST /api/belge` | PDF yükler ve işler | form-data: `ders_id`, `tur` (`syllabus` / `slayt`), `dosya` | syllabus: `{konular: [{id, ad, sira, onem, sinav_id}], sinavlar: [{tur, tarih \| null, kapsam}]}` (`sinavlar` yalnızca öneri; kayıt `POST /api/ders`'te) · slayt: `{adim_sayisi, konular}` (`konular` syllabus'takiyle aynı şekilde, dersin güncel listesi: slayt yeni konu açabilir; konu düzeltme ekranı her yüklemeden sonra son gelen listeyi göstermeli, yoksa eksik konular `PUT .../konular`'da adımlarıyla silinir). PDF değilse 400, 20 MB üstü 413, AI okuyamazsa 502 |
