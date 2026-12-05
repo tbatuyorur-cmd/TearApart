@@ -7,9 +7,19 @@ Tasarım: [../docs/backend-tasarim.md](../docs/backend-tasarim.md). Uçlar: [../
 
 | Yol | Ne |
 |---|---|
+| `app/api/*/route.ts` | API uçları (Next.js route handler'ları) |
 | `lib/planlayici.ts` | Adımları günlere yerleştirir (saf fonksiyon, testli) |
+| `lib/sema.ts` | İstek ve AI cevabı doğrulama |
+| `lib/http.ts` | Ortak hata cevabı, gövde okuma, beklenmeyen hata yakalama |
+| `lib/db.ts` | Supabase istemcisi (yalnızca sunucuda) |
 
-Test: `node --test backend/lib/` (repo kökünden, Node 23.6+).
+Çalıştırma (`backend/` içinde, Node 23.6+):
+
+```bash
+npm install
+npm run dev     # http://localhost:3001
+npm test
+```
 
 API anahtarları yalnızca `backend/.env` dosyasında; değişken adları `.env.example`'da.
 
