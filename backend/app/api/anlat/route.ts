@@ -3,8 +3,9 @@
 import { AiHatasi, yapilandirilmis } from '../../../lib/ai.ts';
 import { db } from '../../../lib/db.ts';
 import { govdeOku, guvenli, hata } from '../../../lib/http.ts';
-import { ANLAT_ISTEMI, ANLAT_SEMA, anlatIcerigi, gomme, kaynaklariSuz, vektorMetni } from '../../../lib/rag.ts';
-import type { AnlatCevabi, Parca } from '../../../lib/rag.ts';
+import { ANLAT_ISTEMI, ANLAT_SEMA, anlatIcerigi, kaynaklariSuz } from '../../../lib/rag.ts';
+import type { AnlatCevabi } from '../../../lib/rag.ts';
+import { enYakinParcalar } from '../../../lib/ragAra.ts';
 import { metin, nesne, UUID } from '../../../lib/sema.ts';
 
 export const maxDuration = 60;
@@ -23,30 +24,13 @@ export const POST = guvenli(async (istek) => {
   if (error) throw error;
   if (!ders) return hata(404, 'Ders bulunamadı.');
 
-  // Parça yoksa AI'a hiç gitme (ücret yok, anahtarsız da çalışır).
-  const { count, error: sayimHatasi } = await db()
-    .from('belge_parcalari')
-    .select('id, belgeler!inner(ders_id)', { count: 'exact', head: true })
-    .eq('belgeler.ders_id', ders.id);
-  if (sayimHatasi) throw sayimHatasi;
-  if (!count) return Response.json({ cevap: PDF_YOK, kaynak_sayfalar: [] });
-
   try {
-    const [sorgu] = await gomme([soru]);
-    const { data: parcalar, error: aramaHatasi } = await db().rpc('parca_ara', {
-      p_ders_id: ders.id,
-      p_sorgu: vektorMetni(sorgu),
-      p_adet: PARCA_SAYISI,
-    });
-    if (aramaHatasi) throw aramaHatasi;
-
+    const parcalar = await enYakinParcalar(ders.id, soru, PARCA_SAYISI);
+    if (parcalar.length === 0) return Response.json({ cevap: PDF_YOK, kaynak_sayfalar: [] });
     const { veri } = await yapilandirilmis<AnlatCevabi>({
-      ad: 'basit_anlat',
-      sistem: ANLAT_ISTEMI,
-      icerik: anlatIcerigi(soru, parcalar as Parca[]),
-      sema: ANLAT_SEMA,
+      ad: 'basit_anlat', sistem: ANLAT_ISTEMI, icerik: anlatIcerigi(soru, parcalar), sema: ANLAT_SEMA,
     });
-    return Response.json({ cevap: veri.cevap, kaynak_sayfalar: kaynaklariSuz(veri.kaynak_sayfalar, parcalar as Parca[]) });
+    return Response.json({ cevap: veri.cevap, kaynak_sayfalar: kaynaklariSuz(veri.kaynak_sayfalar, parcalar) });
   } catch (e) {
     if (!(e instanceof AiHatasi)) throw e;
     console.error('[POST /api/anlat]', e.message);

@@ -67,6 +67,9 @@ Bu dosyayı değiştiren PR'a hem batu hem furkan onay verir. Tasarım gerekçel
 - Adım uçları (`basla`, `bitir`, `dagildi`): adım yoksa 404, kimlik bozuksa 400, bitmiş adımda 409. `bitir` başlatılmamış adımda 409 ("Önce adımı başlat."); iki kez basılırsa puan bir kez verilir. `basla` tekrar basılırsa zamanlayıcı yeniden başlar.
 - `dagildi`: ilk basışta `{kucuk_adim}` (en fazla 5 dk, ana adımın önüne girer; ana adım beklemeye döner, zamanlayıcısı sıfırlanır), aynı adımda ikinci kez, küçük adımın kendisinde ya da AI cevap veremezse `{mola_dk: 3}`.
 
+- `bitir` → `quiz`: adımın metnine en yakın PDF parçalarından 3 çoktan seçmeli soru (4 seçenek). Küçük ("dağıldı") adımda, derste PDF yoksa ya da AI cevap veremezse `[]`; adım yine bitmiş sayılır.
+- `POST /api/quiz/cevap`: en az 1, en fazla 3 cevap. `puan` yalnızca ilk kez cevaplanan doğru sorular için (soru başına 2); ilk cevap kalır, tekrar göndermek değiştirmez. Sorulardan hiçbiri yoksa 404.
+
 `GET /api/dashboard`
 ```json
 {
