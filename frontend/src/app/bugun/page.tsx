@@ -209,8 +209,9 @@ export default function Bugun() {
               {asama === "tahmin" && (
                 <div className="mt-5">
                   <p className="font-bold">Sence kaç dakika sürer?</p>
-                  <div className="mt-3 grid grid-cols-4 gap-2">
-                    {[5, 10, 15, 20].map((dk) => (
+                  <div className="mt-3 grid grid-cols-5 gap-2">
+                    {/* 2 dk: DEHB'de başlama eşiğini düşürmek için "sadece başla" seçeneği */}
+                    {[2, 5, 10, 15, 20].map((dk) => (
                       <button
                         key={dk}
                         disabled={mesgul}
