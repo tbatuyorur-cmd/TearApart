@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AltMenu } from "@/components/AltMenu";
 import { Arena } from "@/components/Arena";
 import { DefterSayfasi } from "@/components/Defter";
+import { DusunceParki, ParkListesi } from "@/components/DusunceParki";
 import { EgersePlani } from "@/components/EgersePlani";
 import { TozKart } from "@/components/TozKart";
 import { api } from "@/lib/api";
@@ -201,6 +202,7 @@ export default function Bugun() {
                       </button>
                     )}
                   </div>
+                  <ParkListesi />
                 </>
               )}
 
@@ -232,13 +234,7 @@ export default function Bugun() {
                   >
                     Bitirdim
                   </button>
-                  <button
-                    disabled={mesgul || asama === "bitti"}
-                    onClick={dagildi}
-                    className="mt-2 w-full py-3 text-soluk underline underline-offset-4"
-                  >
-                    Odağım dağıldı
-                  </button>
+                  <DusunceParki disabled={mesgul || asama === "bitti"} onToparlayamadim={dagildi} />
                 </div>
               )}
 
@@ -253,6 +249,7 @@ export default function Bugun() {
                   >
                     Devam et
                   </button>
+                  <ParkListesi />
                 </div>
               )}
             </section>

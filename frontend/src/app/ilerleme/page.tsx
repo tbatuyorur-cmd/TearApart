@@ -14,7 +14,7 @@ import type { DashboardCevabi, Kupa } from "@/lib/tipler";
 // kazanılmayanlar soluk gösterilir ki öğrenci neyin peşinde olduğunu görsün.
 const ROZETLER: { kod: string; ad: string; nasil: string }[] = [
   { kod: "ilk_adim", ad: "İlk adım", nasil: "İlk adımını bitir" },
-  { kod: "dagildi_ama_bitirdi", ad: "Dağıldı ama bitirdi", nasil: "\"Odağım dağıldı\" dedikten sonra adımı bitir" },
+  { kod: "dagildi_ama_bitirdi", ad: "Dağıldı ama bitirdi", nasil: "\"Yine de toparlayamıyorum\" dedikten sonra adımı bitir" },
   { kod: "geri_donus", ad: "Geri dönüş", nasil: "Kaçırdığın bir adımı sonraki günlerde bitir" },
   { kod: "sabah_kusu", ad: "Sabah kuşu", nasil: "Sabah erken bir adım bitir" },
   { kod: "tahmin_ustasi", ad: "Tahmin ustası", nasil: "Üst üste 3 adımda süreyi isabetli tahmin et" },
