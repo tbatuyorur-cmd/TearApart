@@ -14,14 +14,17 @@
 | Veri | Nereden | Nerede | Modele gider mi |
 |---|---|---|---|
 | Ad, e-posta | Kayıt formu | Supabase (Frankfurt) | Hayır |
+| Şifre | Kayıt formu | Supabase; düz metin değil, yalnızca scrypt özeti (`backend/lib/kayit.ts`) | Hayır |
 | Rıza sürümü ve zamanı | Kayıt | Supabase (`riza_surumu`, `riza_zamani`) | Hayır |
 | Müsaitlik (günlük dakika, günler, saatler) | Profil sohbeti / form | Supabase | Sohbet mesajları evet |
 | Profil sohbeti mesajları | Sohbet | **Saklanmaz** (sunucu durumsuz) | Evet |
+| Takip Koçu (Tilki) mesajları | Serüven ekranındaki sohbet | **Saklanmaz** | Evet |
+| Kişisel notlar (çalışma alışkanlıkları, en fazla 600 karakter) | Takip Koçu'nun sohbetten çıkardığı kısa not | Supabase (`kisisel_notlar`) | Evet (sonraki sohbetlerde) |
 | Dersler, sınav tarihleri, konu başlıkları | Kurulum | Supabase | Konu başlıkları evet |
 | Ders PDF'leri | Yükleme | Supabase Storage (Frankfurt) | Metni evet |
 | Çalışma kayıtları (başlama/bitirme, süre tahmini, "dağıldım", puan, rozet) | Kullanım | Supabase | Adım metni evet ("küçült"), kişiye ait kayıt hayır |
 
-**Özel nitelikli veri (md. 6): toplanmıyor.** DEHB tanısı sorulmaz. Sohbet modelinin tanı/ilaç/tedavi sorması sistem isteminde yasak; sohbet kutusunun altında "sadece çalışma saatlerini konuşuyoruz, mesajların kaydedilmez" bilgisi var. Kullanıcı yine de yazarsa metin kaydedilmez, yalnızca o turun cevabı için modele gider. Bu bir sorumluluk reddi değil, en aza indirme tedbiridir: KVKK'da veri sorumlusunun sorumluluğu bir metinle kaldırılamaz.
+**Özel nitelikli veri (md. 6): toplanmıyor.** DEHB tanısı sorulmaz. Sohbet modelinin tanı/ilaç/tedavi sorması sistem isteminde yasak; sohbet kutusunun altında "sadece çalışma saatlerini konuşuyoruz, mesajların kaydedilmez" bilgisi var. Kullanıcı yine de yazarsa metin kaydedilmez, yalnızca o turun cevabı için modele gider. Takip Koçu'nun sakladığı kişisel notlara sağlık, tanı, ilaç ya da hassas bilgi yazması sistem isteminde yasak (`backend/lib/acilYardim.ts`); notlar "Verilerimi sil" ile silinir. Bu bir sorumluluk reddi değil, en aza indirme tedbiridir: KVKK'da veri sorumlusunun sorumluluğu bir metinle kaldırılamaz.
 
 ## 3. Hukuki sebep ve rıza (md. 5, 6, 9, 10)
 
@@ -33,7 +36,7 @@
 ## 4. Veri nerede?
 
 - **Veritabanı ve PDF'ler:** Supabase, `eu-central-1` (Frankfurt, Almanya). Türkiye'den bakınca bu da yurt dışı aktarımdır.
-- **Uygulama:** Vercel. Sunucu fonksiyonlarının bölgesi proje ayarlarından teyit edilmeli (Vercel'in varsayılanı ABD `iad1`); Supabase'e yakın olması için `fra1` seçilmeli.
+- **Uygulama:** Vercel. Backend fonksiyonları `fra1` (Frankfurt) bölgesinde çalışır, Supabase ile aynı yerde.
 - **Yapay zekâ:** OpenRouter üzerinden `meta/muse-ember`, yedek `anthropic/claude-haiku-5.5`; sağlayıcı sunucuları ağırlıkla ABD'de.
 
 **Yurt dışına çıkmamak için seçenekler** (prototipte yapılmadı):
@@ -47,7 +50,7 @@
 
 ## 5. Saklama ve kullanıcı hakları (md. 7, 11)
 
-- Veriler hesap silinene kadar tutulur; sohbet metni hiç tutulmaz.
+- Veriler hesap silinene kadar tutulur; sohbet metinleri (profil sohbeti, Takip Koçu) hiç tutulmaz.
 - **Verilerimi sil:** İlerleme ekranı → `DELETE /api/kullanici` → önce PDF'ler, sonra bütün kayıtlar (`backend/lib/silme.ts`); tarayıcıdaki `tearapart.*` kayıtları da silinir.
 - **Rızamı geri al:** aynı ekranda. Uygulama rıza olmadan plan kuramadığı için geri almak hesabı siler; kullanıcıya bu önceden söylenir.
 - Eksik: "verilerimi indir", düzeltme talebi ekranı, sonuca itiraz butonu, gerçek başvuru e-postası, otomatik saklama süresi (TTL).
@@ -56,4 +59,4 @@
 
 - API anahtarları yalnızca `.env` ve Vercel ayarlarında; repo public, gerçek kişisel veri yok (testlerde örnek veriler).
 - Frontend veritabanına bağlanmaz; tablolarda RLS açık, politika yok (anon anahtarla hiçbir şey okunamaz).
-- **Bilinen boşluk:** MVP'de giriş yok; `kullanici_id` bilen biri o kullanıcının verisine erişebilir. Gerçek kullanıcıya açılmadan Supabase Auth eklenmeli.
+- **Bilinen boşluk:** şifre kayıtta alınıyor ama giriş ekranı henüz yok; `kullanici_id` bilen biri o kullanıcının verisine erişebilir. Gerçek kullanıcıya açılmadan Supabase Auth eklenmeli.

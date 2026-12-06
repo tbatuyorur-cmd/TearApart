@@ -35,8 +35,8 @@
 
 - [x] 🔴 **"Yapay zekâ ile etkileşimdesiniz" bildirimi eklendi** · AI Act md. 50/1 · 15 M€ / %3
 - [ ] 🔴 **Üretilen görsel/metin "YZ ile üretildi" diye etiketlendi** · AI Act md. 50/2 · 15 M€ / %3
-- [ ] 🔴 **Her çıktıya kaynak/madde atfı eklendi** · KVKK md. 4 (doğruluk)
-- [ ] 🔴 **Kaynaksız cevap yerine "emin değilim" mesajı eklendi** · KVKK md. 4
+- [ ] 🔴 **Her çıktıya kaynak/madde atfı eklendi** · KVKK md. 4 (doğruluk) · _gerekmiyor: soru-cevap kapsam dışı; adımlar PDF sayfa aralığını gösteriyor_
+- [ ] 🔴 **Kaynaksız cevap yerine "emin değilim" mesajı eklendi** · KVKK md. 4 · _gerekmiyor: soru-cevap kapsam dışı_
 - [x] 🔴 **Son karar kullanıcıda: onay adımı eklendi** · AI Act md. 14
 - [ ] 🔴 **"Bu sonuca itiraz et" butonu eklendi** · KVKK md. 11(g)
 - [ ] 🟡 **Güven skoru / 🟢🟡🔴 göstergesi eklendi** · AI Act md. 13
@@ -62,7 +62,7 @@
 ## 7. Dokümantasyon (GitHub, Paz 13:00) · Hedef: Paz 10:00
 
 - [x] 🔴 **COMPLIANCE.md repoya eklendi** (risk sınıfı, veri akışı, saklama süreleri)
-- [ ] 🔴 **Model kartı eklendi** (Muse Glimmer, Muse Image, sınırlar, testler)
+- [x] 🔴 **Model kartı eklendi** (Muse Ember + yedek Claude Haiku 5.5, sınırlar, testler) · [docs/model-testi.md](docs/model-testi.md)
 - [ ] 🟡 **Mini etki analizi (DPIA) tablosu eklendi**
 - [ ] 🟡 **Aydınlatma ve rıza metinleri docs/ klasörüne eklendi**
 - [ ] 🟡 **Muse Image mockup'ları "YZ ile üretildi" diye etiketlendi** · AI Act md. 50

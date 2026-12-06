@@ -3,6 +3,8 @@
 Odaklanmakta zorlanan (DEHB'li) üniversite öğrencileri için sınav odaklı çalışma takvimi.
 Dersleri gün gün, 10-15 dakikalık adımlara böler; kaçırılan günde suçlamadan planı yeniden kurar; çalışmayı oyunlaştırır.
 
+**Canlı uygulama:** https://tearapart.vercel.app (mobil öncelikli; telefonda ya da dar pencerede açın)
+
 YTU Startup House & Meta Student Hackathon, 4-6 Aralık 2026.
 
 ## Problem
@@ -11,16 +13,16 @@ DEHB'li öğrenci konuyu bilmediği için değil, çalışmaya başlayamadığı
 
 ## Nasıl çalışır?
 
-1. **Kurulum:** isim ve e-posta (şifre yok), ardından kısa bir profil sohbeti: günde kaç dakika, hangi günler, hangi saatler. DEHB tanısı sorulmaz.
+1. **Kurulum:** isim, e-posta ve şifre, ardından kısa bir profil sohbeti: günde kaç dakika, hangi günler, hangi saatler. DEHB tanısı sorulmaz.
 2. **Ders ekleme:** ders adı ve sınav tarihleri. Girdi iki yoldan biri:
    - **PDF ile:** syllabus ve slaytlar yüklenir, AI konuları ve adımları PDF'ten çıkarır.
    - **PDF'siz:** öğrenci konu başlıklarını yazar, AI her konu için adımları konu adından üretir.
 3. **Plan (kod, AI değil):** adımlar sınav tarihinden geriye doğru günlere dağıtılır; her gün bekleyen adımlardan yeniden kurulur, kaçırılan gün kendiliğinden kayar.
-4. **Bugün:** yalnızca sıradaki adım görünür. Süre tahmini → zamanlayıcı → bitir. "Odağım dağıldı" adımı 5 dakikalık parçaya böler ya da mola önerir. Her sınav bir boss; biten her adım bossa bir vuruş.
+4. **Bugün:** yalnızca sıradaki adım görünür. Süre tahmini → zamanlayıcı → bitir. Aklına başka bir şey gelirse **Düşünce parkı**na yazıp adıma döner; yine toparlayamazsa adım 5 dakikalık parçaya bölünür ya da mola önerilir. Her sınav bir boss; biten her adım bossa bir vuruş.
 5. **Takvim:** bekleyen adımlar gün gün bloklar halinde.
-6. **Serüven:** odak puanı, haftalık hedef, sınav yolları, tahmin isabeti, rozetler. Sıralama tablosu, puan kaybı ya da sıfırlanan seri yok.
+6. **Serüven:** odak puanı, haftalık hedef, sınav yolları, tahmin isabeti, rozetler. Sıralama tablosu, puan kaybı ya da sıfırlanan seri yok. Plan tutmuyorsa **Takip Koçu** (Tilki) ile konuşup ayarları değiştirebilir.
 
-AI yalnızca metinle uğraşır (konu çıkarma, adım yazma, profil sohbeti); plan, puan ve süre hesapları koddadır. Çalışma sırasında AI yoktur: soru-cevap, özet ve quiz kapsam dışı.
+AI yalnızca metinle uğraşır (konu çıkarma, adım yazma, profil sohbeti, Takip Koçu); plan, puan ve süre hesapları koddadır. Çalışma sırasında AI yoktur: soru-cevap, özet ve quiz kapsam dışı.
 
 Ayrıntılar: [docs/uygulama-akisi.md](docs/uygulama-akisi.md) · [docs/backend-tasarim.md](docs/backend-tasarim.md) · API: [shared/api-sozlesmesi.md](shared/api-sozlesmesi.md)
 
@@ -28,7 +30,7 @@ Ayrıntılar: [docs/uygulama-akisi.md](docs/uygulama-akisi.md) · [docs/backend-
 
 | Model | Nerede | Nasıl |
 |---|---|---|
-| Meta Muse Ember (`meta/muse-ember`) | Ana model | Syllabus/slayttan konu ve sınav çıkarma, adım üretme, profil sohbeti; JSON şemalı yapılandırılmış çıktı |
+| Meta Muse Ember (`meta/muse-ember`) | Ana model | Syllabus/slayttan konu ve sınav çıkarma, adım üretme, profil sohbeti, Takip Koçu; JSON şemalı yapılandırılmış çıktı |
 | Claude Haiku 5.5 | Yedek | Ana model cevap vermezse |
 
 Karşılaştırma ve seçim gerekçesi: [docs/model-testi.md](docs/model-testi.md). Çağrılar OpenRouter üzerinden.
