@@ -27,6 +27,10 @@ const aktifOku = (): { id: string; basladi_at: string } | null => JSON.parse(loc
 
 const TOZ_SURESI_MS = 1800;
 
+// "Günü bitir": o günün tarihi tarayıcıda tutulur; ertesi gün kendiliğinden geçersiz olur.
+const GUN_BITTI = "tearapart.gunBitti";
+const yerelGun = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD
+
 export default function Bugun() {
   const [veri, setVeri] = useState<BugunCevabi | null>(null);
   const [panel, setPanel] = useState<DashboardCevabi | null>(null);
@@ -37,6 +41,7 @@ export default function Bugun() {
   const [kazanc, setKazanc] = useState(0);
   const [maskot, setMaskot] = useState<Avatar>(AVATARLAR[0]);
   const [mesgul, setMesgul] = useState(false);
+  const [gunBitti, setGunBitti] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
 
   const yukle = useCallback(async () => {
@@ -47,6 +52,7 @@ export default function Bugun() {
       setPanel(d);
       setAdim(b.siradaki);
       setMaskot(avatarOku());
+      setGunBitti(localStorage.getItem(GUN_BITTI) === yerelGun());
       const aktif = aktifOku();
       if (aktif && aktif.id === b.siradaki?.id) {
         setBasladi(aktif.basladi_at);
@@ -119,9 +125,16 @@ export default function Bugun() {
       setAdim(b.siradaki);
     });
 
+  const gunuBitir = (bitti: boolean) => {
+    if (bitti) localStorage.setItem(GUN_BITTI, yerelGun());
+    else localStorage.removeItem(GUN_BITTI);
+    setGunBitti(bitti);
+  };
+
   const yol = panel?.sinav_yollari.find((y) => y.ders === adim?.ders) ?? panel?.sinav_yollari[0];
   const baslik = adim ? baslikAyir(adim.metin) : { baslik: "", bitis: undefined };
-  const kalan = veri?.bugun.filter((a) => a.durum !== "bitti") ?? [];
+  const kalan = gunBitti ? [] : (veri?.bugun.filter((a) => a.durum !== "bitti") ?? []);
+  const gorunen = gunBitti ? null : adim; // gün bittiyse sıradaki adım kartı gizlenir
 
   return (
     <>
@@ -156,22 +169,27 @@ export default function Bugun() {
         )}
 
         <div className="relative">
-          <Arena yol={yol} maskot={maskot} vurus={asama === "bitti"} zafer={!!veri && !adim && veri.bugun.length > 0} />
+          <Arena yol={yol} maskot={maskot} vurus={asama === "bitti"} zafer={!!veri && !gorunen && (gunBitti || veri.bugun.length > 0)} />
           {asama === "bitti" && (
             <p className="anim-yuksel absolute top-16 right-4 font-el text-3xl text-yesil">+{kazanc}</p>
           )}
         </div>
 
-        {veri && !adim && (
+        {veri && !gorunen && (
           <section>
             <h2 className="font-baslik text-[28px] leading-tight">Bugünlük bu kadar.</h2>
             <p className="mt-2 text-soluk">
-              {veri.bugun.length > 0 ? "Bugünkü raunt senin! Boss yarın yine karşında." : "Boss bekliyor; yarın kaldığın yerden devam."}
+              {gunBitti || veri.bugun.length > 0 ? "Bugünkü raunt senin! Boss yarın yine karşında." : "Boss bekliyor; yarın kaldığın yerden devam."}
             </p>
+            {gunBitti && adim && (
+              <button onClick={() => gunuBitir(false)} className="mt-2 py-1 text-sm text-soluk underline underline-offset-4">
+                Yine de devam et
+              </button>
+            )}
           </section>
         )}
 
-        {adim && (
+        {adim && !gunBitti && (
           <TozKart key={adim.id} dagil={asama === "bitti"}>
             <section aria-labelledby="siradaki">
               <h2 id="siradaki" className="font-baslik text-[30px] leading-[1.12] text-balance">
@@ -192,6 +210,9 @@ export default function Bugun() {
                   </button>
                   <div className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                     <EgersePlani adimId={adim.id} />
+                    <button onClick={() => gunuBitir(true)} className="py-1 text-sm text-soluk underline underline-offset-4">
+                      Günü bitir
+                    </button>
                     {!veri?.dusuk_enerji && (
                       <button
                         disabled={mesgul}
