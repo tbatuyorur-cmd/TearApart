@@ -17,6 +17,7 @@ const elYazisi = Patrick_Hand({
 export const metadata: Metadata = {
   title: "TearApart",
   description: "Dersleri gün gün küçük adımlara bölen akademik asistan",
+  appleWebApp: { capable: true, title: "TearApart", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
