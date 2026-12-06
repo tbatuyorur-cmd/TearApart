@@ -2,6 +2,7 @@
 import { demo } from "./demo";
 import { demoKurulum } from "./demoKurulum";
 import type {
+  AcilYardimCevabi,
   BaslaCevabi,
   BitirCevabi,
   BugunCevabi,
@@ -9,6 +10,7 @@ import type {
   DashboardCevabi,
   DersCevabi,
   KayitIstegi,
+  PlanOnerisi,
   Konu,
   SinavTuru,
   SlaytCevabi,
@@ -92,6 +94,19 @@ export const api = {
 
   dashboard: (kullaniciId: string) =>
     sahteMi ? sahte(demo.dashboard) : istek<DashboardCevabi>(`/api/dashboard?kullanici_id=${kid(kullaniciId)}`),
+
+  // Acil Yardım: plan değişikliği sohbetinin bir turu; öneri "Uygula" ile yazılır.
+  acilYardim: (kullaniciId: string, mesajlar: SohbetMesaji[]) =>
+    sahteMi
+      ? sahte<AcilYardimCevabi>(() => ({
+          mesaj: "Anladım, bu hafta yoğunsun. Günlük süreni 30 dakikaya indirelim mi? Uygun gelirse Uygula'ya bas.",
+          hizli_cevaplar: [],
+          oneri: { gunluk_dakika: 30, uygun_gunler: null, haftalik_hedef_gun: null, bugun_hafif: null },
+        }))
+      : istek<AcilYardimCevabi>("/api/acil-yardim", { kullanici_id: kullaniciId, mesajlar }),
+
+  acilYardimUygula: (kullaniciId: string, oneri: PlanOnerisi) =>
+    sahteMi ? sahte(() => ({ tamam: true })) : istek<{ tamam: true }>("/api/acil-yardim/uygula", { kullanici_id: kullaniciId, oneri }),
 
   // Verilerimi sil / rızamı geri al (#20, #33): PDF'ler ve bütün kayıtlar kalıcı silinir.
   sil: (kullaniciId: string) =>

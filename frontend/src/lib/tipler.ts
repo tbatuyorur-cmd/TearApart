@@ -109,3 +109,12 @@ export type SlaytCevabi = { adim_sayisi: number; konular: (Konu & { id: string }
 export type SohbetProfili = { gunluk_dakika: number | null; uygun_gunler: number[] | null; verimli_saatler: string[] | null };
 export type SohbetMesaji = { rol: "kullanici" | "asistan"; metin: string };
 export type SohbetCevabi = { mesaj: string; hizli_cevaplar: string[]; profil: SohbetProfili; bitti: boolean };
+
+// Acil Yardım sohbeti: modelin plan ayarlarına önerisi. null alan değişmez.
+export type PlanOnerisi = {
+  gunluk_dakika: number | null;
+  uygun_gunler: number[] | null;
+  haftalik_hedef_gun: number | null;
+  bugun_hafif: boolean | null;
+};
+export type AcilYardimCevabi = { mesaj: string; hizli_cevaplar: string[]; oneri: PlanOnerisi | null };

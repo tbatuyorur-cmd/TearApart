@@ -53,7 +53,7 @@ Her konu somut adımlara ayrılır. Her adımın metni, türü (oku / özetle / 
 - Adım bitince PDF'ten 3 soruluk mini quiz. Yanlış cevapta AI o kavramı basitçe tekrar anlatır.
 - **"Odağım dağıldı":** adım 5 dakikalık küçük bir parçaya bölünür ya da 3 dakikalık mola önerilir. Ceza yok.
 - **Boss savaşı:** her sınav bir boss; canı sınava hazırlıkla azalır. Biten her adım, öğrencinin seçtiği piyonun bossa bir vuruşudur; adım kartı toz olup dağılır. Avatar (piyon rengi) kurulumda seçilir, yalnızca cihazda tutulur.
-- **Takvim (ayrı sekme):** bekleyen adımlar gün gün bloklar halinde. Bugün ekranından bakmadan çalışılabilir; isteyen bütün planı burada görür. Alt menü: Bugün · Takvim · İlerleme.
+- **Takvim (ayrı sekme):** bekleyen adımlar gün gün bloklar halinde. Bugün ekranından bakmadan çalışılabilir; isteyen bütün planı burada görür. Alt menü: Bugün · Takvim · Serüven.
 
 ## 6. Kaçırılan gün
 

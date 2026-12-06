@@ -18,7 +18,7 @@ DEHB'li öğrenci konuyu bilmediği için değil, çalışmaya başlayamadığı
 3. **Plan (kod, AI değil):** adımlar sınav tarihinden geriye doğru günlere dağıtılır; her gün bekleyen adımlardan yeniden kurulur, kaçırılan gün kendiliğinden kayar.
 4. **Bugün:** yalnızca sıradaki adım görünür. Süre tahmini → zamanlayıcı → bitir. "Odağım dağıldı" adımı 5 dakikalık parçaya böler ya da mola önerir. Her sınav bir boss; biten her adım bossa bir vuruş.
 5. **Takvim:** bekleyen adımlar gün gün bloklar halinde.
-6. **İlerleme:** odak puanı, haftalık hedef, sınav yolları, tahmin isabeti, rozetler. Sıralama tablosu, puan kaybı ya da sıfırlanan seri yok.
+6. **Serüven:** odak puanı, haftalık hedef, sınav yolları, tahmin isabeti, rozetler. Sıralama tablosu, puan kaybı ya da sıfırlanan seri yok.
 
 AI yalnızca metinle uğraşır (konu çıkarma, adım yazma, profil sohbeti); plan, puan ve süre hesapları koddadır. Çalışma sırasında AI yoktur: soru-cevap, özet ve quiz kapsam dışı.
 
@@ -53,7 +53,7 @@ Frontend `NEXT_PUBLIC_API_URL` boşsa sözleşmedeki örnek verilerle çalışı
 | Klasör | Ne | Sahibi |
 |---|---|---|
 | `backend/` | API, AI çağrıları, planlayıcı, oyun kuralları | batu |
-| `frontend/` | Mobil öncelikli arayüz (Kurulum · Bugün · Takvim · İlerleme) | furkan |
+| `frontend/` | Mobil öncelikli arayüz (Kurulum · Bugün · Takvim · Serüven) | furkan |
 | `shared/` | API sözleşmesi | ikisi |
 | `supabase/` | Veritabanı şeması ve demo verisi | batu |
 | `docs/` | Akış, tasarım, model testi, uyum rehberi | herkes |

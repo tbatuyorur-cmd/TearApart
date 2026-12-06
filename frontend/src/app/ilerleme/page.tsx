@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { AcilYardim } from "@/components/AcilYardim";
 import { AltMenu } from "@/components/AltMenu";
 import { BossCizim, DefterSayfasi, KupaCizim, RozetCizim } from "@/components/Defter";
 import { api } from "@/lib/api";
@@ -21,7 +22,7 @@ const ROZETLER: { kod: string; ad: string; nasil: string }[] = [
 const SINAV_ADI: Record<string, string> = { vize: "Vize", final: "Final", quiz: "Quiz", odev: "Ödev" };
 const yuzde = (x: number) => `%${Math.round(x * 100)}`;
 
-// İlerleme (#16): rapor değil kutlama. Sıra: seviye (kupa + puan + bar) → sınav bossları → bu hafta ve rozetler → veriler.
+// Serüven (eski adıyla İlerleme, #16): rapor değil kutlama. Sıra: seviye (kupa + puan + bar) → sınav bossları → bu hafta ve rozetler → veriler.
 // Bilerek yok: sıralama tablosu, puan kaybı, sıfırlanan seri (uygulama-akisi.md §7).
 export default function Ilerleme() {
   const [veri, setVeri] = useState<DashboardCevabi | null>(null);
@@ -34,7 +35,10 @@ export default function Ilerleme() {
   return (
     <>
       <DefterSayfasi>
-        <h1 className="font-baslik text-[28px] leading-tight">İlerleme</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-baslik text-[28px] leading-tight">Serüven</h1>
+          <AcilYardim />
+        </div>
         {!veri && !hata && <p className="text-soluk">Hazırlanıyor…</p>}
         {hata && <p className="rounded-kart border-2 border-cizgi bg-yuzey p-4">{hata}</p>}
         {veri && <Panel veri={veri} />}

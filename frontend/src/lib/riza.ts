@@ -10,7 +10,7 @@ export const AYDINLATMA = [
   "Kime aktarılıyor: hesabın ve dosyaların AB'deki (Frankfurt) Supabase sunucularında saklanır. PDF metni, konu başlıkları ve profil sohbetindeki mesajların plan çıkarmak için OpenRouter üzerinden yurt dışındaki yapay zekâ modellerine gönderilir. Adın ve e-postan modele gönderilmez. İkisi de yurt dışı aktarımdır; aşağıdaki açık rızana dayanır (KVKK md. 9).",
   "Sağlık: DEHB tanısı ya da başka bir sağlık bilgisi sormuyoruz, saklamıyoruz. Uygulama tanı koymaz, ilaç ya da tedavi önermez. Profil sohbeti yalnızca çalışma saatlerini konuşur; mesajlar kaydedilmez, cevap üretilmesi için modele gider.",
   "Ne kadar saklıyoruz: hesabını silene kadar. Profil sohbetinin metni hiç saklanmaz. \"Verilerimi sil\" dediğinde PDF'ler dahil her şey kalıcı silinir.",
-  "Hakların (KVKK md. 11): verinin işlenip işlenmediğini ve nereye aktarıldığını öğrenme, düzeltme, silme, otomatik analizle aleyhine çıkan sonuca itiraz ve zararının giderilmesini isteme. Rızanı ve verilerini İlerleme ekranından geri alabilir, silebilirsin.",
+  "Hakların (KVKK md. 11): verinin işlenip işlenmediğini ve nereye aktarıldığını öğrenme, düzeltme, silme, otomatik analizle aleyhine çıkan sonuca itiraz ve zararının giderilmesini isteme. Rızanı ve verilerini Serüven ekranından geri alabilir, silebilirsin.",
 ];
 
 // Onay kutusunun yanında görünen kısa cümle; tam metin (YURT_DISI_RIZA) hemen altında "Devamını oku" ile açılır.
@@ -22,4 +22,4 @@ export const YURT_DISI_RIZA =
 
 // #20 kararı: bu rıza kayıt için gerekli. Metin nedenini ve kayıtsız seçeneği açıkça söylemeli.
 export const YURT_DISI_NEDEN =
-  "Kayıt için bu rıza gerekiyor, çünkü planını bu modeller hazırlıyor. Vermek istemezsen kayıt olmadan demoyu deneyebilirsin. Rızanı istediğin an İlerleme ekranından geri alabilirsin.";
+  "Kayıt için bu rıza gerekiyor, çünkü planını bu modeller hazırlıyor. Vermek istemezsen kayıt olmadan demoyu deneyebilirsin. Rızanı istediğin an Serüven ekranından geri alabilirsin.";

@@ -24,9 +24,9 @@ Genel planlayıcılar (ör. Tiimo) öğrencinin yazdığını planlar; TearApart
 
 ## Operating Context
 
-- Akış: Kurulum (isim, e-posta, şifre, rıza → profil sohbeti/müsaitlik → dersler ve sınavlar → PDF ya da konu başlıkları) → Bugün → Takvim → İlerleme. Alt menü: Bugün · Takvim · İlerleme.
+- Akış: Kurulum (isim, e-posta, şifre, rıza → profil sohbeti/müsaitlik → dersler ve sınavlar → PDF ya da konu başlıkları) → Bugün → Takvim → Serüven. Alt menü: Bugün · Takvim · Serüven.
 - Bugün ekranı: yalnızca sıradaki adım; "Eğer… o zaman başlarım" planı, süre tahmini → zamanlayıcı → "Bitirdim"; "Odağım dağıldı" adımı küçültür ya da mola önerir; "Bugün enerjim düşük" bugünü yarıya indirir. Her sınav bir boss, biten adım bossa vuruş.
-- İlerleme: odak puanı, kupa barı (bronz → efsane), haftalık hedef halkası, sınav yolları, tahmin isabeti, en verimli saat, rozetler, verilerimi sil.
+- Serüven (eski adı İlerleme): odak puanı, kupa barı (bronz → efsane), haftalık hedef halkası, sınav yolları, tahmin isabeti, en verimli saat, rozetler, verilerimi sil.
 - Arayüz dili Türkçe.
 
 ## Capabilities and Constraints

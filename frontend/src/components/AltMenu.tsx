@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 const sekmeler = [
   { yol: "/bugun", ad: "Bugün" },
   { yol: "/takvim", ad: "Takvim" },
-  { yol: "/ilerleme", ad: "İlerleme" },
+  { yol: "/ilerleme", ad: "Serüven" },
 ];
 
 export function AltMenu() {
