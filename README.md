@@ -69,3 +69,7 @@ Görevler GitHub Issues'ta. Kurallar (insan ve agent için): [AGENTS.md](AGENTS.
 ## Güvenlik sınırları
 
 Tanı koymaz, ilaç ya da tedavi önermez; DEHB tanısı sorulmaz ve saklanmaz. Yüklenen ders materyali yalnızca o öğrenciye kalır. "Verilerimi sil" her şeyi kalıcı siler. Uyum: [COMPLIANCE_CHECKLIST.md](COMPLIANCE_CHECKLIST.md).
+
+## Lisans
+
+[MIT](LICENSE)
