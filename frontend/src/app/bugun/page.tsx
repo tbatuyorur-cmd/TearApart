@@ -155,7 +155,7 @@ export default function Bugun() {
         )}
 
         <div className="relative">
-          <Arena yol={yol} maskot={maskot} vurus={asama === "bitti"} />
+          <Arena yol={yol} maskot={maskot} vurus={asama === "bitti"} zafer={!!veri && !adim && veri.bugun.length > 0} />
           {asama === "bitti" && (
             <p className="anim-yuksel absolute top-16 right-4 font-el text-3xl text-yesil">+{kazanc}</p>
           )}
@@ -164,7 +164,9 @@ export default function Bugun() {
         {veri && !adim && (
           <section>
             <h2 className="font-baslik text-[28px] leading-tight">Bugünlük bu kadar.</h2>
-            <p className="mt-2 text-soluk">Boss bekliyor; yarın kaldığın yerden devam.</p>
+            <p className="mt-2 text-soluk">
+              {veri.bugun.length > 0 ? "Bugünkü raunt senin! Boss yarın yine karşında." : "Boss bekliyor; yarın kaldığın yerden devam."}
+            </p>
           </section>
         )}
 

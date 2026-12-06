@@ -70,6 +70,53 @@ body {
 }
 .anim-sars { animation: sars 0.7s ease-out; }
 
+/* --- Zafer: bugünün adımları bitti. Boss yenilip ağlar, maskot gururla zıplar. --- */
+@keyframes yenil {
+  0% { transform: none; filter: none; }
+  15% { transform: translateX(8px); filter: brightness(1.6); }
+  30% { transform: translateX(-6px); }
+  100% { transform: translateY(10px) rotate(9deg) scale(0.92); filter: grayscale(0.6) brightness(0.85); }
+}
+@keyframes hickir {
+  0%, 100% { transform: translateY(10px) rotate(9deg) scale(0.92); }
+  50% { transform: translateY(13px) rotate(7deg) scale(0.92, 0.89); }
+}
+.anim-yenik {
+  animation: yenil 1s ease-out forwards, hickir 0.6s ease-in-out 1s infinite;
+  filter: grayscale(0.6) brightness(0.85);
+  transform-origin: bottom;
+}
+@keyframes gozyasi {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; transform: translateY(2px) scale(1); }
+  100% { opacity: 0; transform: translateY(46px) scale(0.8); }
+}
+.gozyasi {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #6ec3ff;
+  border: 1.5px solid var(--color-yesil-koyu);
+  opacity: 0;
+  animation: gozyasi 1.1s ease-in 1s infinite;
+}
+@keyframes zipla {
+  0%, 100% { transform: translateY(0) scale(1.08); }
+  45% { transform: translateY(-26px) scale(1.12) rotate(-4deg); }
+  60% { transform: translateY(-26px) scale(1.12) rotate(3deg); }
+}
+.anim-zafer { animation: zipla 0.9s cubic-bezier(0.3, 0, 0.3, 1) 0.6s infinite; transform-origin: bottom; }
+@keyframes parilti {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+.parilti { position: absolute; color: var(--color-fosfor); animation: parilti 1.2s ease-in-out infinite; }
+@keyframes taclan {
+  from { opacity: 0; transform: translateY(-24px) rotate(-20deg); }
+}
+.anim-tac { animation: taclan 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.4s both; }
+
 /* --- Toz olma --- */
 .toz-icerik { transition: opacity 0.9s ease-in, filter 0.9s ease-in, transform 0.9s ease-in; }
 .toz-aktif .toz-icerik { opacity: 0; filter: blur(6px); transform: translate(14px, -6px); }
