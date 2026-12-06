@@ -1,4 +1,4 @@
-// POST /api/acil-yardim/uygula: Acil Yardım sohbetinin önerdiği değişikliği yazar. Planlayıcı bir sonraki
+// POST /api/acil-yardim/uygula: Takip Koçu sohbetinin önerdiği değişikliği yazar. Planlayıcı bir sonraki
 // GET /api/bugun ya da /api/takvim çağrısında yeni ayarlarla planı yeniden kurar. Sözleşme: shared/api-sozlesmesi.md
 import { guncelleme, UYGULA_SEMA } from '../../../../lib/acilYardim.ts';
 import type { Oneri } from '../../../../lib/acilYardim.ts';

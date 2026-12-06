@@ -110,7 +110,7 @@ export type SohbetProfili = { gunluk_dakika: number | null; uygun_gunler: number
 export type SohbetMesaji = { rol: "kullanici" | "asistan"; metin: string };
 export type SohbetCevabi = { mesaj: string; hizli_cevaplar: string[]; profil: SohbetProfili; bitti: boolean };
 
-// Acil Yardım sohbeti: modelin plan ayarlarına önerisi. null alan değişmez.
+// Takip Koçu sohbeti: modelin plan ayarlarına önerisi. null alan değişmez.
 export type PlanOnerisi = {
   gunluk_dakika: number | null;
   uygun_gunler: number[] | null;

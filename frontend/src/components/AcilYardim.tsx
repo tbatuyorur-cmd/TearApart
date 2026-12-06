@@ -24,7 +24,7 @@ function ozet(o: PlanOnerisi) {
   return parca.join(" · ");
 }
 
-// Acil Yardım: plan uymadığında Tilki'yle konuşup ayarları değiştirme. Sohbet metni kaydedilmez;
+// Takip Koçu: plan uymadığında Tilki'yle konuşup ayarları değiştirme. Sohbet metni kaydedilmez;
 // Tilki'nin çıkardığı kısa alışkanlık notları saklanır ve sonraki sohbetlerde kullanılır.
 export function AcilYardim() {
   const pencere = useRef<HTMLDialogElement>(null);
@@ -96,7 +96,7 @@ export function AcilYardim() {
         onClick={ac}
         className="basilir self-start rounded-full border-2 border-yesil bg-mercan px-4 py-2 font-bold text-yesil-koyu"
       >
-        Acil Yardım
+        Takip Koçu
       </button>
 
       <dialog
@@ -108,7 +108,7 @@ export function AcilYardim() {
           <Image src="/logo.webp" alt="" width={40} height={40} className="rounded-lg border-2 border-yesil" />
           <div className="min-w-0">
             <h2 id="acil-baslik" className="font-bold">
-              Acil Yardım
+              Takip Koçu
             </h2>
             <p className="text-sm text-soluk">Planını birlikte düzeltelim</p>
           </div>

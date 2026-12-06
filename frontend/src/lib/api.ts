@@ -95,7 +95,7 @@ export const api = {
   dashboard: (kullaniciId: string) =>
     sahteMi ? sahte(demo.dashboard) : istek<DashboardCevabi>(`/api/dashboard?kullanici_id=${kid(kullaniciId)}`),
 
-  // Acil Yardım: plan değişikliği sohbetinin bir turu; öneri "Uygula" ile yazılır.
+  // Takip Koçu: plan değişikliği sohbetinin bir turu; öneri "Uygula" ile yazılır.
   acilYardim: (kullaniciId: string, mesajlar: SohbetMesaji[]) =>
     sahteMi
       ? sahte<AcilYardimCevabi>(() => ({

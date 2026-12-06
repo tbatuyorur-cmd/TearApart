@@ -1,4 +1,4 @@
-// POST /api/acil-yardim: Acil Yardım sohbetinin bir turu. Sözleşme: shared/api-sozlesmesi.md
+// POST /api/acil-yardim: Takip Koçu sohbetinin bir turu. Sözleşme: shared/api-sozlesmesi.md
 // Sohbet metni kaydedilmez; yalnızca modelin çıkardığı kısa alışkanlık notları (kisisel_notlar) saklanır.
 import { AiHatasi, yapilandirilmis } from '../../../lib/ai.ts';
 import { AI_SEMA, oneriVarMi, SISTEM_ISTEMI, SOHBET_SEMA, sohbetIcerigi } from '../../../lib/acilYardim.ts';

@@ -1,4 +1,4 @@
-// Acil Yardım sohbeti: öğrenci planı neden değiştirmek istediğini anlatır, model plan ayarlarına somut bir öneri çıkarır.
+// Takip Koçu sohbeti: öğrenci planı neden değiştirmek istediğini anlatır, model plan ayarlarına somut bir öneri çıkarır.
 // Öneri öğrenci "Uygula" deyince yazılır (POST /api/acil-yardim/uygula). Sohbetten öğrenilen kısa notlar
 // (kisisel_notlar) saklanır ve sonraki sohbetlere verilir: plan zamanla öğrenciye göre kişiselleşir.
 import { dizi, metin, nesne, tam, UUID } from './sema.ts';
@@ -58,7 +58,7 @@ export function guncelleme(o: Oneri, bugun: string): Record<string, unknown> {
   return satir;
 }
 
-export const SISTEM_ISTEMI = `Sen TearApart'ın "Acil Yardım" asistanı Tilki'sin. DEHB'li bir üniversite öğrencisi sınav çalışma planını değiştirmek istiyor.
+export const SISTEM_ISTEMI = `Sen TearApart'ın "Takip Koçu" asistanı Tilki'sin. DEHB'li bir üniversite öğrencisi sınav çalışma planını değiştirmek istiyor.
 Görevin: önce NEDEN değiştirmek istediğini kısaca anlamak, sonra plan ayarlarına somut ve küçük bir değişiklik önermek.
 Değiştirebileceğin ayarlar (oneri; değiştirmediğin alan null):
 - gunluk_dakika: günde kaç dakika çalışacak (10-600).
